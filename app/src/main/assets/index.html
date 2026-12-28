@@ -2,6 +2,9 @@
 <style>
 :root{--d:#0f2a2e;--g:#0b7a5c;--gs:#e6f3ee;--a:#b86e00;--l:#e3e8e6;--m:#66757a;--bg:#10243a}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 82% 12%,#24506a 0,transparent 42%),linear-gradient(120deg,#10243a,#173c50);background-attachment:fixed;color:#fff;font:15px/1.5 system-ui,sans-serif;padding-bottom:76px}
+/* Subtle circular line texture across the page */
+body{isolation:isolate;position:relative}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.48;background:repeating-radial-gradient(circle at 13% 18%,transparent 0 48px,rgba(164,205,215,.085) 49px 50px,transparent 51px 104px),repeating-radial-gradient(circle at 88% 72%,transparent 0 60px,rgba(120,210,177,.075) 61px 62px,transparent 63px 124px)}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
 header{background:var(--d);color:#fff;position:sticky;top:0;z-index:5}.w{max-width:1080px;margin:auto;padding:0 16px}header .w{display:flex;justify-content:space-between;align-items:center;height:60px}header b{letter-spacing:.04em}
 nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--l);z-index:6}nav a{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px;font-size:12px;color:var(--m);text-decoration:none}nav a.on{color:var(--g);font-weight:700}
@@ -15,7 +18,7 @@ button{font:inherit;cursor:pointer;color:inherit}.b{border:1px solid var(--g);ba
 .tag{font-size:11px;font-weight:700;color:var(--g)}.tag.need{color:var(--a)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stats div{background:#fff;border:1px solid var(--l);border-radius:12px;padding:12px;font-size:12px;color:var(--m)}.stats b{display:block;font-size:24px;color:var(--d)}
 .form{max-width:560px;margin:auto}.prog{display:flex;gap:6px;margin:12px 0}.prog i{flex:1;height:5px;border-radius:3px;background:var(--l)}.prog i.on{background:var(--g)}.row{display:flex;gap:8px;margin-top:18px}.row .b{flex:1}
-dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100% - 24px));max-height:90vh}dialog::backdrop{background:#0009}.x{float:right;border:0;background:none}
+dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100% - 24px));max-height:90vh}dialog::backdrop{background:#0009}.x{float:right;border:0;background:none}.detail-video{margin:16px 0}.detail-video video{display:block;width:100%;max-height:360px;border-radius:12px;background:#000}
 #toast{position:fixed;bottom:88px;left:16px;right:16px;max-width:420px;margin:auto;background:var(--d);color:#fff;padding:12px;border-radius:10px;text-align:center;z-index:9}
 .hero{background:radial-gradient(ellipse at 80% 15%,#24506a 0,transparent 45%),linear-gradient(120deg,#10243a,#173c50);color:#fff;border-radius:18px;padding:32px 22px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:400px;height:400px;border:1px solid #ffffff15;border-radius:50%;right:-70px;top:-190px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05;pointer-events:none}.hero>*{position:relative;z-index:1}.hero .mu{color:#c3d1db}header{background:#10243a}
 
@@ -111,16 +114,355 @@ dialog input,dialog select,dialog textarea{background:rgba(255,255,255,.12)!impo
   .stats b{font-size:30px}
   nav a:hover{background:#ffffff0d}
 }
-</style></head><body><svg hidden><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6" /> <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" /> <path d="m21.5 21.5-1.4-1.4" /> <path d="M3.9 3.9 2.5 2.5" /> <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" /></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M17 18h1" /> <path d="M12 18h1" /> <path d="M7 18h1" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10" /> <path d="M10 20c5.5-2.5.8-6.4 3-10" /> <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /> <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /> <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /> <path d="M2 7h20" /> <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></symbol><symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z" /> <path d="M6 18h12" /> <path d="M6 14h12" /> <rect width="12" height="12" x="6" y="10" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg>
-<header><div class="w"><b>IMKON BIRJA</b><a class="b" href="#post"><svg class="ic"><use href="#i-plus"/></svg> E'lon berish</a></div></header>
+
+/* IMKON BIRJA — bespoke professional exchange layout */
+:root{--ink:#10283e;--mint:#78d2b1;--panel:rgba(115,151,178,.17);--line:rgba(201,222,236,.2)}
+#market{display:block}
+.market-intro{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:34px 38px;margin:0 0 18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(112deg,rgba(9,29,49,.96),rgba(27,66,84,.9));box-shadow:0 18px 45px #061a2b25}
+.market-intro-copy{max-width:720px}
+.market-kicker{display:inline-block;color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.16em}
+.market-intro h1{margin:10px 0 12px;font-size:clamp(30px,3.2vw,44px);line-height:1.12;letter-spacing:-.035em}
+.market-intro h1 em{font-style:normal;color:var(--mint)}
+.market-intro-subtitle{margin:0 0 10px;color:var(--mint);font-size:19px;font-weight:750;line-height:1.3;letter-spacing:-.015em}
+.market-intro-copy p{max-width:660px;margin:0;color:#c4d4df;font-size:15px;line-height:1.7}
+.market-intro-action{flex:0 0 230px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid #ffffff17}
+.market-intro-action>span{font-size:13px;color:#d4e2e9;font-weight:650}
+.market-intro-action .b{width:100%;white-space:nowrap;padding:13px 14px}
+.market-intro-action small{font-size:11px;color:#a9c0cf}
+.market-search-panel{padding:17px 20px 19px;margin-bottom:18px;border:1px solid rgba(120,210,177,.24);border-radius:16px;background:rgba(120,210,177,.10)}
+.market-search-label{margin:0 0 9px;color:#d9e6ed;font-size:12px;font-weight:750;letter-spacing:.04em}
+.market-search-row{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:10px}
+.market-search-input{display:flex;align-items:center;gap:10px;min-width:0;padding:0 14px;border:1px solid #b8d3c4;border-radius:10px;background:#e8f1eb;color:#355b49}
+.market-search-input .ic{color:#527b65}
+.market-search-input input{height:48px;padding:0;border:0!important;outline:0;background:transparent!important;color:#183f30!important;box-shadow:none}
+.market-search-input input::placeholder{color:#718b7b}
+.market-search-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}.market-search-filters select{width:100%;min-width:0}
+.market-search-filters select{min-width:0;height:48px;padding:0 12px;background:#e8f1eb!important;color:#183f30!important;border-color:#b8d3c4!important}
+.market-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start}
+.market-sidebar{padding:18px 15px;border:1px solid var(--line);border-radius:16px;background:rgba(112,148,174,.13)}
+.sidebar-heading{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 13px;border-bottom:1px solid var(--line);color:#f4f8fb;font-size:15px;font-weight:750}
+.sidebar-heading small{font-size:10px;font-weight:500;color:#a9c0cf}
+.market-sidebar .chips{display:flex;flex-direction:column;gap:4px;padding:11px 0}
+.market-sidebar .chip{display:flex;align-items:center;gap:10px;width:100%;padding:10px 9px;border:1px solid transparent;border-radius:9px;background:transparent!important;color:#d1e0e8!important;text-align:left;font-size:12px}
+.market-sidebar .chip .ic{width:18px;height:18px;color:#8eb9c8}
+.market-sidebar .chip.on{background:rgba(120,210,177,.15)!important;border-color:rgba(120,210,177,.22);color:#9ce4c9!important;font-weight:750}
+.market-sidebar .chip:hover{background:#ffffff0a!important}
+.sidebar-promo{margin-top:12px;padding:14px;border-radius:12px;background:linear-gradient(145deg,#173c50,#214e5e);border:1px solid #ffffff14}
+.sidebar-promo-icon{display:grid;place-items:center;width:31px;height:31px;margin-bottom:10px;border-radius:9px;background:#78d2b122;color:#8de0bf}
+.sidebar-promo strong{display:block;color:#f5f9fb;font-size:12px}
+.sidebar-promo p{margin:6px 0 10px;color:#b8cbd6;font-size:11px;line-height:1.5}
+.sidebar-promo a{color:#8de0bf;font-size:11px;font-weight:750;text-decoration:none}
+.sidebar-promo a span{font-size:16px;margin-left:4px}
+.market-main{min-width:0}
+.results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:3px 2px 13px;border-bottom:1px solid var(--line)}
+.results-head h2{margin:3px 0 1px;font-size:22px;letter-spacing:-.02em}
+.results-head p{margin:0;color:#b7cad6;font-size:12px}
+.results-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #8bd8bb33;border-radius:30px;color:#a3e3c9;font-size:11px;white-space:nowrap}
+.results-status i{width:7px;height:7px;border-radius:50%;background:#6bd5a8;box-shadow:0 0 0 4px #6bd5a81c}
+.market-main .grid{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.market-main .card{display:flex;align-items:center;gap:15px;min-height:112px;padding:15px 17px;border:1px solid #c6d9e4;background:rgba(180,205,222,.19)!important;color:#f3f8fb!important;border-radius:13px;text-align:left;transition:background .16s,border-color .16s,transform .16s}
+.market-main .card:hover{background:rgba(180,205,222,.27)!important;border-color:#86b9c9;transform:translateY(-1px)}
+.market-main .card .th{width:62px;height:62px;border-radius:12px;background:#d5e8e8;color:#176c60}
+.market-main .listing-info{flex:1;min-width:0}
+.listing-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.listing-meta .tag{font-size:10px;letter-spacing:.08em}
+.listing-location{font-size:11px;color:#c0d0dc}
+.market-main .card strong{font-size:15px;color:#f8fbfd;line-height:1.4}
+.listing-desc{margin:5px 0 0;color:#b9cbd6;font-size:11px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.listing-side{display:flex;flex:0 0 155px;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.listing-side b{font-size:14px;color:#a5e3ca;line-height:1.3}
+.listing-side span{font-size:10px;color:#c2d4de}
+.listing-side i{font-style:normal;color:#83d9b8;font-size:15px;margin-left:3px}
+@media(max-width:900px){.market-intro{padding:27px 24px}.market-layout{grid-template-columns:210px minmax(0,1fr)}.market-search-row{grid-template-columns:minmax(0,1fr) 280px}}
+@media(max-width:759px){
+ .market-intro{display:block;padding:25px 20px;margin-bottom:13px;border-radius:17px}
+ .market-intro h1{font-size:29px}
+ .market-intro-subtitle{font-size:16px;margin-bottom:8px}
+ .market-intro-copy p{font-size:13px}
+ .market-intro-action{display:none}
+ .market-search-panel{padding:13px;margin-bottom:12px}
+ .market-search-row{grid-template-columns:1fr;gap:8px}
+ .market-search-input input{height:46px;font-size:13px}
+ .market-search-filters{grid-template-columns:1fr 1fr}
+ .market-search-filters select{height:43px;font-size:12px}
+ .market-layout{display:flex;flex-direction:column;gap:12px}
+ .market-sidebar{width:100%;padding:12px 12px 8px}
+ .sidebar-heading{padding-bottom:8px}
+ .market-sidebar .chips{flex-direction:row;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+ .market-sidebar .chips::-webkit-scrollbar{display:none}
+ .market-sidebar .chip{width:auto;flex:0 0 auto;padding:8px 11px;border:1px solid #ffffff12;font-size:11px}
+ .market-sidebar .chip .ic{width:16px;height:16px}
+ .sidebar-promo{display:none}
+ .market-main{width:100%}
+ .results-head{padding:0 1px 10px}
+ .results-head h2{font-size:19px}
+ .market-main .grid{margin-top:9px;gap:8px}
+ .market-main .card{min-height:96px;padding:11px;gap:10px}
+ .market-main .card .th{width:49px;height:49px}
+ .market-main .card strong{font-size:13px}
+ .listing-meta{gap:6px;margin-bottom:3px}
+ .listing-meta .tag{font-size:9px}
+ .listing-location{font-size:10px}
+ .listing-desc{font-size:10px}
+ .listing-side{flex:0 0 100px;gap:5px}
+ .listing-side b{font-size:11px}
+ .listing-side span{font-size:9px}
+ .results-status{font-size:9px;padding:6px 8px}
+}
+@media(max-width:390px){.listing-side{flex-basis:82px}.market-main .card{gap:8px}.market-main .card .th{width:43px;height:43px}.listing-location{max-width:100%;}}
+
+/* Mobile refinement — cleaner hierarchy, touch-friendly controls and listing cards */
+@media(max-width:759px){
+  body{font-size:14px;background:linear-gradient(180deg,#10283e 0%,#15374c 48%,#10283e 100%);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .w{padding-left:14px;padding-right:14px}
+  header{box-shadow:0 5px 20px #061a2a35}
+  header .w{height:58px;padding-left:16px;padding-right:16px}
+  header b{font-size:15px;letter-spacing:.07em}
+  header .b{border-radius:9px;padding:9px 11px;font-size:12px}
+  nav{min-height:64px;padding:5px 6px env(safe-area-inset-bottom);background:rgba(250,253,255,.98);backdrop-filter:blur(14px);box-shadow:0 -8px 24px #061a2a20}
+  nav a{min-height:54px;padding:6px 3px;gap:3px;color:#647887;font-size:10px;font-weight:600}
+  nav a .ic{width:21px;height:21px}
+  nav a.on{color:#087a5c}
+  main{padding-top:12px}
+  .market-intro{padding:23px 18px 21px;border-radius:16px;background:linear-gradient(135deg,#102b43,#1b4a5b);box-shadow:0 10px 26px #071b2c22}
+  .market-kicker{font-size:10px;letter-spacing:.14em}
+  .market-intro h1{font-size:clamp(25px,7vw,30px);line-height:1.17;letter-spacing:-.03em;margin:9px 0}
+  .market-intro-subtitle{font-size:15px;margin-bottom:8px}
+  .market-intro-copy p{font-size:12px;line-height:1.6;color:#d0dce4}
+  .market-search-panel{padding:12px;border-radius:14px;background:rgba(232,243,249,.1)}
+  .market-search-label{font-size:11px;margin-bottom:7px}
+  .market-search-input{border-radius:10px;padding:0 11px}
+  .market-search-input input{font-size:13px}
+  .market-search-filters{gap:7px}
+  .market-search-filters select{height:42px;padding:0 8px;border-radius:9px;font-size:11px}
+  .market-layout{gap:11px}
+  .market-sidebar{padding:11px 11px 7px;border-radius:13px;background:rgba(232,243,249,.09)}
+  .sidebar-heading{font-size:13px}
+  .sidebar-heading small{font-size:9px}
+  .market-sidebar .chips{gap:6px}
+  .market-sidebar .chip{min-height:36px;padding:7px 10px;border-radius:9px;font-size:10px}
+  .market-main .results-head{align-items:center}
+  .results-head h2{font-size:18px;margin-top:2px}
+  .results-head p{font-size:10px}
+  .results-status{font-size:9px}
+  .market-main .grid{gap:8px;margin-top:9px}
+  .market-main .card{min-height:91px;padding:10px;border-radius:12px;gap:9px;background:rgba(204,225,237,.16)!important;border-color:rgba(210,230,241,.22)}
+  .market-main .card .th{width:44px;height:44px;border-radius:10px}
+  .market-main .card .th .ic{width:22px;height:22px}
+  .market-main .card strong{font-size:12px;line-height:1.35}
+  .listing-meta{gap:5px}
+  .listing-meta .tag{font-size:8px;letter-spacing:.04em}
+  .listing-location{font-size:9px}
+  .listing-desc{font-size:9px;line-height:1.35;margin-top:4px}
+  .listing-side{flex-basis:88px;gap:5px}
+  .listing-side b{font-size:10px;line-height:1.3}
+  .listing-side span{font-size:9px}
+  .listing-side i{font-size:13px}
+  .form{padding:0 2px}
+  .form h1{font-size:23px}
+  .form label{font-size:12px;margin-top:12px}
+  .form input,.form select,.form textarea{min-height:45px;border-radius:10px;font-size:14px}
+  .form textarea{min-height:100px}
+.rental-fields{margin-top:14px;padding:14px;border:1px solid rgba(120,210,177,.35);border-radius:13px;background:rgba(120,210,177,.08)}.rental-fields h2{margin:0 0 8px;color:#a5e3ca;font-size:16px}.rental-fields .mu{font-size:11px}.rental-fields .two{max-width:none}.rental-fields label{margin-top:10px}
+  .form .row{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));padding:8px;background:rgba(16,40,62,.94);backdrop-filter:blur(10px);border-radius:12px;z-index:3}
+  .form .row .b{min-height:44px}
+  #cabinet h1{font-size:24px}
+  #cabinet h2{font-size:15px;margin:20px 0 8px}
+  #cabinet .stats div{border-radius:10px}
+  #cabinet .grid{grid-template-columns:1fr}
+  dialog{width:calc(100% - 20px);max-height:88vh;border-radius:16px;padding:17px}
+}
+@media(max-width:360px){
+  header .b{font-size:11px;padding:8px 9px}
+  .market-intro{padding:20px 15px}
+  .market-intro h1{font-size:24px}
+  .market-search-filters select{font-size:10px}
+  .market-main .card{gap:7px;padding:9px}
+  .market-main .card .th{width:39px;height:39px}
+  .listing-side{flex-basis:75px}
+  .listing-location{max-width:125px}
+}
+
+
+/* Birjadan izlash: faqat uchta ichki boshqaruv maydonining foni */
+.market-search-input,
+.market-search-filters select{
+  background:#e2efe5!important;
+  border-color:#bfd8c6!important;
+}
+.market-search-input:focus-within,
+.market-search-filters select:focus{
+  background:#e2efe5!important;
+  border-color:#83b99a!important;
+}
+
+/* FORCE: three search controls only */
+#market .market-search-row > .market-search-input{
+  background-color:#dceee1!important;
+  background-image:none!important;
+  border:1px solid #a9cdb5!important;
+}
+#market .market-search-row > .market-search-input input{
+  background:transparent!important;
+}
+#market .market-search-filters > #fk,
+#market .market-search-filters > #fr{
+  background-color:#dceee1!important;
+  background-image:none!important;
+  border:1px solid #a9cdb5!important;
+  color:#183f30!important;
+}
+
+/* Reverted the latest stronger tint; keep the previous soft-green shade */
+\n/* Header slogan and brand mark */\nheader .w{gap:14px}\n.header-slogan{display:flex;align-items:center;gap:10px;color:#d8e8ef;font-size:13px;font-weight:650;letter-spacing:.01em}\n.header-slogan img{width:36px;height:36px;object-fit:contain;border-radius:9px}\n@media(max-width:420px){.header-slogan{font-size:10px;gap:6px}.header-slogan img{width:29px;height:29px}}\n
+/* Header logo sizing fix: prevent intrinsic image dimensions from breaking mobile layout */
+header .w{min-width:0;gap:10px}
+header .w>b{flex:0 0 auto;white-space:nowrap}
+.header-slogan{min-width:0;max-width:58%;gap:8px;justify-content:flex-end}
+.header-slogan span{min-width:0;line-height:1.2}
+header .header-slogan img{display:block;width:30px!important;height:30px!important;min-width:30px!important;max-width:30px!important;min-height:30px!important;max-height:30px!important;flex:0 0 30px;object-fit:contain}
+@media(max-width:420px){
+  header .w{gap:7px}
+  .header-slogan{max-width:62%;gap:5px;font-size:10px}
+  header .header-slogan img{width:22px!important;height:22px!important;min-width:22px!important;max-width:22px!important;min-height:22px!important;max-height:22px!important;flex:0 0 22px}
+}
+
+
+/* Header brand and slogan — compact, balanced on desktop and mobile */
+header .w{min-width:0;gap:12px}
+.header-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:0 0 auto}
+.header-brand img{display:block;width:29px;height:29px;object-fit:contain;flex:none}
+.header-brand b{white-space:nowrap}
+.header-slogan{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;max-width:58%;padding:7px 11px;border:1px solid rgba(120,210,177,.28);border-radius:10px;background:rgba(120,210,177,.14);color:#a8e8ce;font-size:13px;font-weight:700;letter-spacing:.005em;line-height:1.2}
+.header-slogan .ic{width:17px;height:17px;color:#78d2b1;flex:none;vertical-align:middle}
+.header-slogan span{min-width:0}
+@media(max-width:759px){
+  header .w{gap:7px}
+  .header-brand{gap:6px}
+  .header-brand img{width:25px;height:25px}
+  .header-brand b{font-size:13px;letter-spacing:.035em}
+  .header-slogan{max-width:none;gap:5px;padding:6px 7px;font-size:10px;border-radius:8px;white-space:nowrap}
+  .header-slogan .ic{width:14px;height:14px}
+}
+@media(max-width:360px){
+  .header-brand{gap:4px}
+  .header-brand img{width:22px;height:22px}
+  .header-brand b{font-size:12px}
+  .header-slogan{font-size:9px;gap:4px;padding:5px 6px}
+  .header-slogan .ic{width:12px;height:12px}
+}
+
+
+/* Birjadan izlash — matn ranglarini e'lon ikonkalari bilan uyg'unlashtirish */
+#market .market-search-input .ic{color:#176c60!important}
+#market .market-search-input input,
+#market .market-search-filters select,
+#market .market-search-filters select option{
+  color:#176c60!important;
+}
+#market .market-search-input input::placeholder{
+  color:#78a69a!important;
+  opacity:1;
+}
+
+/* Taklif va talab hamda Barcha hududlar — select matnini ham ikonka rangiga majburlash */
+#market .market-search-filters select#fk,
+#market .market-search-filters select#fr{
+  color:#176c60!important;
+  -webkit-text-fill-color:#176c60!important;
+  opacity:1!important;
+}
+#market .market-search-filters select#fk option,
+#market .market-search-filters select#fr option{
+  color:#176c60!important;
+  background-color:#dceee1!important;
+}
+
+/* Hudud tanlash maydoni — oq fonni qat'iy yo'qotish */
+#market .market-search-filters select#fr{
+  background:#dceee1!important;
+  background-color:#dceee1!important;
+  background-image:none!important;
+  color:#176c60!important;
+  -webkit-text-fill-color:#176c60!important;
+  border:1px solid #a9cdb5!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  color-scheme:light;
+}
+#market .market-search-filters select#fr option{
+  background:#dceee1!important;
+  color:#176c60!important;
+}
+@media(max-width:759px){
+  #market .market-search-filters select#fr{
+    background:#dceee1!important;
+    background-color:#dceee1!important;
+  }
+}
+
+/* Filtr yozuvlari — biroz kattaroq, maydon ichiga sig'adigan o'lcham */
+#market .market-search-filters select#fk,
+#market .market-search-filters select#fr{
+  font-size:clamp(12px,1.1vw,14px)!important;
+  letter-spacing:-.02em;
+  padding-left:8px!important;
+  padding-right:8px!important;
+}
+@media(max-width:420px){
+  #market .market-search-filters select#fk,
+  #market .market-search-filters select#fr{
+    font-size:12px!important;
+  }
+}
+
+
+/* Desktop: remove the full navigation bar and keep one compact Cabinet shortcut */
+.desktop-cabinet{display:none}
+@media(min-width:760px){
+  nav{display:none!important}
+  header .w{gap:22px}
+  .header-slogan{margin-left:auto}
+  .desktop-cabinet{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;padding:9px 14px;border:1px solid rgba(120,210,177,.35);border-radius:10px;background:rgba(120,210,177,.13);color:#b8efd9;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+  .desktop-cabinet .ic{width:17px;height:17px;color:#78d2b1}
+  .desktop-cabinet:hover{background:rgba(120,210,177,.22)}
+}
+
+/* Hudud filtri matni doim ko‘rinib tursin */
+#market .market-search-filters select#fr{appearance:auto!important;-webkit-appearance:menulist!important;font-family:inherit!important;font-weight:600!important;text-align:left!important;text-indent:0!important;line-height:normal!important;color:#176c60!important;-webkit-text-fill-color:#176c60!important;}
+</style></head><body><svg hidden><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6" /> <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" /> <path d="m21.5 21.5-1.4-1.4" /> <path d="M3.9 3.9 2.5 2.5" /> <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" /></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M17 18h1" /> <path d="M12 18h1" /> <path d="M7 18h1" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10" /> <path d="M10 20c5.5-2.5.8-6.4 3-10" /> <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /> <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /> <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /> <path d="M2 7h20" /> <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></symbol><symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z" /> <path d="M6 18h12" /> <path d="M6 14h12" /> <rect width="12" height="12" x="6" y="10" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg>
+<header><div class="w"><div class="header-brand"><img src="icon-192.png" alt="IMKON BIRJA logotipi"><b>IMKON BIRJA</b></div><div class="header-slogan"><svg class="ic"><use href="#i-trending-up"/></svg><span>Imkoniyatlarni harakatga keltiring</span></div><a class="desktop-cabinet" href="#cabinet"><svg class="ic"><use href="#i-layout-dashboard"/></svg><span>Kabinet</span></a></div></header>
 <nav><a href="#market"><svg class="ic"><use href="#i-store"/></svg>Bozor</a><a href="#post"><svg class="ic"><use href="#i-circle-plus"/></svg>E'lon berish</a><a href="#cabinet"><svg class="ic"><use href="#i-layout-dashboard"/></svg>Kabinet</a></nav>
 <main class="w">
-<section id="market"><div class="hero"><h1>Bo‘sh imkoniyatni ishga soling</h1><div class="mu">Resurs egasi va ehtiyoji borlar uchrashadigan joy</div></div>
-<input id="q" type="search" placeholder="Ombor, stanok, yuk mashinasi..." aria-label="Qidirish" style="margin-top:14px"><div class="chips" id="cats"></div>
-<div class="two"><select id="fk" aria-label="Tur"><option value="">Taklif va talab</option><option value="offer">Takliflar</option><option value="need">Talablar</option></select><select id="fr" aria-label="Hudud"></select></div><div class="grid" id="list"></div></section>
+<section id="market">
+<div class="market-intro">
+  <div class="market-intro-copy">
+    <span class="market-kicker">IMKONIYATLAR BIRJASI</span>
+    <h1>Har bir imkoniyat — <em>daromad.</em></h1>
+    <div class="market-intro-subtitle">Biznesingizni ijaraga bering</div>
+    <p>Foydalanilmayotgan resursingizdan daromad oling. IMKON BIRJA orqali biznes, dastgoh va uskunalar, joy hamda xizmatlaringizni taklif qiling. O‘zingizga kerakli resurslarni esa izlab toping.</p>
+  </div>
+  <div class="market-intro-action"><span>O‘z imkoniyatingiz bormi?</span><a class="b" href="#post"><svg class="ic"><use href="#i-plus"/></svg> E’lon berish</a><small>Taklif ham, talab ham qabul qilinadi</small></div>
+</div>
+<div class="market-search-panel">
+  <label class="market-search-label" for="q">Birjadan izlash</label>
+  <div class="market-search-row"><div class="market-search-input"><svg class="ic"><use href="#i-layout-grid"/></svg><input id="q" type="search" placeholder="Masalan: tikuv sexi, ombor, yuk mashinasi..." aria-label="Qidirish"></div><div class="market-search-filters"><select id="fk" aria-label="E’lon turi"><option value="">Taklif va talab</option><option value="offer">Takliflar</option><option value="need">Talablar</option></select><select id="fr" aria-label="Hudud"></select><select id="fd" aria-label="Ijara muddati"><option value="">Barcha ijara muddatlari</option><option value="short">Qisqa muddatli</option><option value="long">Uzoq muddatli</option><option value="seasonal">Mavsumiy</option><option value="flexible">Kelishuv asosida</option></select><select id="fscope" aria-label="Ijaraga berish miqdori"><option value="">To‘liq va qisman</option><option value="whole">To‘liq obyekt</option><option value="partial">Qisman obyekt</option><option value="equipment">Alohida uskuna</option><option value="capacity">Ishlab chiqarish quvvati</option></select></div></div>
+</div>
+<div class="market-layout">
+  <aside class="market-sidebar">
+    <div class="sidebar-heading"><span>Yo‘nalishlar</span><small>Bo‘lim tanlang</small></div>
+    <div class="chips" id="cats"></div>
+    <div class="sidebar-promo"><span class="sidebar-promo-icon">${I("file-text")}</span><strong>Imkoniyatingizni e’lon qiling</strong><p>Resursingiz yoki ehtiyojingizni birjaga joylashtiring.</p><a href="#post">E’lon berish <span>→</span></a></div>
+  </aside>
+  <div class="market-main">
+    <div class="results-head"><div><span class="market-kicker">BOZOR</span><h2>Faol e’lonlar</h2><p>Takliflar va talablar bir joyda</p></div><span class="results-status"><i></i> Birja maydoni</span></div>
+    <div class="grid" id="list"></div>
+  </div>
+</div>
+</section>
 <section id="post" hidden><form class="form" id="f" novalidate><h1>E'lon berish</h1><div class="mu" id="stepName"></div><div class="prog"><i></i><i></i><i></i></div>
 <fieldset><label>E'lon turi<select name="kind"><option value="offer">Menda imkoniyat bor (taklif)</option><option value="need">Menga imkoniyat kerak (talab)</option></select></label><label>Yo‘nalish<select name="cat"></select></label><label>Hudud<select name="city"></select></label></fieldset>
-<fieldset><label>Sarlavha<input name="title" maxlength="90" required placeholder="200 m² quruq ombor bo‘sh"></label><label>Tavsif<textarea name="desc" maxlength="500" required placeholder="Hajmi, holati, bo‘sh vaqti, shartlari"></textarea></label><label>Narx<input name="price" placeholder="Bo‘sh qolsa: Kelishiladi"></label><label>Rasm (ixtiyoriy)<input type="file" id="photo" accept="image/*"></label></fieldset>
+<fieldset><label>Sarlavha<input name="title" maxlength="90" required placeholder="200 m² quruq ombor bo‘sh"></label><label>Tavsif<textarea name="desc" maxlength="500" required placeholder="Hajmi, holati, bo‘sh vaqti, shartlari"></textarea></label><label>Narx<input name="price" placeholder="Bo‘sh qolsa: Kelishiladi"></label><div id="rentalFields" class="rental-fields"><h2>Ijara va foydalanish shartlari</h2><label>Taklif shakli<select name="offerFormat" id="offerFormat"><option value="rental">Ijara / resursdan vaqtincha foydalanish</option><option value="other">Xizmat / hamkorlik / boshqa taklif</option></select></label><div id="rentalOptions"><label>Ijara muddati<select name="rentDuration"><option value="short">Qisqa muddatli</option><option value="long">Uzoq muddatli</option><option value="seasonal">Mavsumiy</option><option value="flexible">Kelishuv asosida</option></select></label><label>Ijaraga beriladigan miqdor<select name="rentScope"><option value="whole">To‘liq obyekt</option><option value="partial">Qisman — obyektning bir qismi</option><option value="equipment">Alohida uskuna yoki dastgoh</option><option value="capacity">Ishlab chiqarish quvvatining bir qismi</option></select></label><div class="two"><label>Boshlanish sanasi<input name="rentStart" type="date"></label><label>Tugash sanasi<input name="rentEnd" type="date"></label></div><label>Muddatni uzaytirish<select name="rentExtend"><option value="yes">Kelishuv bilan uzaytirish mumkin</option><option value="no">Uzaytirilmaydi</option><option value="discuss">Kelishiladi</option></select></label><label>Faoliyat holati<select name="rentStatus"><option value="active">Faoliyat davom etmoqda</option><option value="idle">Vaqtincha bo‘sh</option><option value="seasonal">Mavsumiy foydalaniladi</option><option value="full">To‘liq ijaraga beriladi</option></select></label><label>Foydalanish sharti<select name="rentUse"><option value="place">Faqat joy</option><option value="equipment">Joy va uskunalar birgalikda</option><option value="workers">Ishchi kuchi bilan</option><option value="independent">Mustaqil faoliyat yuritish uchun</option></select></label><label>Narx hisoblanishi<select name="pricePeriod"><option value="day">Kunlik</option><option value="week">Haftalik</option><option value="month">Oylik</option><option value="period">Boshqa muddat / kelishuv asosida</option></select></label><p class="mu">Qisman ijara bo‘lsa, aynan qancha joy, nechta uskuna yoki ishlab chiqarish quvvati berilishini tavsifda yozing. Faoliyatni to‘xtatmasdan bir qismini ijaraga berish ham mumkin.</p></div></div><label>E’lon belgisi<select name="visual" id="visual"><option value="icon">Yo‘nalishning SVG belgisi</option><option value="photo">O‘zim rasm yuklayman</option></select></label><div id="photoWrap" hidden><label>Rasm yuklash (ixtiyoriy)<input type="file" id="photo" accept="image/*"></label><p class="mu">Rasm yuklamasangiz, yo‘nalish belgisi ko‘rsatiladi.</p></div><label>Video yuklash (ixtiyoriy, 1 daqiqagacha)<input type="file" id="video" accept="video/*"></label><p class="mu">Video e’lon tafsilotida ijro etish tugmalari bilan ko‘rinadi. Maksimal hajm: 20 MB.</p><div id="videoStatus" class="mu"></div></fieldset>
 <fieldset><label>Ism yoki korxona<input name="owner"></label><label>Telefon<input name="contact" type="tel" required placeholder="+998 90 123 45 67"></label><label>Tarif (30 kun)<select name="tariff"><option value="15000">Oddiy — 15 000 so‘m</option><option value="30000">Kengaytirilgan — 30 000 so‘m</option><option value="50000">Premium — 50 000 so‘m</option></select></label><h2>Tekshiring</h2><div id="prev"></div><p class="mu">To‘lov tizimi hali ulanmagan: e'lon kabinetingizda “To‘lov kutilmoqda” holatida turadi va boshqalarga ko‘rinmaydi.</p></fieldset>
 <div class="row"><button type="button" class="b o" id="prevB">Orqaga</button><button class="b" id="nextB">Davom etish</button></div></form></section>
 <section id="cabinet" hidden><h1>Kabinet</h1><div class="mu">Ma'lumotlar shu qurilmada saqlanadi</div><div class="stats" id="st"></div><h2>E'lonlarim</h2><div class="grid" id="mine"></div><h2>Saqlanganlar</h2><div class="grid" id="fav"></div><h2>Bitimlarim</h2><div class="grid" id="deals"></div></section>
@@ -129,36 +471,100 @@ dialog input,dialog select,dialog textarea{background:rgba(255,255,255,.12)!impo
 const $=s=>document.querySelector(s),I=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`,esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const C=[["Ishlab chiqarish","factory"],["Transport va logistika","truck"],["Ombor va saqlash","warehouse"],["Bino va maydonlar","building-2"],["Texnika va uskunalar","wrench"],["Qishloq xo‘jaligi","sprout"],["Oshxona va oziq-ovqat","utensils"],["Mutaxassislar va xizmatlar","hard-hat"],["Dam olish va sport","dumbbell"],["Boshqa imkoniyatlar","layout-grid"]];
 const R=["Andijon","Farg‘ona","Namangan","Toshkent","Samarqand","Boshqa"];
-const D=[["offer",0,"Tikuv sexida bo‘sh liniya",0,"Kelishiladi","10 ta tikuv mashinasi va tajribali ishchilar."],["need",1,"Toshkentga 2 tonna yuk tashish kerak",3,"1 200 000 so‘mgacha","Sana kelishiladi."],["offer",2,"200 m² quruq ombor bo‘sh",1,"Kelishiladi","Qo‘riqlanadigan hudud, yuk tushirish qulay."],["offer",4,"Qurilish uskunalari ijaraga",2,"Kuniga 250 000 so‘mdan","Elektr asboblari va jihozlar."]].map((a,i)=>({id:"demo"+i,demo:1,kind:a[0],cat:C[a[1]][0],title:a[2],city:R[a[3]],price:a[4],desc:a[5]}));
+const D=[
+{ id:"demo0",demo:1,kind:"offer",cat:C[0][0],title:"Tikuv sexida 4 ta tikuv mashinasi qisqa muddatga ijaraga",city:R[0],price:"Kuniga 120 000 so‘mdan",desc:"Seximiz faoliyatini davom ettiryapti. Mavsum oralig‘ida 12 ta mashinamizdan 4 tasini 2 haftagacha ijaraga beramiz. Ijarachi o‘z buyurtmasi bilan mustaqil ishlashi mumkin. Elektr, yoritish va ish joyi mavjud.",rentDuration:"short",rentScope:"partial",rentStart:"",rentEnd:"",rentExtend:"discuss",rentStatus:"active",rentUse:"equipment",pricePeriod:"day"},
+{ id:"demo1",demo:1,kind:"offer",cat:C[2][0],title:"Omborning 60 m² qismi 10 kunga ijaraga",city:R[0],price:"Kuniga 80 000 so‘m",desc:"300 m² omborimizning 60 m² bo‘sh qismi qisqa muddatga beriladi. Omborning qolgan qismida faoliyat davom etadi. Quruq, yopiq va qo‘riqlanadigan joy. Yuklash-tushirish vaqti kelishiladi.",rentDuration:"short",rentScope:"partial",rentStart:"",rentEnd:"",rentExtend:"yes",rentStatus:"active",rentUse:"place",pricePeriod:"day"},
+{ id:"demo2",demo:1,kind:"offer",cat:C[6][0],title:"Ishlayotgan oshxonaning bo‘sh smenasi ijaraga",city:R[1],price:"Bir smena uchun 250 000 so‘m",desc:"Oshxonamiz kunduzgi smenada ishlaydi. Kechki smenada oshxona maydoni va asosiy jihozlarning bir qismi 1–2 haftaga foydalanish uchun beriladi. O‘z mahsulotingizni tayyorlashingiz mumkin. Asosiy faoliyatimiz to‘xtamaydi.",rentDuration:"short",rentScope:"partial",rentStart:"",rentEnd:"",rentExtend:"discuss",rentStatus:"active",rentUse:"equipment",pricePeriod:"period"},
+{ id:"demo3",demo:1,kind:"offer",cat:C[4][0],title:"Qurilish uskunalarining bir qismi 7 kunga ijaraga",city:R[2],price:"Kuniga 150 000 so‘mdan",desc:"Uskunalar to‘plamimizdan foydalanilmayotgan 2 ta beton aralashtirgich va 1 ta perforator qisqa muddatga beriladi. Qolgan uskunalar o‘z ishimizda foydalaniladi. Holati soz, topshirish-qaytarish dalolatnoma asosida.",rentDuration:"short",rentScope:"partial",rentStart:"",rentEnd:"",rentExtend:"no",rentStatus:"active",rentUse:"equipment",pricePeriod:"day"}
+];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Xotiraga saqlab bo‘lmadi");return false}};
 const P="imkon-birja-pending-payments-v1",F="imkon-fav",B="imkon-deals";
 const mine=()=>[...get(P,[]),...get("imkon-birja-user-listings-v1",[])],all=()=>[...mine(),...D],pub=()=>all().filter(x=>x.status!=="pending_payment");
-let cat="",step=0,photo="",tm;
+let cat="",step=0,photo="",videoFile=null,detailVideoUrl="",tm;
 function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,2600)}
-const thumb=x=>/^data:image\//.test(x.photo)?`<img class="th" alt="" src="${esc(x.photo)}">`:`<span class="th">${I((C.find(c=>c[0]===x.cat)||C[9])[1])}</span>`;
-const card=x=>`<button type="button" class="card" data-id="${esc(x.id)}">${thumb(x)}<div><span class="tag ${x.kind}">${x.kind==="need"?"Talab":"Taklif"}${x.demo?" · namuna":x.status?" · to‘lov kutilmoqda":""}</span><strong>${esc(x.title)}</strong><div class="mu">${esc(x.city)} · ${esc(x.cat)}</div><b>${esc(x.price)}</b></div></button>`;
+function openMediaDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open("imkon-birja-media",1);q.onupgradeneeded=()=>q.result.createObjectStore("videos");q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}async function loadDetailVideo(id){try{const db=await openMediaDB();const blob=await new Promise((resolve,reject)=>{const q=db.transaction("videos").objectStore("videos").get(id);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});db.close();const el=$("#detailVideo");if(blob&&el){if(detailVideoUrl)URL.revokeObjectURL(detailVideoUrl);detailVideoUrl=URL.createObjectURL(blob);el.src=detailVideoUrl}}catch(e){toast("Videoni yuklashda xatolik yuz berdi")}}
+const thumb=x=>(x.visual==="photo"||!x.visual)&&/^data:image\//.test(x.photo)?`<img class="th" alt="" src="${esc(x.photo)}">`:`<span class="th">${I((C.find(c=>c[0]===x.cat)||C[9])[1])}</span>`;
+const durationNames={short:"Qisqa muddatli",long:"Uzoq muddatli",seasonal:"Mavsumiy",flexible:"Kelishuv asosida"},scopeNames={whole:"To‘liq obyekt",partial:"Qisman ijara",equipment:"Alohida uskuna",capacity:"Ishlab chiqarish quvvati"},statusNames={active:"Faoliyat davom etmoqda",idle:"Vaqtincha bo‘sh",seasonal:"Mavsumiy faoliyat",full:"To‘liq ijaraga beriladi"},periodNames={day:"kunlik",week:"haftalik",month:"oylik",period:"kelishuv asosida"};
+const card=x=>`<button type="button" class="card" data-id="${esc(x.id)}">${thumb(x)}<div class="listing-info"><div class="listing-meta"><span class="tag ${x.kind}">${x.kind==="need"?"TALAB":"TAKLIF"}${x.demo?" · NAMUNA":x.status?" · TO‘LOV KUTILMOQDA":""}</span><span class="listing-location">${esc(x.city)} · ${esc(x.cat)}</span></div><strong>${esc(x.title)}</strong><p class="listing-desc">${esc(x.desc)}</p>${x.rentDuration?`<p class="listing-desc"> ${esc(durationNames[x.rentDuration]||"")} · ${esc(scopeNames[x.rentScope]||"")} · ${esc(statusNames[x.rentStatus]||"")}</p>`:""}</div><div class="listing-side"><b>${esc(x.price)}${x.pricePeriod&&periodNames[x.pricePeriod]?` / ${periodNames[x.pricePeriod]}`:""}</b><span>Batafsil <i>→</i></span></div></button>`;
 const fill=(el,a,empty)=>$(el).innerHTML=a.length?a.map(card).join(""):`<div class="mu">${empty}</div>`;
-function render(){const q=$("#q").value.toLowerCase(),k=$("#fk").value,r=$("#fr").value;
+/* Universal qidiruv: transliteratsiya, sinonimlar, imlo xatolari va moslik reytingi */
+const CYR_TO_LAT={"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ц":"ts","ч":"ch","ш":"sh","щ":"sh","ъ":"","ы":"i","ь":"","э":"e","ю":"yu","я":"ya","ў":"o","қ":"q","ғ":"g","ҳ":"h"};
+function translitSearch(s){return Array.from(String(s||"").toLocaleLowerCase("uz")).map(ch=>CYR_TO_LAT[ch]??ch).join("")}
+const normSearch=s=>translitSearch(s).replace(/[’‘\x60´ʻʼ']/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+const SEARCH_GROUPS=[
+["fura","yuk mashinasi","yuk avtomobili","yuk transporti","kamaz","shacman","tyagach","tirkama","pritsep","tentli mashina","gruzovik","фура","грузовик","тягач","прицеп"],
+["tikuv sexi","tikuv tsexi","tikuvchilik sexi","tikuvchilik","tikuv","chevarchilik","chevar","tikuvchi","tikuv mashinasi","tikuv uskunasi","tikuv fabrikasi","швейный цех","швея","швейная машина"],
+["ombor","sklad","saqlash joyi","tovar saqlash","mahsulot saqlash","omborxona","warehouse","склад","хранилище"],
+["payvandlash","svarka","payvandchi","payvandlash apparati","сварка","сварщик"],
+["ekskavator","pogruzchik","yuklagich","maxsus texnika","buldozer","traktor","avtokran","экскаватор","погрузчик","бульдозер","трактор","автокран"],
+["ijara","arenda","vaqtincha foydalanish","ijaraga beriladi","ijaraga kerak","ijaraga olaman","prokat","аренда","сдам","снять","прокат"],
+["yuk tashish","logistika","transport xizmati","yuk yetkazish","gruz tashish","yuk olib borish","yuk eltish","грузоперевозка","доставка груза","перевозка"],
+["evakuator","avto evakuator","evakuatsiya xizmati","mashina evakuatori","nosoz avtomobilni olib ketish","avtomobil tashish","mashina tashish","эвакуатор","эвакуация автомобиля","автоэвакуатор"],
+["bino","bino ijarasi","noturar joy","ishlab chiqarish binosi","sex","ustaxona","do‘kon","ofis","магазин","помещение","здание","офис"],
+["yer","yer maydoni","dala","tomorqa","qishloq xo‘jaligi yeri","ферма","земля","участок","поле"],
+["qurilish","qurilish xizmati","usta","quruvchi","ta'mirlash","remont","строительство","ремонт","строитель","мастер"],
+["elektrik","elektr ustasi","elektr montaj","santexnik","tesisatchi","konditsioner ustasi","электрик","сантехник"],
+["oshxona","kafe","restoran","ovqatlanish joyi","oshpaz","catering","кафе","ресторан","повар"],
+["mebel","mebel yasash","duradgor","yog‘ochsoz","stol stul","мебель","столяр"],
+["kompyuter","printer","nusxa ko‘chirish","poligrafiya","bosmaxona","kompyuter xizmati","принтер","типография","копицентр"],
+["sovutkich","muzlatkich","holodilnik","sovutish uskunasi","холодильник","морозильник"],
+["generator","elektr generator","elektr ta'minoti","generator ijarasi","генератор"],
+["yuk ko‘tarish","kran","lift","tal","ko‘tarma","подъемник","кран","таль"],
+["suv","suv tashish","suv yetkazish","suv nasosi","nasos","водовоз","насос"],
+["tozalash","cleaning","farrosh","kir yuvish","kimyoviy tozalash","уборка","клининг","химчистка"],
+["foto","video","fotograf","videograf","videoga olish","montaj","фотограф","видеограф"],
+["dastgoh","uskuna","jihoz","stanok","asbob","ishlab chiqarish uskunasi","оборудование","станок","инструмент"],
+["xodim","ishchi","mutaxassis","usta kerak","ishchi kerak","yollash","персонал","сотрудник","работник"],
+["hamkor","sherik","investor","sarmoyador","hamkorlik","партнер","инвестор","сотрудничество"]
+];
+const SEARCH_SUFFIXES=["laridan","chilik","chilar","lari","ning","dagi","dan","lik","ligi","chi","lar","ni","ga","da","si","im","ing","miz","ingiz","ный","ная","ное","ные","ами","ями","ов","ев","ия","и"];
+function searchTokens(s){return normSearch(s).split(" ").filter(Boolean).map(w=>{let t=w;for(const z of SEARCH_SUFFIXES){if(t.length-z.length>=4&&t.endsWith(z)){t=t.slice(0,-z.length);break}}return t})}
+function editDistanceOne(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return d+(i<a.length||j<b.length?1:0)<=1}
+function searchScore(x,query){
+ const q=normSearch(query);if(!q)return 100;
+ const hay=normSearch([x.title,x.desc,x.cat,x.city,x.tags,x.keywords].filter(Boolean).join(" "));if(!hay)return 0;
+ if(hay.includes(q))return 100;
+ const qt=searchTokens(q),ht=searchTokens(hay);let score=0;
+ for(const group of SEARCH_GROUPS){
+  const terms=group.map(normSearch);
+  const queryRelated=terms.some(t=>t===q||qt.some(w=>w.length>=3&&t.split(" ").includes(w)));
+  if(queryRelated&&terms.some(t=>hay.includes(t)))score=Math.max(score,82);
+ }
+ let matched=0;
+ for(const token of qt){
+  if(token.length<2)continue;
+  if(ht.some(w=>w===token)){matched++;continue}
+  if(token.length>=4&&ht.some(w=>w.startsWith(token)||token.startsWith(w))){matched+=.8;continue}
+  if(token.length>=5&&ht.some(w=>editDistanceOne(token,w))){matched+=.65;continue}
+  const related=SEARCH_GROUPS.some(g=>g.some(t=>normSearch(t).split(" ").includes(token))&&g.some(t=>hay.includes(normSearch(t))));
+  if(related)matched+=.75;
+ }
+ if(qt.length&&matched>0)score=Math.max(score,Math.round(65*matched/qt.length));
+ return score;
+}
+function smartSearchMatch(x,query){return searchScore(x,query)>=45}
+
+function render(){const q=$("#q").value,k=$("#fk").value,r=$("#fr").value;
 $("#cats").innerHTML=[["","layout-grid"],...C].map(c=>`<button class="chip ${c[0]===cat?"on":""}" data-cat="${c[0]}">${I(c[1])} ${c[0]||"Barchasi"}</button>`).join("");
-fill("#list",pub().filter(x=>(!cat||x.cat===cat)&&(!k||x.kind===k)&&(!r||x.city===r)&&(x.title+" "+x.desc).toLowerCase().includes(q)),"Mos e'lon topilmadi. Filtrni o‘zgartiring yoki o‘zingiz e'lon bering.");
+const duration=$("#fd").value,scope=$("#fscope").value;const matches=pub().filter(x=>(!cat||x.cat===cat)&&(!k||x.kind===k)&&(!r||x.city===r)&&(!duration||x.rentDuration===duration)&&(!scope||x.rentScope===scope)).map(x=>({x,score:searchScore(x,q)})).filter(v=>v.score>=45).sort((a,b)=>b.score-a.score).map(v=>v.x);fill("#list",matches,"Mos e'lon topilmadi. Filtrni o‘zgartiring yoki o‘zingiz e'lon bering.");
 const m=mine(),f=get(F,[]),d=get(B,[]);$("#st").innerHTML=[[m.length,"E'lonlarim"],[f.length,"Saqlangan"],[d.length,"Bitimlar"]].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join("");
 fill("#mine",m,'Hali e\'lon yo‘q. <a href="#post">Birinchisini bering</a>.');fill("#fav",all().filter(x=>f.includes(x.id)),"E'londagi “Saqlash” tugmasi bilan qo‘shing.");
 $("#deals").innerHTML=d.length?d.map((t,i)=>`<button class="card" data-deal="${i}"><span class="th">${I("file-text")}</span><div><strong>${esc(t.title)}</strong><div class="mu">${esc(t.date)} · qoralama</div></div></button>`).join(""):'<div class="mu">E\'lon ichidan ixtiyoriy bitim tuzishingiz mumkin.</div>'}
 function show(h){$("#dlg").innerHTML=`<button class="x" data-close aria-label="Yopish">${I("x")}</button>`+h;if(!$("#dlg").open)$("#dlg").showModal()}
-function detail(x){const own=mine().some(m=>m.id===x.id),f=get(F,[]).includes(x.id);show(`${thumb(x)}<h1>${esc(x.title)}</h1><div class="mu">${esc(x.city)} · ${esc(x.cat)}</div><h2>${esc(x.price)}</h2><p>${esc(x.desc)}</p><div class="row">${own?`<button class="b o" data-del="${esc(x.id)}">${I("trash-2")} O‘chirish</button>`:x.demo?'<span class="mu">Namuna e\'lon: aloqa raqami yo‘q.</span>':`<a class="b" href="tel:${esc(String(x.contact).replace(/[^\d+]/g,""))}">${I("phone")} Qo‘ng‘iroq</a>`}<button class="b o" data-fav="${esc(x.id)}">${I("bookmark")} ${f?"Saqlandi":"Saqlash"}</button></div><div class="row"><button class="b o" data-make="${esc(x.id)}">${I("file-text")} Bitim tuzish (ixtiyoriy)</button></div>`)}
+function detail(x){const own=mine().some(m=>m.id===x.id),f=get(F,[]).includes(x.id);show(`${thumb(x)}<h1>${esc(x.title)}</h1><div class="mu">${esc(x.city)} · ${esc(x.cat)}</div><h2>${esc(x.price)}${x.pricePeriod&&periodNames[x.pricePeriod]?` / ${periodNames[x.pricePeriod]}`:""}</h2><p>${esc(x.desc)}</p>${x.rentDuration?`<h2>Ijara va foydalanish shartlari</h2><p><b>Muddat:</b> ${esc(durationNames[x.rentDuration]||"—")}<br><b>Miqdor:</b> ${esc(scopeNames[x.rentScope]||"—")}<br><b>Faoliyat:</b> ${esc(statusNames[x.rentStatus]||"—")}<br><b>Foydalanish:</b> ${esc(({place:"Faqat joy",equipment:"Joy va uskunalar",workers:"Ishchi kuchi bilan",independent:"Mustaqil faoliyat"})[x.rentUse]||"—")}<br><b>Sanalar:</b> ${esc(x.rentStart||"Belgilanmagan")} — ${esc(x.rentEnd||"Belgilanmagan")}<br><b>Uzaytirish:</b> ${esc(({yes:"Mumkin",no:"Mumkin emas",discuss:"Kelishiladi"})[x.rentExtend]||"—")}</p>`:""}<div class="row">${own?`<button class="b o" data-del="${esc(x.id)}">${I("trash-2")} O‘chirish</button>`:x.demo?'<span class="mu">Namuna e\'lon: aloqa raqami yo‘q.</span>':`<a class="b" href="tel:${esc(String(x.contact).replace(/[^\d+]/g,""))}">${I("phone")} Qo‘ng‘iroq</a>`}<button class="b o" data-fav="${esc(x.id)}">${I("bookmark")} ${f?"Saqlandi":"Saqlash"}</button></div><div class="row"><button class="b o" data-make="${esc(x.id)}">${I("file-text")} Bitim tuzish (ixtiyoriy)</button></div>`)}
 function dealForm(x){show(`<h1>Elektron bitim</h1><p class="mu">Ixtiyoriy. Bu matn qoralamasi, elektron imzo emas. Imzolashdan oldin yurist ko‘rigidan o‘tkazing.</p><form id="df" data-title="${esc(x.title)}"><label>Resurs egasi<input name="a" required></label><label>Foydalanuvchi<input name="b" required></label><label>Summa va to‘lov tartibi<input name="s" value="${esc(x.price)}" required></label><label>Muddat<input name="t" required placeholder="01.01.2027 — 31.01.2027"></label><label>Qo‘shimcha shartlar<textarea name="e"></textarea></label><div class="row"><button class="b">Bitim matnini yaratish</button></div></form>`)}
 const dealView=t=>show(`<h1>Bitim qoralamasi</h1><textarea id="dt" readonly style="min-height:300px">${esc(t.text)}</textarea><div class="row"><button class="b" data-copy>${I("copy")} Nusxa olish</button></div>`);
 function wizard(){const fs=document.querySelectorAll("#f fieldset");fs.forEach((e,i)=>{e.hidden=i!==step;e.style.cssText="border:0;padding:0;margin:0"});document.querySelectorAll(".prog i").forEach((e,i)=>e.className=i<=step?"on":"");$("#stepName").textContent=(step+1)+"/3 · "+["Tur va joy","Tafsilotlar","Aloqa va tarif"][step];$("#prevB").hidden=!step;$("#nextB").textContent=step<2?"Davom etish":"E'lonni saqlash";if(step===2)$("#prev").innerHTML=card({...Object.fromEntries(new FormData($("#f"))),id:"",photo,price:$("#f").price.value||"Kelishiladi"})}
 function route(){const h=["post","cabinet"].includes(location.hash.slice(1))?location.hash.slice(1):"market";document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==h);document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+h));$("#dlg").close();render();scrollTo(0,0)}
-const opts=a=>a.map(v=>`<option>${v}</option>`).join("");$("#f").cat.innerHTML=opts(C.map(c=>c[0]));$("#f").city.innerHTML=opts(R);$("#fr").innerHTML='<option value="">Barcha hududlar</option>'+opts(R);
-$("#f").onsubmit=e=>{e.preventDefault();const f=$("#f");for(const el of f.querySelectorAll("fieldset")[step].querySelectorAll("[required]"))if(!el.value.trim()){el.focus();return toast("Belgilangan maydonni to‘ldiring")}
+const opts=a=>a.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");$("#f").cat.innerHTML=opts(C.map(c=>c[0]));$("#f").city.innerHTML=opts(R);$("#fr").innerHTML='<option value="">Barcha hududlar</option>'+opts(R);$("#fr").selectedIndex=0;$("#fr").value="";$("#fk").value="";$("#fd").value="";$("#fscope").value="";
+$("#f").onsubmit=async e=>{e.preventDefault();const f=$("#f");for(const el of f.querySelectorAll("fieldset")[step].querySelectorAll("[required]"))if(!el.value.trim()){el.focus();return toast("Belgilangan maydonni to‘ldiring")}
 if(step<2){step++;wizard();return}if(f.contact.value.replace(/\D/g,"").length<9)return toast("Telefon raqamni to‘liq kiriting");
-const x={...Object.fromEntries(new FormData(f)),id:"IB-"+Date.now(),photo,status:"pending_payment"};x.price=x.price||"Kelishiladi";if(!set(P,[x,...get(P,[])]))return;f.reset();photo="";step=0;wizard();location.hash="cabinet";toast("E'lon kabinetga saqlandi")};
+const x={...Object.fromEntries(new FormData(f)),id:"IB-"+Date.now(),photo,status:"pending_payment"};x.price=x.price||"Kelishiladi";if(x.kind!=="offer"||x.offerFormat!=="rental"){["rentDuration","rentScope","rentStart","rentEnd","rentExtend","rentStatus","rentUse","pricePeriod"].forEach(k=>delete x[k])}if(x.rentStart&&x.rentEnd&&x.rentEnd<x.rentStart)return toast("Tugash sanasi boshlanish sanasidan oldin bo‘lishi mumkin emas");if(videoFile){try{const db=await openMediaDB();await new Promise((resolve,reject)=>{const tx=db.transaction("videos","readwrite");tx.objectStore("videos").put(videoFile,x.id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();x.videoId=x.id}catch(err){return toast("Videoni saqlab bo‘lmadi")}}if(!set(P,[x,...get(P,[])]))return;f.reset();syncRentalFields();photo="";videoFile=null;$("#photoWrap").hidden=true;$("#videoStatus").textContent="";step=0;wizard();location.hash="cabinet";toast("E'lon kabinetga saqlandi")};
 $("#prevB").onclick=()=>{step--;wizard()};
-$("#photo").onchange=e=>{const file=e.target.files[0];photo="";if(!file)return;const img=new Image;img.onload=()=>{const k=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.7);URL.revokeObjectURL(img.src)};img.onerror=()=>toast("Rasmni ochib bo‘lmadi");img.src=URL.createObjectURL(file)};
-["q","fk","fr"].forEach(i=>$("#"+i).oninput=render);
+function syncVisual(){const mode=$("#visual").value;$("#photoWrap").hidden=mode!=="photo";if(mode==="icon"){photo="";$("#photo").value=""}if(step===2)$("#prev").innerHTML=card({...Object.fromEntries(new FormData($("#f"))),id:"",photo,price:$("#f").price.value||"Kelishiladi"})}$("#visual").onchange=syncVisual;$("#video").onchange=e=>{const file=e.target.files[0];videoFile=null;if(!file){$("#videoStatus").textContent="";return}if(!file.type.startsWith("video/")){toast("Video faylini tanlang");e.target.value="";return}if(file.size>20*1024*1024){toast("Video hajmi 20 MB dan oshmasin");e.target.value="";return}const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);if(!Number.isFinite(v.duration)||v.duration>60){toast("Video 1 daqiqadan oshmasligi kerak");e.target.value="";return}videoFile=file;$("#videoStatus").textContent="Video tayyor: "+file.name};v.onerror=()=>{toast("Videoni ochib bo‘lmadi");e.target.value=""};v.src=URL.createObjectURL(file)};$("#photo").onchange=e=>{const file=e.target.files[0];photo="";if(!file){if(step===2)syncVisual();return}if(!file.type.startsWith("image/")){toast("Faqat rasm faylini tanlang");e.target.value="";return}const img=new Image;img.onload=()=>{const k=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.7);URL.revokeObjectURL(img.src);if(step===2)syncVisual()};img.onerror=()=>toast("Rasmni ochib bo‘lmadi");img.src=URL.createObjectURL(file)};
+function syncRentalFields(){const show=$("#f").kind.value==="offer";$("#rentalFields").hidden=!show;$("#rentalOptions").hidden=!show||$("#offerFormat").value!=="rental"}$("#f").kind.onchange=syncRentalFields;$("#offerFormat").onchange=syncRentalFields;syncRentalFields();["q","fk","fr","fd","fscope"].forEach(i=>$("#"+i).oninput=render);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-id],[data-cat],[data-close],[data-fav],[data-del],[data-make],[data-deal],[data-copy]");if(!b)return;const d=b.dataset,find=id=>all().find(x=>x.id===id);
-if("cat"in d){cat=d.cat;render()}else if("close"in d)$("#dlg").close();else if(d.id)detail(find(d.id));else if(d.fav){const f=get(F,[]);set(F,f.includes(d.fav)?f.filter(i=>i!==d.fav):[...f,d.fav]);render();detail(find(d.fav))}
+if("cat"in d){cat=d.cat;render()}else if("close"in d)$("#dlg").close();else if(d.id){const x=find(d.id);detail(x);if(x&&x.videoId){const box=document.createElement("div");box.className="detail-video";box.innerHTML="<b>Video</b><video id=\"detailVideo\" controls playsinline preload=\"metadata\"></video>";$("#dlg").append(box);loadDetailVideo(x.videoId)}}else if(d.fav){const f=get(F,[]);set(F,f.includes(d.fav)?f.filter(i=>i!==d.fav):[...f,d.fav]);render();detail(find(d.fav))}
 else if(d.del){if(!d.sure){d.sure=1;b.textContent="Aniq o‘chirilsinmi?";return}for(const k of[P,"imkon-birja-user-listings-v1"])set(k,get(k,[]).filter(x=>x.id!==d.del));$("#dlg").close();render()}
 else if(d.make)dealForm(find(d.make));else if(d.deal)dealView(get(B,[])[d.deal]);else if("copy"in d){$("#dt").select();toast(document.execCommand("copy")?"Nusxa olindi":"Matnni qo‘lda nusxalang")}});
 document.addEventListener("submit",e=>{if(e.target.id!=="df")return;e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),title=e.target.dataset.title,date=new Date().toLocaleDateString("ru-RU");
