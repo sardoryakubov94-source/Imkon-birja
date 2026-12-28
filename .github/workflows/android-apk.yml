@@ -2,7 +2,7 @@ name: Build IMKON BIRJA APK
 
 on:
   push:
-    branches: [ feature/android-apk-and-web-polish ]
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Copy web app into APK assets
+        run: cp index.html app/src/main/assets/index.html
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - name: Upload APK

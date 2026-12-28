@@ -13,7 +13,11 @@ import android.webkit.WebViewClient;
 import android.graphics.Color;
 import android.view.View;
 import android.view.Window;
-import android.view.WindowManager;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
+import android.content.ClipData;
+import android.graphics.Insets;
+import android.os.Build;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -56,6 +60,9 @@ public class MainActivity extends Activity {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
                 fileCallback = callback;
                 Intent intent = params.createIntent();
+                if (params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) {
+                    intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                }
                 try {
                     startActivityForResult(intent, FILE_CHOOSER_REQUEST);
                     return true;
@@ -66,7 +73,19 @@ public class MainActivity extends Activity {
             }
         });
 
-        setContentView(webView);
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.rgb(16, 38, 61));
+        root.addView(webView);
+        // Android 15+ draws under the system bars, so keep the page clear of them and the keyboard.
+        if (Build.VERSION.SDK_INT >= 35) {
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
+                Insets i = insets.getInsets(WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                v.setPadding(i.left, i.top, i.right, i.bottom);
+                return WindowInsets.CONSUMED;
+            });
+        }
+        setContentView(root);
         webView.loadUrl("file:///android_asset/index.html");
     }
 
@@ -75,6 +94,11 @@ public class MainActivity extends Activity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == FILE_CHOOSER_REQUEST && fileCallback != null) {
             Uri[] result = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+            ClipData clip = data == null ? null : data.getClipData();
+            if (resultCode == RESULT_OK && clip != null) {
+                result = new Uri[clip.getItemCount()];
+                for (int i = 0; i < result.length; i++) result[i] = clip.getItemAt(i).getUri();
+            }
             fileCallback.onReceiveValue(result);
             fileCallback = null;
         }
@@ -82,8 +106,12 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) webView.goBack();
-        else super.onBackPressed();
+        if (webView == null) { finish(); return; }
+        webView.evaluateJavascript("!!(window.appBack && window.appBack())", handled -> {
+            if ("true".equals(handled) || webView == null) return;
+            if (webView.canGoBack()) webView.goBack();
+            else finish();
+        });
     }
 
     @Override
