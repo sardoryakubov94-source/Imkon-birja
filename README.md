@@ -1,5 +1,5 @@
 # IMKON BIRJA
-### Imkoniyatlar uchrashadigan joy.
+### Har bir imkoniyat — qiymat.\n\n*Imkoniyatlar uchrashadigan joy.*
 
 **IMKON BIRJA** — foydalanilmayotgan moddiy, texnik, ishlab chiqarish va xizmat ko‘rsatish imkoniyatlarini ularga ehtiyoj bildirayotgan shaxslar va korxonalar bilan bog‘laydigan universal imkoniyatlar bozori.
 
@@ -26,7 +26,7 @@ Har qanday foydalanilmayotgan resurs iqtisodiy qiymatga ega. Platforma taklif va
 - Moslashuvchan mobil va desktop interfeys
 
 ## Hozirgi texnik holat
-Hozirgi MVP — statik frontend prototipi (index.html). E'lon qo‘shish faqat joriy brauzer sessiyasidagi demo holatida ishlaydi. Hozircha autentifikatsiya, server bazasi, haqiqiy aloqa, to‘lovlar, verifikatsiya va admin panel ulanmagan.
+Hozirgi MVP — statik frontend prototipi (index.html). Foydalanuvchi joylashtirgan e'lonlar localStorage orqali shu qurilma brauzerida saqlanadi. Bu server bazasi emas va boshqa qurilmalarga sinxronlanmaydi. Hozircha autentifikatsiya, server bazasi, haqiqiy aloqa, to‘lovlar, verifikatsiya va admin panel ulanmagan.
 
 ## Keyingi ishlab chiqish bosqichlari
 1. Mahsulot talablari va e'lon ma'lumotlar modelini yakunlash.
