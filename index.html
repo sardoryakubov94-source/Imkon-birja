@@ -442,10 +442,10 @@ const fill=(el,a,empty)=>$(el).innerHTML=a.length?a.map(card).join(""):`<div cla
 /* Qidiruv uchun yozilishlarni birxillashtirish va ma'nodosh atamalar */
 const normSearch=s=>String(s||"").toLocaleLowerCase("uz").replace(/[’‘`´ʻʼ]/g,"'").replace(/[ʻ']/g,"").replace(/o‘|o'/g,"o").replace(/g‘|g'/g,"g").replace(/shch/g,"sh").replace(/[^a-z0-9а-яё]+/gi," ").trim().replace(/\\s+/g," ");
 const SEARCH_GROUPS=[
- ["fura","furа","yuk mashinasi","yuk avtomobili","yuk transporti","kamaz","shacman","tyagach","tirkama","pritsep","tentli mashina","gruzovik","грузовик","фура","тягач","прицеп"],
+ ["fura","yuk mashinasi","yuk avtomobili","yuk transporti","kamaz","shacman","tyagach","tirkama","pritsep","tentli mashina","gruzovik","грузовик","фура","тягач","прицеп"],
  ["tikuv sexi","tikuv tsexi","tikuvchilik sexi","tikuvchilik","tikuv","chevarchilik","chevar","tikuvchi","tikuv mashinasi","shвейный цех","швейный цех","швея"],
  ["ombor","sklad","saqlash joyi","tovar saqlash","warehouse","склад"],
- ["payvandlash","svarka","payvandchi"," сварка","сварщик"],
+ ["payvandlash","svarka","payvandchi","сварка","сварщик"],
  ["ekskavator","pogruzchik","yuklagich","maxsus texnika","экскаватор","погрузчик"],
  ["ijara","arenda","vaqtincha foydalanish","ijaraga beriladi","ijaraga kerak","аренда"],
  ["yuk tashish","logistika","transport xizmati","yuk yetkazish","gruz tashish","грузоперевозка"]
