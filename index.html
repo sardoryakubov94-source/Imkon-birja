@@ -473,7 +473,7 @@ const SEARCH_SUFFIXES=["laridan","chilik","chilar","lari","ning","dagi","dan","l
 function searchTokens(s){return normSearch(s).split(" ").filter(Boolean).map(w=>{let t=w;for(const z of SEARCH_SUFFIXES){if(t.length-z.length>=4&&t.endsWith(z)){t=t.slice(0,-z.length);break}}return t})}
 function editDistanceOne(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return d+(i<a.length||j<b.length?1:0)<=1}
 function searchScore(x,query){
- const q=normSearch(query);if(!q)return 1;
+ const q=normSearch(query);if(!q)return 100;
  const hay=normSearch([x.title,x.desc,x.cat,x.city,x.tags,x.keywords].filter(Boolean).join(" "));if(!hay)return 0;
  if(hay.includes(q))return 100;
  const qt=searchTokens(q),ht=searchTokens(hay);let score=0;
