@@ -41,3 +41,10 @@ Hozirgi MVP — statik frontend prototipi (index.html). Foydalanuvchi joylashtir
 index.html faylini brauzerda ochish kifoya. GitHub Pages orqali statik demo sifatida ham joylashtirish mumkin.
 
 > Muhim: demo e'lonlari real buyurtma yoki tasdiqlangan foydalanuvchi ma'lumotlari emas. Haqiqiy savdo va to‘lovlar uchun backend hamda xavfsizlik mexanizmlari alohida ishlab chiqiladi.
+
+## Interfeys va dizayn
+- Professional, moslashuvchan desktop va mobil interfeys.
+- To‘q ko‘k, oq va zumrad-yashil ranglar tizimi.
+- Resurs va ehtiyoj uchrashuvini ifodalovchi vizual bosh panel.
+- Yo‘nalish kartalari, qidiruv filtrlari va e’lon kartalari.
+- Mobil ekranlar uchun alohida moslashuv va qulay boshqaruv.
