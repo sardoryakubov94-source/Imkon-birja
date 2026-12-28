@@ -111,13 +111,129 @@ dialog input,dialog select,dialog textarea{background:rgba(255,255,255,.12)!impo
   .stats b{font-size:30px}
   nav a:hover{background:#ffffff0d}
 }
+
+/* IMKON BIRJA — bespoke professional exchange layout */
+:root{--ink:#10283e;--mint:#78d2b1;--panel:rgba(115,151,178,.17);--line:rgba(201,222,236,.2)}
+#market{display:block}
+.market-intro{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:34px 38px;margin:0 0 18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(112deg,rgba(9,29,49,.96),rgba(27,66,84,.9));box-shadow:0 18px 45px #061a2b25}
+.market-intro-copy{max-width:720px}
+.market-kicker{display:inline-block;color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.16em}
+.market-intro h1{margin:10px 0 12px;font-size:clamp(30px,3.2vw,44px);line-height:1.12;letter-spacing:-.035em}
+.market-intro h1 em{font-style:normal;color:var(--mint)}
+.market-intro-copy p{max-width:660px;margin:0;color:#c4d4df;font-size:15px;line-height:1.7}
+.market-intro-action{flex:0 0 230px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid #ffffff17}
+.market-intro-action>span{font-size:13px;color:#d4e2e9;font-weight:650}
+.market-intro-action .b{width:100%;white-space:nowrap;padding:13px 14px}
+.market-intro-action small{font-size:11px;color:#a9c0cf}
+.market-search-panel{padding:17px 20px 19px;margin-bottom:18px;border:1px solid var(--line);border-radius:16px;background:rgba(111,148,174,.14)}
+.market-search-label{margin:0 0 9px;color:#d9e6ed;font-size:12px;font-weight:750;letter-spacing:.04em}
+.market-search-row{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:10px}
+.market-search-input{display:flex;align-items:center;gap:10px;min-width:0;padding:0 14px;border:1px solid #c6d9e4;border-radius:10px;background:#f7fafc;color:#35556a}
+.market-search-input .ic{color:#56798e}
+.market-search-input input{height:48px;padding:0;border:0!important;outline:0;background:transparent!important;color:#18364b!important;box-shadow:none}
+.market-search-input input::placeholder{color:#718796}
+.market-search-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.market-search-filters select{min-width:0;height:48px;padding:0 12px;background:#f7fafc!important;color:#18364b!important;border-color:#c6d9e4!important}
+.market-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start}
+.market-sidebar{padding:18px 15px;border:1px solid var(--line);border-radius:16px;background:rgba(112,148,174,.13)}
+.sidebar-heading{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 13px;border-bottom:1px solid var(--line);color:#f4f8fb;font-size:15px;font-weight:750}
+.sidebar-heading small{font-size:10px;font-weight:500;color:#a9c0cf}
+.market-sidebar .chips{display:flex;flex-direction:column;gap:4px;padding:11px 0}
+.market-sidebar .chip{display:flex;align-items:center;gap:10px;width:100%;padding:10px 9px;border:1px solid transparent;border-radius:9px;background:transparent!important;color:#d1e0e8!important;text-align:left;font-size:12px}
+.market-sidebar .chip .ic{width:18px;height:18px;color:#8eb9c8}
+.market-sidebar .chip.on{background:rgba(120,210,177,.15)!important;border-color:rgba(120,210,177,.22);color:#9ce4c9!important;font-weight:750}
+.market-sidebar .chip:hover{background:#ffffff0a!important}
+.sidebar-promo{margin-top:12px;padding:14px;border-radius:12px;background:linear-gradient(145deg,#173c50,#214e5e);border:1px solid #ffffff14}
+.sidebar-promo-icon{display:grid;place-items:center;width:31px;height:31px;margin-bottom:10px;border-radius:9px;background:#78d2b122;color:#8de0bf}
+.sidebar-promo strong{display:block;color:#f5f9fb;font-size:12px}
+.sidebar-promo p{margin:6px 0 10px;color:#b8cbd6;font-size:11px;line-height:1.5}
+.sidebar-promo a{color:#8de0bf;font-size:11px;font-weight:750;text-decoration:none}
+.sidebar-promo a span{font-size:16px;margin-left:4px}
+.market-main{min-width:0}
+.results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:3px 2px 13px;border-bottom:1px solid var(--line)}
+.results-head h2{margin:3px 0 1px;font-size:22px;letter-spacing:-.02em}
+.results-head p{margin:0;color:#b7cad6;font-size:12px}
+.results-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #8bd8bb33;border-radius:30px;color:#a3e3c9;font-size:11px;white-space:nowrap}
+.results-status i{width:7px;height:7px;border-radius:50%;background:#6bd5a8;box-shadow:0 0 0 4px #6bd5a81c}
+.market-main .grid{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.market-main .card{display:flex;align-items:center;gap:15px;min-height:112px;padding:15px 17px;border:1px solid #c6d9e4;background:rgba(180,205,222,.19)!important;color:#f3f8fb!important;border-radius:13px;text-align:left;transition:background .16s,border-color .16s,transform .16s}
+.market-main .card:hover{background:rgba(180,205,222,.27)!important;border-color:#86b9c9;transform:translateY(-1px)}
+.market-main .card .th{width:62px;height:62px;border-radius:12px;background:#d5e8e8;color:#176c60}
+.market-main .listing-info{flex:1;min-width:0}
+.listing-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.listing-meta .tag{font-size:10px;letter-spacing:.08em}
+.listing-location{font-size:11px;color:#c0d0dc}
+.market-main .card strong{font-size:15px;color:#f8fbfd;line-height:1.4}
+.listing-desc{margin:5px 0 0;color:#b9cbd6;font-size:11px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.listing-side{display:flex;flex:0 0 155px;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.listing-side b{font-size:14px;color:#a5e3ca;line-height:1.3}
+.listing-side span{font-size:10px;color:#c2d4de}
+.listing-side i{font-style:normal;color:#83d9b8;font-size:15px;margin-left:3px}
+@media(max-width:900px){.market-intro{padding:27px 24px}.market-layout{grid-template-columns:210px minmax(0,1fr)}.market-search-row{grid-template-columns:minmax(0,1fr) 280px}}
+@media(max-width:759px){
+ .market-intro{display:block;padding:25px 20px;margin-bottom:13px;border-radius:17px}
+ .market-intro h1{font-size:29px}
+ .market-intro-copy p{font-size:13px}
+ .market-intro-action{display:none}
+ .market-search-panel{padding:13px;margin-bottom:12px}
+ .market-search-row{grid-template-columns:1fr;gap:8px}
+ .market-search-input input{height:46px;font-size:13px}
+ .market-search-filters{grid-template-columns:1fr 1fr}
+ .market-search-filters select{height:43px;font-size:12px}
+ .market-layout{display:flex;flex-direction:column;gap:12px}
+ .market-sidebar{width:100%;padding:12px 12px 8px}
+ .sidebar-heading{padding-bottom:8px}
+ .market-sidebar .chips{flex-direction:row;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+ .market-sidebar .chips::-webkit-scrollbar{display:none}
+ .market-sidebar .chip{width:auto;flex:0 0 auto;padding:8px 11px;border:1px solid #ffffff12;font-size:11px}
+ .market-sidebar .chip .ic{width:16px;height:16px}
+ .sidebar-promo{display:none}
+ .market-main{width:100%}
+ .results-head{padding:0 1px 10px}
+ .results-head h2{font-size:19px}
+ .market-main .grid{margin-top:9px;gap:8px}
+ .market-main .card{min-height:96px;padding:11px;gap:10px}
+ .market-main .card .th{width:49px;height:49px}
+ .market-main .card strong{font-size:13px}
+ .listing-meta{gap:6px;margin-bottom:3px}
+ .listing-meta .tag{font-size:9px}
+ .listing-location{font-size:10px}
+ .listing-desc{font-size:10px}
+ .listing-side{flex:0 0 100px;gap:5px}
+ .listing-side b{font-size:11px}
+ .listing-side span{font-size:9px}
+ .results-status{font-size:9px;padding:6px 8px}
+}
+@media(max-width:390px){.listing-side{flex-basis:82px}.market-main .card{gap:8px}.market-main .card .th{width:43px;height:43px}.listing-location{max-width:100%;}}
 </style></head><body><svg hidden><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6" /> <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" /> <path d="m21.5 21.5-1.4-1.4" /> <path d="M3.9 3.9 2.5 2.5" /> <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" /></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M17 18h1" /> <path d="M12 18h1" /> <path d="M7 18h1" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10" /> <path d="M10 20c5.5-2.5.8-6.4 3-10" /> <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /> <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /> <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /> <path d="M2 7h20" /> <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></symbol><symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z" /> <path d="M6 18h12" /> <path d="M6 14h12" /> <rect width="12" height="12" x="6" y="10" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg>
 <header><div class="w"><b>IMKON BIRJA</b><a class="b" href="#post"><svg class="ic"><use href="#i-plus"/></svg> E'lon berish</a></div></header>
 <nav><a href="#market"><svg class="ic"><use href="#i-store"/></svg>Bozor</a><a href="#post"><svg class="ic"><use href="#i-circle-plus"/></svg>E'lon berish</a><a href="#cabinet"><svg class="ic"><use href="#i-layout-dashboard"/></svg>Kabinet</a></nav>
 <main class="w">
-<section id="market"><div class="hero"><h1>Bo‘sh imkoniyatni ishga soling</h1><div class="mu">Resurs egasi va ehtiyoji borlar uchrashadigan joy</div></div>
-<input id="q" type="search" placeholder="Ombor, stanok, yuk mashinasi..." aria-label="Qidirish" style="margin-top:14px"><div class="chips" id="cats"></div>
-<div class="two"><select id="fk" aria-label="Tur"><option value="">Taklif va talab</option><option value="offer">Takliflar</option><option value="need">Talablar</option></select><select id="fr" aria-label="Hudud"></select></div><div class="grid" id="list"></div></section>
+<section id="market">
+<div class="market-intro">
+  <div class="market-intro-copy">
+    <span class="market-kicker">IMKONIYATLAR BIRJASI</span>
+    <h1>Kerakli resursni toping.<br><em>Imkoniyatni ishga soling.</em></h1>
+    <p>Bo‘sh ishlab chiqarish quvvati, texnika, transport, joy yoki xizmat — talab va taklifni bir maydonda uchrashtiring.</p>
+  </div>
+  <div class="market-intro-action"><span>O‘z imkoniyatingiz bormi?</span><a class="b" href="#post"><svg class="ic"><use href="#i-plus"/></svg> E’lon joylashtirish</a><small>Taklif ham, talab ham qabul qilinadi</small></div>
+</div>
+<div class="market-search-panel">
+  <label class="market-search-label" for="q">Birjadan izlash</label>
+  <div class="market-search-row"><div class="market-search-input"><svg class="ic"><use href="#i-layout-grid"/></svg><input id="q" type="search" placeholder="Masalan: tikuv sexi, ombor, yuk mashinasi..." aria-label="Qidirish"></div><div class="market-search-filters"><select id="fk" aria-label="E’lon turi"><option value="">Taklif va talab</option><option value="offer">Takliflar</option><option value="need">Talablar</option></select><select id="fr" aria-label="Hudud"></select></div></div>
+</div>
+<div class="market-layout">
+  <aside class="market-sidebar">
+    <div class="sidebar-heading"><span>Yo‘nalishlar</span><small>Bo‘lim tanlang</small></div>
+    <div class="chips" id="cats"></div>
+    <div class="sidebar-promo"><span class="sidebar-promo-icon">${I("file-text")}</span><strong>Imkoniyatingizni e’lon qiling</strong><p>Resursingiz yoki ehtiyojingizni birjaga joylashtiring.</p><a href="#post">E’lon berish <span>→</span></a></div>
+  </aside>
+  <div class="market-main">
+    <div class="results-head"><div><span class="market-kicker">BOZOR</span><h2>Faol e’lonlar</h2><p>Takliflar va talablar bir joyda</p></div><span class="results-status"><i></i> Birja maydoni</span></div>
+    <div class="grid" id="list"></div>
+  </div>
+</div>
+</section>
 <section id="post" hidden><form class="form" id="f" novalidate><h1>E'lon berish</h1><div class="mu" id="stepName"></div><div class="prog"><i></i><i></i><i></i></div>
 <fieldset><label>E'lon turi<select name="kind"><option value="offer">Menda imkoniyat bor (taklif)</option><option value="need">Menga imkoniyat kerak (talab)</option></select></label><label>Yo‘nalish<select name="cat"></select></label><label>Hudud<select name="city"></select></label></fieldset>
 <fieldset><label>Sarlavha<input name="title" maxlength="90" required placeholder="200 m² quruq ombor bo‘sh"></label><label>Tavsif<textarea name="desc" maxlength="500" required placeholder="Hajmi, holati, bo‘sh vaqti, shartlari"></textarea></label><label>Narx<input name="price" placeholder="Bo‘sh qolsa: Kelishiladi"></label><label>Rasm (ixtiyoriy)<input type="file" id="photo" accept="image/*"></label></fieldset>
@@ -136,7 +252,7 @@ const mine=()=>[...get(P,[]),...get("imkon-birja-user-listings-v1",[])],all=()=>
 let cat="",step=0,photo="",tm;
 function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,2600)}
 const thumb=x=>/^data:image\//.test(x.photo)?`<img class="th" alt="" src="${esc(x.photo)}">`:`<span class="th">${I((C.find(c=>c[0]===x.cat)||C[9])[1])}</span>`;
-const card=x=>`<button type="button" class="card" data-id="${esc(x.id)}">${thumb(x)}<div><span class="tag ${x.kind}">${x.kind==="need"?"Talab":"Taklif"}${x.demo?" · namuna":x.status?" · to‘lov kutilmoqda":""}</span><strong>${esc(x.title)}</strong><div class="mu">${esc(x.city)} · ${esc(x.cat)}</div><b>${esc(x.price)}</b></div></button>`;
+const card=x=>`<button type="button" class="card" data-id="${esc(x.id)}">${thumb(x)}<div class="listing-info"><div class="listing-meta"><span class="tag ${x.kind}">${x.kind==="need"?"TALAB":"TAKLIF"}${x.demo?" · NAMUNA":x.status?" · TO‘LOV KUTILMOQDA":""}</span><span class="listing-location">${esc(x.city)} · ${esc(x.cat)}</span></div><strong>${esc(x.title)}</strong><p class="listing-desc">${esc(x.desc)}</p></div><div class="listing-side"><b>${esc(x.price)}</b><span>Batafsil <i>→</i></span></div></button>`;
 const fill=(el,a,empty)=>$(el).innerHTML=a.length?a.map(card).join(""):`<div class="mu">${empty}</div>`;
 function render(){const q=$("#q").value.toLowerCase(),k=$("#fk").value,r=$("#fr").value;
 $("#cats").innerHTML=[["","layout-grid"],...C].map(c=>`<button class="chip ${c[0]===cat?"on":""}" data-cat="${c[0]}">${I(c[1])} ${c[0]||"Barchasi"}</button>`).join("");
