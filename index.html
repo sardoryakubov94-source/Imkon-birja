@@ -439,9 +439,30 @@ function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeou
 const thumb=x=>/^data:image\//.test(x.photo)?`<img class="th" alt="" src="${esc(x.photo)}">`:`<span class="th">${I((C.find(c=>c[0]===x.cat)||C[9])[1])}</span>`;
 const card=x=>`<button type="button" class="card" data-id="${esc(x.id)}">${thumb(x)}<div class="listing-info"><div class="listing-meta"><span class="tag ${x.kind}">${x.kind==="need"?"TALAB":"TAKLIF"}${x.demo?" · NAMUNA":x.status?" · TO‘LOV KUTILMOQDA":""}</span><span class="listing-location">${esc(x.city)} · ${esc(x.cat)}</span></div><strong>${esc(x.title)}</strong><p class="listing-desc">${esc(x.desc)}</p></div><div class="listing-side"><b>${esc(x.price)}</b><span>Batafsil <i>→</i></span></div></button>`;
 const fill=(el,a,empty)=>$(el).innerHTML=a.length?a.map(card).join(""):`<div class="mu">${empty}</div>`;
-function render(){const q=$("#q").value.toLowerCase(),k=$("#fk").value,r=$("#fr").value;
+/* Qidiruv uchun yozilishlarni birxillashtirish va ma'nodosh atamalar */
+const normSearch=s=>String(s||"").toLocaleLowerCase("uz").replace(/[’‘`´ʻʼ]/g,"'").replace(/[ʻ']/g,"").replace(/o‘|o'/g,"o").replace(/g‘|g'/g,"g").replace(/shch/g,"sh").replace(/[^a-z0-9а-яё]+/gi," ").trim().replace(/\\s+/g," ");
+const SEARCH_GROUPS=[
+ ["fura","furа","yuk mashinasi","yuk avtomobili","yuk transporti","kamaz","shacman","tyagach","tirkama","pritsep","tentli mashina","gruzovik","грузовик","фура","тягач","прицеп"],
+ ["tikuv sexi","tikuv tsexi","tikuvchilik sexi","tikuvchilik","tikuv","chevarchilik","chevar","tikuvchi","tikuv mashinasi","shвейный цех","швейный цех","швея"],
+ ["ombor","sklad","saqlash joyi","tovar saqlash","warehouse","склад"],
+ ["payvandlash","svarka","payvandchi"," сварка","сварщик"],
+ ["ekskavator","pogruzchik","yuklagich","maxsus texnika","экскаватор","погрузчик"],
+ ["ijara","arenda","vaqtincha foydalanish","ijaraga beriladi","ijaraga kerak","аренда"],
+ ["yuk tashish","logistika","transport xizmati","yuk yetkazish","gruz tashish","грузоперевозка"]
+];
+function smartSearchMatch(x,query){
+ const q=normSearch(query);
+ if(!q)return true;
+ const hay=normSearch([x.title,x.desc,x.cat,x.city].join(" "));
+ if(hay.includes(q))return true;
+ const group=SEARCH_GROUPS.find(g=>g.some(term=>normSearch(term)===q||q.includes(normSearch(term))));
+ if(group&&group.some(term=>hay.includes(normSearch(term))))return true;
+ const words=q.split(" ").filter(w=>w.length>1);
+ return words.length>1&&words.every(w=>hay.includes(w));
+}
+function render(){const q=$("#q").value,k=$("#fk").value,r=$("#fr").value;
 $("#cats").innerHTML=[["","layout-grid"],...C].map(c=>`<button class="chip ${c[0]===cat?"on":""}" data-cat="${c[0]}">${I(c[1])} ${c[0]||"Barchasi"}</button>`).join("");
-fill("#list",pub().filter(x=>(!cat||x.cat===cat)&&(!k||x.kind===k)&&(!r||x.city===r)&&(x.title+" "+x.desc).toLowerCase().includes(q)),"Mos e'lon topilmadi. Filtrni o‘zgartiring yoki o‘zingiz e'lon bering.");
+fill("#list",pub().filter(x=>(!cat||x.cat===cat)&&(!k||x.kind===k)&&(!r||x.city===r)&&smartSearchMatch(x,q)),"Mos e'lon topilmadi. Filtrni o‘zgartiring yoki o‘zingiz e'lon bering.");
 const m=mine(),f=get(F,[]),d=get(B,[]);$("#st").innerHTML=[[m.length,"E'lonlarim"],[f.length,"Saqlangan"],[d.length,"Bitimlar"]].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join("");
 fill("#mine",m,'Hali e\'lon yo‘q. <a href="#post">Birinchisini bering</a>.');fill("#fav",all().filter(x=>f.includes(x.id)),"E'londagi “Saqlash” tugmasi bilan qo‘shing.");
 $("#deals").innerHTML=d.length?d.map((t,i)=>`<button class="card" data-deal="${i}"><span class="th">${I("file-text")}</span><div><strong>${esc(t.title)}</strong><div class="mu">${esc(t.date)} · qoralama</div></div></button>`).join(""):'<div class="mu">E\'lon ichidan ixtiyoriy bitim tuzishingiz mumkin.</div>'}
