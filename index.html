@@ -439,31 +439,66 @@ function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeou
 const thumb=x=>/^data:image\//.test(x.photo)?`<img class="th" alt="" src="${esc(x.photo)}">`:`<span class="th">${I((C.find(c=>c[0]===x.cat)||C[9])[1])}</span>`;
 const card=x=>`<button type="button" class="card" data-id="${esc(x.id)}">${thumb(x)}<div class="listing-info"><div class="listing-meta"><span class="tag ${x.kind}">${x.kind==="need"?"TALAB":"TAKLIF"}${x.demo?" · NAMUNA":x.status?" · TO‘LOV KUTILMOQDA":""}</span><span class="listing-location">${esc(x.city)} · ${esc(x.cat)}</span></div><strong>${esc(x.title)}</strong><p class="listing-desc">${esc(x.desc)}</p></div><div class="listing-side"><b>${esc(x.price)}</b><span>Batafsil <i>→</i></span></div></button>`;
 const fill=(el,a,empty)=>$(el).innerHTML=a.length?a.map(card).join(""):`<div class="mu">${empty}</div>`;
-/* Qidiruv uchun yozilishlarni birxillashtirish va ma'nodosh atamalar */
-const normSearch=s=>String(s||"").toLocaleLowerCase("uz").replace(/[’‘`´ʻʼ]/g,"'").replace(/[ʻ']/g,"").replace(/o‘|o'/g,"o").replace(/g‘|g'/g,"g").replace(/shch/g,"sh").replace(/[^a-z0-9а-яё]+/gi," ").trim().replace(/\s+/g," ");
+/* Universal qidiruv: transliteratsiya, sinonimlar, imlo xatolari va moslik reytingi */
+const CYR_TO_LAT={"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ц":"ts","ч":"ch","ш":"sh","щ":"sh","ъ":"","ы":"i","ь":"","э":"e","ю":"yu","я":"ya","ў":"o","қ":"q","ғ":"g","ҳ":"h"};
+function translitSearch(s){return Array.from(String(s||"").toLocaleLowerCase("uz")).map(ch=>CYR_TO_LAT[ch]??ch).join("")}
+const normSearch=s=>translitSearch(s).replace(/[’‘\x60´ʻʼ']/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
 const SEARCH_GROUPS=[
- ["fura","yuk mashinasi","yuk avtomobili","yuk transporti","kamaz","shacman","tyagach","tirkama","pritsep","tentli mashina","gruzovik","грузовик","фура","тягач","прицеп"],
- ["tikuv sexi","tikuv tsexi","tikuvchilik sexi","tikuvchilik","tikuv","chevarchilik","chevar","tikuvchi","tikuv mashinasi","shвейный цех","швейный цех","швея"],
- ["ombor","sklad","saqlash joyi","tovar saqlash","warehouse","склад"],
- ["payvandlash","svarka","payvandchi","сварка","сварщик"],
- ["ekskavator","pogruzchik","yuklagich","maxsus texnika","экскаватор","погрузчик"],
- ["ijara","arenda","vaqtincha foydalanish","ijaraga beriladi","ijaraga kerak","аренда"],
- ["yuk tashish","logistika","transport xizmati","yuk yetkazish","gruz tashish","грузоперевозка"],
- ["evakuator","avto evakuator","evakuatsiya xizmati","mashina evakuatori","nosoz avtomobilni olib ketish","avtomobil tashish","mashina tashish","эвакуатор","эвакуация автомобиля","автоэвакуатор"]
+["fura","yuk mashinasi","yuk avtomobili","yuk transporti","kamaz","shacman","tyagach","tirkama","pritsep","tentli mashina","gruzovik","фура","грузовик","тягач","прицеп"],
+["tikuv sexi","tikuv tsexi","tikuvchilik sexi","tikuvchilik","tikuv","chevarchilik","chevar","tikuvchi","tikuv mashinasi","tikuv uskunasi","tikuv fabrikasi","швейный цех","швея","швейная машина"],
+["ombor","sklad","saqlash joyi","tovar saqlash","mahsulot saqlash","omborxona","warehouse","склад","хранилище"],
+["payvandlash","svarka","payvandchi","payvandlash apparati","сварка","сварщик"],
+["ekskavator","pogruzchik","yuklagich","maxsus texnika","buldozer","traktor","avtokran","экскаватор","погрузчик","бульдозер","трактор","автокран"],
+["ijara","arenda","vaqtincha foydalanish","ijaraga beriladi","ijaraga kerak","ijaraga olaman","prokat","аренда","сдам","снять","прокат"],
+["yuk tashish","logistika","transport xizmati","yuk yetkazish","gruz tashish","yuk olib borish","yuk eltish","грузоперевозка","доставка груза","перевозка"],
+["evakuator","avto evakuator","evakuatsiya xizmati","mashina evakuatori","nosoz avtomobilni olib ketish","avtomobil tashish","mashina tashish","эвакуатор","эвакуация автомобиля","автоэвакуатор"],
+["bino","bino ijarasi","noturar joy","ishlab chiqarish binosi","sex","ustaxona","do‘kon","ofis","магазин","помещение","здание","офис"],
+["yer","yer maydoni","dala","tomorqa","qishloq xo‘jaligi yeri","ферма","земля","участок","поле"],
+["qurilish","qurilish xizmati","usta","quruvchi","ta'mirlash","remont","строительство","ремонт","строитель","мастер"],
+["elektrik","elektr ustasi","elektr montaj","santexnik","tesisatchi","konditsioner ustasi","электрик","сантехник"],
+["oshxona","kafe","restoran","ovqatlanish joyi","oshpaz","catering","кафе","ресторан","повар"],
+["mebel","mebel yasash","duradgor","yog‘ochsoz","stol stul","мебель","столяр"],
+["kompyuter","printer","nusxa ko‘chirish","poligrafiya","bosmaxona","kompyuter xizmati","принтер","типография","копицентр"],
+["sovutkich","muzlatkich","holodilnik","sovutish uskunasi","холодильник","морозильник"],
+["generator","elektr generator","elektr ta'minoti","generator ijarasi","генератор"],
+["yuk ko‘tarish","kran","lift","tal","ko‘tarma","подъемник","кран","таль"],
+["suv","suv tashish","suv yetkazish","suv nasosi","nasos","водовоз","насос"],
+["tozalash","cleaning","farrosh","kir yuvish","kimyoviy tozalash","уборка","клининг","химчистка"],
+["foto","video","fotograf","videograf","videoga olish","montaj","фотограф","видеограф"],
+["dastgoh","uskuna","jihoz","stanok","asbob","ishlab chiqarish uskunasi","оборудование","станок","инструмент"],
+["xodim","ishchi","mutaxassis","usta kerak","ishchi kerak","yollash","персонал","сотрудник","работник"],
+["hamkor","sherik","investor","sarmoyador","hamkorlik","партнер","инвестор","сотрудничество"]
 ];
-function smartSearchMatch(x,query){
- const q=normSearch(query);
- if(!q)return true;
- const hay=normSearch([x.title,x.desc,x.cat,x.city].join(" "));
- if(hay.includes(q))return true;
- const group=SEARCH_GROUPS.find(g=>g.some(term=>normSearch(term)===q||q.includes(normSearch(term))));
- if(group&&group.some(term=>hay.includes(normSearch(term))))return true;
- const words=q.split(" ").filter(w=>w.length>1);
- return words.length>1&&words.every(w=>hay.includes(w));
+const SEARCH_SUFFIXES=["laridan","chilik","chilar","lari","ning","dagi","dan","lik","ligi","chi","lar","ni","ga","da","si","im","ing","miz","ingiz","ный","ная","ное","ные","ами","ями","ов","ев","ия","и"];
+function searchTokens(s){return normSearch(s).split(" ").filter(Boolean).map(w=>{let t=w;for(const z of SEARCH_SUFFIXES){if(t.length-z.length>=4&&t.endsWith(z)){t=t.slice(0,-z.length);break}}return t})}
+function editDistanceOne(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return d+(i<a.length||j<b.length?1:0)<=1}
+function searchScore(x,query){
+ const q=normSearch(query);if(!q)return 1;
+ const hay=normSearch([x.title,x.desc,x.cat,x.city,x.tags,x.keywords].filter(Boolean).join(" "));if(!hay)return 0;
+ if(hay.includes(q))return 100;
+ const qt=searchTokens(q),ht=searchTokens(hay);let score=0;
+ for(const group of SEARCH_GROUPS){
+  const terms=group.map(normSearch);
+  const queryRelated=terms.some(t=>t===q||qt.some(w=>w.length>=3&&t.split(" ").includes(w)));
+  if(queryRelated&&terms.some(t=>hay.includes(t)))score=Math.max(score,82);
+ }
+ let matched=0;
+ for(const token of qt){
+  if(token.length<2)continue;
+  if(ht.some(w=>w===token)){matched++;continue}
+  if(token.length>=4&&ht.some(w=>w.startsWith(token)||token.startsWith(w))){matched+=.8;continue}
+  if(token.length>=5&&ht.some(w=>editDistanceOne(token,w))){matched+=.65;continue}
+  const related=SEARCH_GROUPS.some(g=>g.some(t=>normSearch(t).split(" ").includes(token))&&g.some(t=>hay.includes(normSearch(t))));
+  if(related)matched+=.75;
+ }
+ if(qt.length&&matched>0)score=Math.max(score,Math.round(65*matched/qt.length));
+ return score;
 }
+function smartSearchMatch(x,query){return searchScore(x,query)>=45}
+
 function render(){const q=$("#q").value,k=$("#fk").value,r=$("#fr").value;
 $("#cats").innerHTML=[["","layout-grid"],...C].map(c=>`<button class="chip ${c[0]===cat?"on":""}" data-cat="${c[0]}">${I(c[1])} ${c[0]||"Barchasi"}</button>`).join("");
-fill("#list",pub().filter(x=>(!cat||x.cat===cat)&&(!k||x.kind===k)&&(!r||x.city===r)&&smartSearchMatch(x,q)),"Mos e'lon topilmadi. Filtrni o‘zgartiring yoki o‘zingiz e'lon bering.");
+const matches=pub().filter(x=>(!cat||x.cat===cat)&&(!k||x.kind===k)&&(!r||x.city===r)).map(x=>({x,score:searchScore(x,q)})).filter(v=>v.score>=45).sort((a,b)=>b.score-a.score).map(v=>v.x);fill("#list",matches,"Mos e'lon topilmadi. Filtrni o‘zgartiring yoki o‘zingiz e'lon bering.");
 const m=mine(),f=get(F,[]),d=get(B,[]);$("#st").innerHTML=[[m.length,"E'lonlarim"],[f.length,"Saqlangan"],[d.length,"Bitimlar"]].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join("");
 fill("#mine",m,'Hali e\'lon yo‘q. <a href="#post">Birinchisini bering</a>.');fill("#fav",all().filter(x=>f.includes(x.id)),"E'londagi “Saqlash” tugmasi bilan qo‘shing.");
 $("#deals").innerHTML=d.length?d.map((t,i)=>`<button class="card" data-deal="${i}"><span class="th">${I("file-text")}</span><div><strong>${esc(t.title)}</strong><div class="mu">${esc(t.date)} · qoralama</div></div></button>`).join(""):'<div class="mu">E\'lon ichidan ixtiyoriy bitim tuzishingiz mumkin.</div>'}
