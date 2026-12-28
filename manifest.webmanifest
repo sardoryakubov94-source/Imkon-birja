@@ -1,0 +1,10 @@
+{
+  "name": "IMKON BIRJA",
+  "short_name": "IMKON BIRJA",
+  "description": "Har bir imkoniyat — qiymat.",
+  "lang": "uz",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f9fb",
+  "theme_color": "#10263d"
+}
