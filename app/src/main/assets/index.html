@@ -598,4 +598,46 @@ document.querySelector(".search-go").onclick=runSearch;$("#q").addEventListener(
 window.appBack=()=>{if(pick.open){pick.close();return true}if($("#dlg").open){$("#dlg").close();return true}if(step&&location.hash==="#post"){step--;wizard();return true}return false};
 onhashchange=route;wizard();route();
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
-</script></body></html>
+</script><style>
+#tg{border:1px solid #ffffff40;background:#ffffff14;color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;margin-left:8px;white-space:nowrap}
+.header-slogan{display:none!important}header .w{justify-content:space-between!important}
+#dirs{margin:14px 0}#dirs .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#dirs .dh b{font-size:17px}#dirs .dh button{border:0;background:none;color:#14a867;font-weight:700}
+.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.dt2{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid #ffffff1f;border-radius:14px;padding:12px 3px;background:#ffffff12;color:inherit;font-size:11.5px;font-weight:700;line-height:1.2;text-align:center}.dt2 .ic{width:30px;height:30px;color:var(--c)}.dt2.on{border:2px solid #14a867}
+#post-b{display:flex;justify-content:center;gap:8px;margin-top:12px;padding:13px;border-radius:14px;background:#0b7a5c;color:#fff!important;font-weight:700;text-decoration:none}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px;font-size:12px;border:0;background:none;color:#66757a}
+#market .market-sidebar{display:none!important}#market .market-layout{display:block!important}
+.pm{display:flex;gap:12px;align-items:center;width:100%;padding:14px 2px;border:0;border-bottom:1px solid #8883;background:none;color:inherit;text-align:left}
+html[data-theme=day] body{background:#f6f8fc!important;color:#0d1b36!important}
+html[data-theme=day] body::before,html[data-theme=day] body::after,html[data-theme=day] main::before{display:none!important}
+html[data-theme=day] header{background:#06214a!important}
+html[data-theme=day] body #market .market-intro{background:linear-gradient(150deg,#051a3d,#0d3a75)!important;border:0!important;border-radius:20px!important}
+html[data-theme=day] body #market .market-search-panel{background:#fff!important;border:1px solid #e4e9f2!important}
+html[data-theme=day] body #market :is(.market-search-label,.results-head h2,.results-head p,#dirs){color:#0d1b36!important}
+html[data-theme=day] body #market .market-search-panel :is(select#fk,select#fr,select#fd,select#fscope),html[data-theme=day] body #market .market-search-input{background-color:#eef2f8!important;border-color:#e4e9f2!important}
+html[data-theme=day] body #market #list .card,html[data-theme=day] body #cabinet .card{background:#fff!important;border:1px solid #e4e9f2!important;color:#0d1b36!important;box-shadow:0 3px 12px #0d1b3610!important}
+html[data-theme=day] body #list .card :is(strong,b,div,span:not(.th):not(.tag)),html[data-theme=day] body #cabinet .card :is(strong,b,div){color:#0d1b36!important}
+html[data-theme=day] body main :is(#post,#cabinet),html[data-theme=day] body :is(#post,#cabinet) :is(h1,h2,label,.mu){color:#0d1b36!important}
+html[data-theme=day] .dt2{background:color-mix(in srgb,var(--c) 11%,#fff);border-color:#e4e9f2}
+html[data-theme=day] body dialog#dlg{background:#fff!important;color:#0d1b36!important}html[data-theme=day] body #dlg :is(h1,h2,p,.mu,.pm,label){color:#0d1b36!important}
+html[data-theme=day] body #list .card :is(p,small,.mu,[class*=desc]),html[data-theme=day] body #market .results-head p{color:#56657a!important;opacity:1!important}
+html[data-theme=day] #post-b{background:#06214a}
+html[data-theme=day] #pick,html[data-theme=day] #pick .ph{background:#fff;color:#0d1b36}html[data-theme=day] #pick :is(.po,.ph button){color:#0d1b36;border-color:#e4e9f2}
+</style>
+<script>
+{const colors=["#1769e0","#1769e0","#f07818","#f07818","#1769e0","#14a867","#e0527a","#1769e0","#8b46e8","#8b46e8","#66757a"];
+const short=["Ishlab chiqarish","Transport","Ombor","Binolar","Uskunalar","Qishloq","Oshxona","Ishchilar","Sport","IT","Boshqa"];
+let open=false;const box=document.createElement("div");box.id="dirs";$("#market .market-layout").before(box);
+const draw=()=>{const order=open?C.map((c,i)=>i):[1,0,2,4,3,7,9,10];
+box.innerHTML=`<div class="dh"><b>${cat?esc(cat):"Yo‘nalishlar"}</b><button type="button" data-all>${cat?"← Hammasi":open?"Yopish":"Barchasi ›"}</button></div><div class="dg">${order.map(i=>`<button type="button" class="dt2 ${C[i][0]===cat?"on":""}" style="--c:${colors[i]}" data-dir="${i}">${I(C[i][1])}${short[i]}</button>`).join("")}</div><a id="post-b" href="#post">+ E’lon berish</a>`};
+box.onclick=e=>{const t=e.target.closest("[data-dir]");if(t){cat=C[t.dataset.dir][0];render();draw();$("#list").scrollIntoView({behavior:"smooth"})}else if(e.target.closest("[data-all]")){if(cat){cat="";render()}else open=!open;draw()}};draw();
+const tg=document.createElement("button");tg.id="tg";tg.type="button";$("header .w").append(tg);
+const theme=t=>{document.documentElement.dataset.theme=t;tg.textContent=t==="day"?"Tungi rejim":"Kunduzgi rejim";try{localStorage.setItem("imkon-theme",t)}catch(e){}document.querySelector("meta[name=theme-color]")?.setAttribute("content",t==="day"?"#06214a":"#10243a")};
+let saved;try{saved=localStorage.getItem("imkon-theme")}catch(e){}theme(saved==="night"?"night":"day");
+tg.onclick=()=>theme(document.documentElement.dataset.theme==="day"?"night":"day");
+$("nav").innerHTML=`<a href="#market">${I("store")}Asosiy</a><button type="button" id="ns">${I("search")}Qidiruv</button><a href="#cabinet">${I("layout-dashboard")}E’lonlarim</a><button type="button" id="np">${I("hard-hat")}Profil</button>`;
+$('nav a[href="#market"]').classList.toggle("on",!["#post","#cabinet"].includes(location.hash));
+$("#ns").onclick=()=>{location.hash="market";setTimeout(()=>{$("#q").scrollIntoView({block:"center"});$("#q").focus()},60)};
+$("#np").onclick=()=>show(`<h1>Profil</h1><p>${mine().length} ta e’lon · ${get(F,[]).length} ta saqlangan</p><button class="pm" data-go="mine">${I("file-text")}Mening e’lonlarim</button><button class="pm" data-go="fav">${I("bookmark")}Sevimlilar</button><button class="pm" data-go="deals">${I("file-text")}Bitimlarim</button><button class="pm" data-go="theme">${I("layout-grid")}Kunduzgi / tungi rejim</button>`);
+$("#dlg").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g)return;$("#dlg").close();if(g.dataset.go==="theme")return tg.onclick();location.hash="cabinet";setTimeout(()=>$("#"+g.dataset.go).scrollIntoView({block:"center"}),80)});}
+</script>
+</body></html>
