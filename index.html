@@ -724,7 +724,7 @@ let a=pub().filter(x=>(x.title+" "+x.desc+" "+x.cat).toLowerCase().includes(t)&&
 el("#sq").oninput=e=>{q=e.target.value;draw()};el("#sr").onchange=e=>{reg=e.target.value;draw()};el("#so").onchange=e=>{sort=e.target.value;draw()};el(".ch").onclick=e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;f()}}};go(f)};
 /* 6: profil */
 const me=()=>get("imkon-me",{}),list=(t,a)=>go(()=>pg.innerHTML=bar(t)+items(a()));
-const profile=()=>go(()=>{const m=me(),row=(k,t)=>`<button class="pm" data-pg="${k}">${t}<span style="margin-left:auto">›</span></button>`;pg.innerHTML=bar("Profil")+`<div class="me"><label>${m.a?`<img alt="Rasm" src="${esc(m.a)}">`:`<span>${I("user")}</span>`}<input type="file" accept="image/*" id="av" hidden></label><div><h2 style="margin:0">${esc(m.n||"Ismingiz")}</h2><span class="mt">${m.u?"@"+esc(m.u):"Sozlamalarda kiriting"}</span></div></div><div class="nums"><div>Mening e’lonlarim<b>${mine().length}</b></div><div>Sevimlilar<b>${get(F,[]).length}</b></div></div>`+row("mine","Mening e’lonlarim")+row("favs","Sevimlilar")+row("msg","Xabarlar")+row("set","Sozlamalar")+row("help","Yordam va qo‘llab-quvvatlash")+row("out","Chiqish")+`<div class="nums" style="grid-template-columns:auto 1fr;gap:12px;align-items:center"><img alt="" src="${LOGOIMG()}" width="56"><div>IMKON BIRJA<br><small>Har bir imkoniyat - daromad!</small></div></div>`;
+const profile=()=>go(()=>{const m=me(),row=(k,t)=>`<button class="pm" data-pg="${k}">${t}<span style="margin-left:auto">›</span></button>`;pg.innerHTML=bar("Profil")+`<div class="me"><label>${m.a?`<img alt="Rasm" src="${esc(m.a)}">`:`<span>${I("user")}</span>`}<input type="file" accept="image/*" id="av" hidden></label><div><h2 style="margin:0">${esc(m.n||"Ismingiz")}</h2><span class="mt">${m.u?"@"+esc(m.u):"Sozlamalarda kiriting"}</span></div></div><div class="nums"><div>Mening e’lonlarim<b>${mine().length}</b></div><div>Sevimlilar<b>${get(F,[]).length}</b></div></div>`+`<h3>Mening e’lonlarim</h3>`+(mine().length?items(mine()):`<p class="mt">Hali e’lon bermagansiz.</p><a class="go" href="#post">+ E’lon berish</a>`)+`<p></p>`+row("deals","Bitimlarim")+row("favs","Sevimlilar")+row("msg","Xabarlar")+row("set","Sozlamalar")+row("help","Yordam va qo‘llab-quvvatlash")+row("out","Chiqish")+`<div class="nums" style="grid-template-columns:auto 1fr;gap:12px;align-items:center"><img alt="" src="${LOGOIMG()}" width="56"><div>IMKON BIRJA<br><small>Har bir imkoniyat - daromad!</small></div></div>`;
 pg.querySelector("#av").onchange=e=>small(e.target.files[0],a=>{set("imkon-me",{...me(),a});paint()})});
 const page=(t,h)=>go(()=>pg.innerHTML=bar(t)+h());
 const small=(file,done)=>{if(!file)return;const i=new Image;i.onload=()=>{const k=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);done(c.toDataURL("image/jpeg",.65))};i.src=URL.createObjectURL(file)};
@@ -733,6 +733,7 @@ if(a==="back")back();else if(a==="sel"){pickDir=C[v][0];paint()}else if(a==="app
 else if(a==="fav"){const f=get(F,[]);set(F,f.includes(v)?f.filter(i=>i!==v):[...f,v]);b.textContent=fav(v)?"♥":"♡"}
 else if(a==="share"){const u="https://sardoryakubov94-source.github.io/Imkon-birja/";if(navigator.share)navigator.share({title:"IMKON BIRJA",url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>b.textContent="✓")}
 else if(a==="user")list(esc(v),()=>pub().filter(x=>x.owner===v));else if(a==="mine")list("Mening e’lonlarim",mine);else if(a==="favs")list("Sevimlilar",()=>all().filter(x=>fav(x.id)));
+else if(a==="deals")go(()=>{const d=get(B,[]);pg.innerHTML=bar("Bitimlarim")+(d.length?d.map((t,i)=>`<button type="button" class="pm" data-deal="${i}">${esc(t.title)} · ${esc(t.date)}</button>`).join(""):'<p class="mt">E’lon ichidan ixtiyoriy bitim tuzishingiz mumkin.</p>')});
 else if(a==="msg")page("Xabarlar",()=>'<p>Ilova ichidagi xabarlar hali ishga tushmagan. Hozircha e’londagi “Bog‘lanish” orqali qo‘ng‘iroq qiling.</p>');
 else if(a==="set"){page("Sozlamalar",()=>`<label>Ism<input id="mn" value="${esc(me().n||"")}"></label><p></p><label>Foydalanuvchi nomi<input id="mu" value="${esc(me().u||"")}"></label><button class="go" data-pg="save">Saqlash</button><button class="go" data-pg="theme" style="background:#2d4b73">Kunduzgi / tungi rejim</button>`)}
 else if(a==="save"){set("imkon-me",{...me(),n:pg.querySelector("#mn").value.trim(),u:pg.querySelector("#mu").value.trim().replace(/^@/,"")});back()}else if(a==="theme")$("#tg").click();
@@ -801,4 +802,10 @@ html[data-theme=day] body:not(#_):not(#__):not(#___):not(#____) .results-head .m
 html[data-theme=day] body:not(#_):not(#__):not(#___):not(#____) .results-head p{margin:4px 0 0!important;font-size:12px;padding-left:14px;opacity:.75}
 html[data-theme=day] body:not(#_):not(#__):not(#___):not(#____) .results-head .results-status{display:inline-flex!important;align-items:center;gap:7px;white-space:nowrap;border:1px solid #bfe3d4!important;background:#ecf8f3!important;border-radius:20px;padding:8px 12px;font-size:12px}
 html[data-theme=day] body:not(#_):not(#__):not(#___):not(#____) .results-status i{display:block;width:8px;height:8px;border-radius:50%;background:#1f9d74}</style>
+<script>
+/* E’lonlarim endi Profil ichida */
+{$('nav a[href="#cabinet"]')?.remove();
+const toProfile=()=>{if(location.hash!=="#cabinet")return;history.replaceState(null,"","#market");route();$("#np").click()};
+addEventListener("hashchange",toProfile);toProfile();}
+</script>
 </body></html>
