@@ -440,6 +440,147 @@ html body .market-search-input button.search-go{display:grid;place-items:center;
 html body #market .market-search-input button.search-go .ic{width:18px;height:18px;margin:0;position:static;color:inherit!important;stroke:currentColor!important;opacity:1}
 html body .market-search-input input:not(:placeholder-shown)~button.search-go{width:44px;height:44px;background:#0b7a5c;color:#fff}
 html body #market .market-search-panel select#fk,html body #market .market-search-panel select#fr,html body #market .market-search-panel select#fd,html body #market .market-search-panel select#fscope{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23176c60' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 9px center!important;background-size:10px 6px!important;padding:0 22px 0 8px!important;-webkit-appearance:none!important;appearance:none!important}
+
+/* IMKON BIRJA — refreshed light mobile-first marketplace UI */
+:root{--d:#102b46;--g:#079b70;--gs:#e8f5ef;--l:#e4ebf1;--m:#687b8c;--ink:#142d43}
+html{scroll-behavior:smooth}
+body{background:#f3f6fa!important;background-image:none!important;color:#152f45!important;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body:before{display:none!important}
+header{background:#102b46!important;color:#fff!important;box-shadow:0 3px 18px rgba(16,43,70,.12)}
+header .w{height:64px!important}
+.header-brand b{font-size:16px!important;letter-spacing:.035em!important}
+.header-slogan{background:rgba(120,210,177,.12)!important;border-color:rgba(120,210,177,.25)!important;color:#b8efd9!important}
+main{color:#18364d!important}
+main h1,main h2{color:#18364d!important}
+.mu{color:#718496!important}
+#market .market-intro{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#102b46 0%,#17445c 62%,#1b5961 100%)!important;border:0!important;box-shadow:0 14px 32px rgba(18,49,73,.13)!important}
+#market .market-intro:after{content:"";position:absolute;z-index:-1;right:-65px;bottom:-175px;width:350px;height:350px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 34px rgba(255,255,255,.035),0 0 0 72px rgba(255,255,255,.025),0 0 0 112px rgba(255,255,255,.018)}
+.market-intro h1{color:#fff!important}
+.market-intro-subtitle{color:#8de0bf!important}
+.market-intro-copy p{color:#d1e0e9!important}
+.market-search-panel{background:#fff!important;border:1px solid #e4ebf1!important;border-radius:17px!important;box-shadow:0 7px 22px rgba(25,55,80,.055)!important}
+.market-search-label{color:#173b53!important;font-size:13px!important}
+.market-search-input{background:#f1f7f4!important;border-color:#d4e6dc!important}
+.market-search-input input{color:#173b53!important}
+.market-search-input input::placeholder{color:#829b8f!important}
+.market-search-filters select{background-color:#f1f7f4!important;border-color:#d4e6dc!important;color:#176c60!important}
+.market-layout{gap:15px!important}
+.market-sidebar{background:transparent!important;border:0!important;padding:0!important}
+.sidebar-heading{padding:0 2px 10px!important;border:0!important;color:#18364d!important;font-size:17px!important}
+.sidebar-heading small{color:#8191a0!important}
+.market-sidebar .chips{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;overflow:visible!important;padding:0!important}
+.market-sidebar .chip.category-tile{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:100%!important;min-width:0!important;min-height:86px!important;padding:10px 5px!important;border:1px solid #e3eaf0!important;border-radius:14px!important;background:#fff!important;color:#244258!important;box-shadow:0 4px 12px rgba(26,55,79,.045)!important;text-align:center!important;white-space:normal!important;font-size:11px!important;font-weight:650!important;line-height:1.25!important}
+.market-sidebar .chip.category-tile .category-icon{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:#eaf2ff;color:#2871c7}
+.market-sidebar .chip.category-tile .category-icon .ic{width:23px;height:23px;color:inherit}
+.market-sidebar .chip.category-tile:nth-child(4n+2) .category-icon{background:#e8f7f0;color:#078b66}
+.market-sidebar .chip.category-tile:nth-child(4n+3) .category-icon{background:#fff3e5;color:#df8a18}
+.market-sidebar .chip.category-tile:nth-child(4n+4) .category-icon{background:#f1eaff;color:#8054c7}
+.market-sidebar .chip.category-tile.on{background:#e9f8f1!important;border:1.5px solid #18a779!important;color:#087d5b!important;box-shadow:0 0 0 2px rgba(24,167,121,.08)!important}
+.market-sidebar .chip.category-tile.on .category-icon{background:#079b70!important;color:#fff!important}
+.market-sidebar .chip.category-tile:hover{transform:translateY(-1px);border-color:#b8d9ca!important}
+.sidebar-promo{background:linear-gradient(135deg,#e9f8f1,#e9f2fb)!important;border:1px solid #dcebe5!important}
+.sidebar-promo strong{color:#173b53!important}
+.sidebar-promo p{color:#657e8e!important}
+.sidebar-promo a{color:#087d5b!important}
+.results-head{border-color:#e1e8ee!important}
+.results-head h2{color:#18364d!important}
+.results-head p{color:#718496!important}
+.results-status{background:#e8f7f0;border-color:#cdebdc;color:#087d5b}
+.market-main .card{background:#fff!important;color:#18364d!important;border:1px solid #e5ebf0!important;border-radius:15px!important;box-shadow:0 4px 14px rgba(22,53,78,.055)!important}
+.market-main .card:hover{background:#fff!important;border-color:#b9ddce!important;box-shadow:0 8px 20px rgba(22,53,78,.09)!important}
+.market-main .card .th{background:#eaf3f1!important;color:#087d68!important}
+.market-main .card strong{color:#17364d!important}
+.listing-location,.listing-desc{color:#75899a!important}
+.listing-side b{color:#07865f!important}
+.listing-side span{color:#8293a1!important}
+.tag{color:#07865f!important}
+.tag.need{color:#c17b19!important}
+#post .form{background:#fff!important;color:#18364d!important;border:1px solid #e5ebf0!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(22,53,78,.06)!important;padding:22px!important}
+#post .form h1,#post .form h2{color:#18364d!important}
+#post .form label{color:#35536a!important}
+#post .form input,#post .form select,#post .form textarea{background:#f7f9fb!important;color:#18364d!important;border:1px solid #dce5ec!important}
+#post .form input::placeholder,#post .form textarea::placeholder{color:#91a0ad!important}
+#post .rental-fields{background:#f0f8f4!important;border-color:#d3e9dd!important}
+#post .rental-fields h2{color:#087d5b!important}
+#post .form .row{background:rgba(255,255,255,.96)!important;box-shadow:0 -5px 15px rgba(20,48,70,.06)}
+#post .prog i{background:#e5edf1!important}
+#post .prog i.on{background:#079b70!important}
+#cabinet{color:#18364d!important}
+#cabinet h1,#cabinet h2{color:#18364d!important}
+#cabinet .stats div{background:#fff!important;color:#718496!important;border:1px solid #e4ebf1!important;box-shadow:0 4px 12px rgba(22,53,78,.045)!important}
+#cabinet .stats b{color:#123b56!important}
+#cabinet .card{background:#fff!important;color:#18364d!important;border-color:#e4ebf1!important;box-shadow:0 4px 12px rgba(22,53,78,.045)!important}
+#cabinet .card strong{color:#18364d!important}
+dialog{background:#fff!important;color:#18364d!important;box-shadow:0 20px 70px rgba(8,28,45,.24)}
+dialog h1,dialog h2{color:#18364d!important}
+dialog .mu{color:#718496!important}
+dialog p{color:#405b70!important}
+dialog input,dialog select,dialog textarea{background:#f6f9fb!important;color:#18364d!important;border-color:#dce5ec!important}
+dialog .x{color:#516b7e!important}
+#pick{background:#fff!important;color:#18364d!important;border-color:#e1e8ee!important}
+#pick .ph{background:#f5f8fa!important;color:#18364d!important}
+#pick .ph button{color:#18364d!important}
+#pick .po{color:#18364d!important;border-color:#e7edf1!important}
+#pick .po.on{background:#e8f7f0!important;color:#087d5b!important}
+#toast{background:#102b46!important;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+nav{background:rgba(255,255,255,.97)!important;border-top:1px solid #e5ebf0!important;box-shadow:0 -5px 22px rgba(20,48,70,.08)!important;backdrop-filter:blur(16px)}
+nav a{color:#718394!important;font-weight:600!important}
+nav a.on{color:#079b70!important}
+nav a .ic{width:21px;height:21px}
+.b{background:#079b70!important;border-color:#079b70!important;border-radius:11px!important}
+.b.o{background:#fff!important;color:#07865f!important;border-color:#b9ddce!important}
+@media(max-width:759px){
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ header .w{height:58px!important}
+ .header-brand img{width:27px!important;height:27px!important}
+ .header-brand b{font-size:13px!important}
+ .header-slogan{font-size:9px!important;padding:6px 7px!important}
+ main{padding-top:12px!important}
+ #market .market-intro{padding:24px 19px 23px!important;margin-bottom:12px!important;border-radius:18px!important}
+ #market .market-intro h1{font-size:clamp(25px,7vw,30px)!important}
+ .market-intro-subtitle{font-size:15px!important}
+ .market-intro-copy p{font-size:12px!important}
+ .market-search-panel{padding:13px!important;margin-bottom:14px!important}
+ .market-search-row{grid-template-columns:1fr!important}
+ .market-search-filters{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .market-search-filters select{height:43px!important;font-size:11px!important}
+ .market-layout{display:flex!important;flex-direction:column!important;gap:15px!important}
+ .market-sidebar{width:100%!important}
+ .sidebar-heading{font-size:16px!important;padding-bottom:10px!important}
+ .market-sidebar .chips{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+ .market-sidebar .chip.category-tile{min-height:82px!important;padding:8px 3px!important;font-size:10px!important;border-radius:12px!important}
+ .market-sidebar .chip.category-tile .category-icon{width:34px;height:34px}
+ .market-sidebar .chip.category-tile .category-icon .ic{width:21px;height:21px}
+ .sidebar-promo{display:none!important}
+ .market-main{width:100%!important}
+ .results-head h2{font-size:18px!important}
+ .market-main .grid{gap:9px!important}
+ .market-main .card{min-height:96px!important;padding:10px!important;gap:9px!important}
+ .market-main .card .th{width:49px!important;height:49px!important}
+ .market-main .card strong{font-size:12px!important}
+ .listing-side{flex-basis:92px!important}
+ .listing-side b{font-size:11px!important}
+ #post .form{padding:17px 14px!important;border-radius:15px!important}
+ #post .form .row{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+ #cabinet .stats{gap:7px!important}
+ #cabinet .stats div{padding:10px 8px!important;font-size:10px!important}
+ #cabinet .stats b{font-size:22px!important}
+ dialog{width:calc(100% - 18px)!important;border-radius:19px!important}
+}
+@media(max-width:380px){
+ .market-sidebar .chips{gap:6px!important}
+ .market-sidebar .chip.category-tile{min-height:76px!important;font-size:9px!important}
+ .market-sidebar .chip.category-tile .category-icon{width:31px;height:31px}
+ .header-slogan{font-size:8px!important}
+}
+@media(min-width:760px){
+ body{background:#f3f6fa!important}
+ #market .market-layout{grid-template-columns:280px minmax(0,1fr)!important}
+ .market-sidebar .chips{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .market-sidebar .chip.category-tile{min-height:76px!important}
+ #post .form{max-width:760px!important}
+}
+
 </style></head><body><svg hidden><symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6" /> <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" /> <path d="m21.5 21.5-1.4-1.4" /> <path d="M3.9 3.9 2.5 2.5" /> <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" /></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M17 18h1" /> <path d="M12 18h1" /> <path d="M7 18h1" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10" /> <path d="M10 20c5.5-2.5.8-6.4 3-10" /> <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /> <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /> <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /> <path d="M2 7h20" /> <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></symbol><symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z" /> <path d="M6 18h12" /> <path d="M6 14h12" /> <rect width="12" height="12" x="6" y="10" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg>
 <header><div class="w"><div class="header-brand"><img src="icon-192.png" alt="IMKON BIRJA logotipi"><b>IMKON BIRJA</b></div><div class="header-slogan"><svg class="ic"><use href="#i-trending-up"/></svg><span>Imkoniyatlarni harakatga keltiring</span></div><a class="desktop-cabinet" href="#cabinet"><svg class="ic"><use href="#i-layout-dashboard"/></svg><span>Kabinet</span></a></div></header>
 <nav><a href="#market"><svg class="ic"><use href="#i-store"/></svg>Bozor</a><a href="#post"><svg class="ic"><use href="#i-circle-plus"/></svg>E'lon berish</a><a href="#cabinet"><svg class="ic"><use href="#i-layout-dashboard"/></svg>Kabinet</a></nav>
@@ -559,7 +700,7 @@ function searchScore(x,query){
 function smartSearchMatch(x,query){return searchScore(x,query)>=45}
 
 function render(){const q=$("#q").value,k=$("#fk").value,r=$("#fr").value;
-$("#cats").innerHTML=[["","layout-grid"],...C].map(c=>`<button class="chip ${c[0]===cat?"on":""}" data-cat="${c[0]}">${I(c[1])} ${c[0]||"Barchasi"}</button>`).join("");
+$("#cats").innerHTML=[["","layout-grid"],...C].map(c=>`<button type="button" class="chip category-tile ${c[0]===cat?"on":""}" data-cat="${c[0]}" aria-pressed="${c[0]===cat}"><span class="category-icon">${I(c[1])}</span><span class="category-name">${c[0]||"Barchasi"}</span></button>`).join("");
 const duration=$("#fd").value,scope=$("#fscope").value;const matches=pub().filter(x=>(!cat||x.cat===cat)&&(!k||x.kind===k)&&(!r||x.city===r||(r==="Toshkent shahri"&&x.city==="Toshkent"))&&(!duration||x.rentDuration===duration)&&(!scope||x.rentScope===scope)).map(x=>({x,score:searchScore(x,q)})).filter(v=>v.score>=45).sort((a,b)=>b.score-a.score).map(v=>v.x);fill("#list",matches,"Mos e'lon topilmadi. Filtrni o‘zgartiring yoki o‘zingiz e'lon bering.");
 const m=mine(),f=get(F,[]),d=get(B,[]);$("#st").innerHTML=[[m.length,"E'lonlarim"],[f.length,"Saqlangan"],[d.length,"Bitimlar"]].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join("");
 fill("#mine",m,'Hali e\'lon yo‘q. <a href="#post">Birinchisini bering</a>.');fill("#fav",all().filter(x=>f.includes(x.id)),"E'londagi “Saqlash” tugmasi bilan qo‘shing.");
