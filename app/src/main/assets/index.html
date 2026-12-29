@@ -466,7 +466,7 @@ html body #market .market-search-panel select#fk,html body #market .market-searc
     <div class="sidebar-promo"><span class="sidebar-promo-icon">${I("file-text")}</span><strong>Imkoniyatingizni e’lon qiling</strong><p>Resursingiz yoki ehtiyojingizni birjaga joylashtiring.</p><a href="#post">E’lon berish <span>→</span></a></div>
   </aside>
   <div class="market-main">
-    <div class="results-head"><div><span class="market-kicker">BOZOR</span><h2>Faol e’lonlar</h2><p>Takliflar va talablar bir joyda</p></div><span class="results-status"><i></i> Birja maydoni</span></div>
+    <div class="results-head"><div><span class="market-kicker">BOZOR</span><h2>Joriy e’lonlar</h2><p>Takliflar va talablar bir joyda</p></div><span class="results-status"><i></i> Birja maydoni</span></div>
     <div class="grid" id="list"></div>
   </div>
 </div>
@@ -792,4 +792,7 @@ html[data-theme=day] body:not(#_):not(#__):not(#___) #list .card>span.hv.on{colo
 </style>
 <style>html body #hero h1{white-space:nowrap;font-size:min(calc((100vw - 48px) / 15.6),30px)!important;letter-spacing:-.02em}html body #hero h1 em{display:inline!important}</style>
 <style id="logo">html body:not(#_):not(#__):not(#___) :is(#hero .lg img,.nums img,header img){filter:none!important;mix-blend-mode:normal!important;width:48px;height:48px;border-radius:12px}#hero .lg{gap:12px;align-items:center}header .header-brand{display:flex;align-items:center;gap:10px}html body header .header-brand img{width:36px!important;height:36px!important}</style>
+<style>html[data-theme=day] body:not(#_):not(#__):not(#___) #market .results-head{display:flex!important;margin:18px 0 10px!important;padding:0!important;border:0!important}
+html[data-theme=day] body:not(#_):not(#__):not(#___) .results-head :is(.market-kicker,p,.results-status){display:none!important}
+html[data-theme=day] body:not(#_):not(#__):not(#___) .results-head h2{margin:0!important;font-size:19px!important;padding-left:10px;border-left:4px solid #1f9d74}</style>
 </body></html>
