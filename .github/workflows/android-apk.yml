@@ -24,7 +24,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Copy web app into APK assets
-        run: cp index.html app/src/main/assets/index.html
+        run: cp -r index.html media app/src/main/assets/
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - name: Upload APK
