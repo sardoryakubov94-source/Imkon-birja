@@ -723,7 +723,7 @@ let a=pub().filter(x=>(x.title+" "+x.desc+" "+x.cat).toLowerCase().includes(t)&&
 el("#sq").oninput=e=>{q=e.target.value;draw()};el("#sr").onchange=e=>{reg=e.target.value;draw()};el("#so").onchange=e=>{sort=e.target.value;draw()};el(".ch").onclick=e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;f()}}};go(f)};
 /* 6: profil */
 const me=()=>get("imkon-me",{}),list=(t,a)=>go(()=>pg.innerHTML=bar(t)+items(a()));
-const profile=()=>go(()=>{const m=me(),row=(k,t)=>`<button class="pm" data-pg="${k}">${t}<span style="margin-left:auto">›</span></button>`;pg.innerHTML=bar("Profil")+`<div class="me"><label>${m.a?`<img alt="Rasm" src="${esc(m.a)}">`:`<span>${I("user")}</span>`}<input type="file" accept="image/*" id="av" hidden></label><div><h2 style="margin:0">${esc(m.n||"Ismingiz")}</h2><span class="mt">${m.u?"@"+esc(m.u):"Sozlamalarda kiriting"}</span></div></div><div class="nums"><div>Mening e’lonlarim<b>${mine().length}</b></div><div>Sevimlilar<b>${get(F,[]).length}</b></div></div>`+row("mine","📄 Mening e’lonlarim")+row("favs","❤️ Sevimlilar")+row("msg","💬 Xabarlar")+row("set","⚙️ Sozlamalar")+row("help","🎧 Yordam va qo‘llab-quvvatlash")+row("out","↪ Chiqish")+`<div class="nums" style="grid-template-columns:auto 1fr;gap:12px;align-items:center"><img alt="" src="${LOGOIMG()}" width="56"><div>IMKON BIRJA<br><small>Har bir imkoniyat - daromad!</small></div></div>`;
+const profile=()=>go(()=>{const m=me(),row=(k,t)=>`<button class="pm" data-pg="${k}">${t}<span style="margin-left:auto">›</span></button>`;pg.innerHTML=bar("Profil")+`<div class="me"><label>${m.a?`<img alt="Rasm" src="${esc(m.a)}">`:`<span>${I("user")}</span>`}<input type="file" accept="image/*" id="av" hidden></label><div><h2 style="margin:0">${esc(m.n||"Ismingiz")}</h2><span class="mt">${m.u?"@"+esc(m.u):"Sozlamalarda kiriting"}</span></div></div><div class="nums"><div>Mening e’lonlarim<b>${mine().length}</b></div><div>Sevimlilar<b>${get(F,[]).length}</b></div></div>`+row("mine","Mening e’lonlarim")+row("favs","Sevimlilar")+row("msg","Xabarlar")+row("set","Sozlamalar")+row("help","Yordam va qo‘llab-quvvatlash")+row("out","Chiqish")+`<div class="nums" style="grid-template-columns:auto 1fr;gap:12px;align-items:center"><img alt="" src="${LOGOIMG()}" width="56"><div>IMKON BIRJA<br><small>Har bir imkoniyat - daromad!</small></div></div>`;
 pg.querySelector("#av").onchange=e=>small(e.target.files[0],a=>{set("imkon-me",{...me(),a});paint()})});
 const page=(t,h)=>go(()=>pg.innerHTML=bar(t)+h());
 const small=(file,done)=>{if(!file)return;const i=new Image;i.onload=()=>{const k=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);done(c.toDataURL("image/jpeg",.65))};i.src=URL.createObjectURL(file)};
@@ -747,4 +747,33 @@ addEventListener("hashchange",()=>{stack=[];pg.close()});pg.addEventListener("cl
 const inp=$("#photo");if(inp){inp.multiple=true;let shots=[];inp.addEventListener("change",()=>{shots=[];[...inp.files].slice(0,5).forEach((f,i)=>small(f,d=>shots[i]=d))});
 $("#f").addEventListener("submit",()=>{const before=get(P,[]).length;setTimeout(()=>{const p=get(P,[]);if(p.length>before&&shots.length){p[0].photos=shots.filter(Boolean);set(P,p);shots=[];render()}})},true)}}
 </script>
+<style id="two-color">
+/* Kunduzgi rejim: faqat oq va to‘q ko‘k (#06214a) */
+html[data-theme=day] body:not(#_):not(#__){--n:#06214a;--t:#eef2f9;background:#fff!important;color:var(--n)!important}
+html[data-theme=day] body:not(#_):not(#__) :is(#market,#post,#cabinet,#pg,#dlg,#pick) :is(h1,h2,h3,h4,p,strong,b,small,label,legend,span,div,a,button,em,i,select,input,textarea){color:#06214a!important;-webkit-text-fill-color:#06214a!important}
+html[data-theme=day] body:not(#_):not(#__) :is(#market,#post,#cabinet,#pg,#dlg) :is(.tag,.results-status,.market-kicker,.listing-meta span){background:transparent!important}
+html[data-theme=day] body:not(#_):not(#__) :is(.market-search-input,select,input:not([type=file]),textarea,.search-go){background-color:#eef2f9!important;border-color:#d8e0ee!important}
+html[data-theme=day] body:not(#_):not(#__) .market-search-input{background-color:#fff!important}
+html[data-theme=day] body:not(#_):not(#__) :is(.market-search-input input){background-color:transparent!important}
+html[data-theme=day] body:not(#_):not(#__) .dt2{--c:#06214a!important;background:#eef2f9!important;border-color:#d8e0ee!important}
+html[data-theme=day] body:not(#_):not(#__) .dt2.on{border:2px solid #06214a!important}
+html[data-theme=day] body:not(#_):not(#__) .th:not(img){background:#eef2f9!important;color:#06214a!important}
+/* to‘q ko‘k fonli tugmalar: yozuvi oq */
+html[data-theme=day] body:not(#_):not(#__) :is(#post-b,.go,.go *,.ch button.on,.new,.b:not(.o),.b:not(.o) *,.chip.on,.chip.on *,.ban,#pg a.go,#pg a.go *,.nums,.nums *,#hero,#hero *){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-theme=day] body:not(#_):not(#__) :is(#post-b,.go,.ch button.on,.new,.b:not(.o),.chip.on,.nums,.search-go:hover){background-color:#06214a!important;border-color:#06214a!important}
+html[data-theme=day] body:not(#_):not(#__) .market-search-input input:not(:placeholder-shown)~.search-go{background-color:#06214a!important;color:#fff!important}
+html[data-theme=day] body:not(#_):not(#__) #hero{background:#06214a!important}
+html[data-theme=day] body:not(#_):not(#__) #hero h1 em{opacity:.75}
+html[data-theme=day] body:not(#_):not(#__) :is(#hero .lg img,.nums img){filter:grayscale(1) contrast(2.2);mix-blend-mode:screen}
+html[data-theme=day] body:not(#_):not(#__) .prog i.on{background:#06214a!important}
+html[data-theme=day] body:not(#_):not(#__) nav :is(a,button){color:#8592a8!important}
+html[data-theme=day] body:not(#_):not(#__) nav a.on{color:#06214a!important}
+html[data-theme=day] body:not(#_):not(#__) .pm{filter:none}
+html[data-theme=day] body:not(#_):not(#__) header img{filter:grayscale(1) brightness(1.6)}
+html[data-theme=day] body:not(#_):not(#__) :is(#post,#cabinet) :is(.row,.row .b){box-shadow:none!important;outline:0!important}
+html[data-theme=day] body:not(#_):not(#__) #post .row{background:transparent!important;border:0!important}
+html[data-theme=day] body:not(#_):not(#__) #post .row .b:not(.o){border:1px solid #06214a!important}
+html[data-theme=day] body:not(#_):not(#__) .market-search-input .ic{color:#06214a!important;stroke:#06214a!important}
+html[data-theme=day] body:not(#_):not(#__) .market-search-input input:not(:placeholder-shown)~.search-go .ic{color:#fff!important;stroke:#fff!important}
+</style>
 </body></html>
