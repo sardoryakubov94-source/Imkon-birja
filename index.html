@@ -730,9 +730,9 @@ const profile=()=>go(()=>{const m=me(),ico=(v)=>`<span class="p-icon" aria-hidde
   <div class="profile-identity"><h2>${esc(m.n||"Foydalanuvchi")}</h2><p>${m.u?"@"+esc(m.u):"Profil ma’lumotlari"}</p></div>
   <button class="profile-exit" type="button" data-pg="out">↪ Chiqish</button>
 </section>
-<section class="profile-stats">
-  <div><span>${ico("▤")} Mening e’lonlarim</span><b>${mine().length}</b></div>
-  <div><span>${ico("♡")} Sevimlilar</span><b>${get(F,[]).length}</b></div>
+<section class="profile-stats" aria-label="Profil statistikasi">
+  <div class="profile-stat-card"><span class="profile-stat-icon" aria-hidden="true">▤</span><div class="profile-stat-copy"><span>Mening e’lonlarim</span><b>${mine().length}</b></div></div>
+  <div class="profile-stat-card"><span class="profile-stat-icon" aria-hidden="true">♡</span><div class="profile-stat-copy"><span>Sevimlilar</span><b>${get(F,[]).length}</b></div></div>
 </section>
 <section class="profile-listings">
   <div class="profile-section-title"><h3>Mening e’lonlarim</h3><span>${mine().length} ta</span></div>
@@ -1005,4 +1005,13 @@ html[data-theme=night] #adm,html[data-theme=night] #adm button:not(.ok){backgrou
 #pg .profile-avatar .avatar-letter{display:grid!important;place-items:center!important;width:64px;height:64px;border-radius:50%;background:#e4edf2;color:#315675;font-size:25px;font-weight:700}
 #pg .profile-avatar i{font-style:normal;font-size:13px}
 #pg .profile-empty .empty-symbol{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 8px;border-radius:12px;background:#eaf5f0;color:#218b6b;font-size:23px}
+</style><style id="profile-statistics-layout-fix">
+#pg .profile-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important;min-height:0!important;padding:12px!important;margin:3px 0 22px!important}
+#pg .profile-stats>.profile-stat-card{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-width:0!important;min-height:76px!important;padding:12px!important;border:1px solid #ffffff24!important;border-radius:12px!important;background:#ffffff12!important}
+#pg .profile-stats>.profile-stat-card+.profile-stat-card{border-left:1px solid #ffffff24!important;padding-left:12px!important}
+#pg .profile-stat-icon{display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;border-radius:10px!important;background:#ffffff20!important;color:#fff!important;font-size:21px!important;line-height:1!important}
+#pg .profile-stat-copy{display:flex!important;flex:1!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;min-width:0!important}
+#pg .profile-stat-copy>span{display:block!important;color:#e3ebf2!important;font-size:11px!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#pg .profile-stat-copy>b{display:block!important;color:#fff!important;font-size:26px!important;line-height:1!important;font-weight:800!important}
+@media(max-width:360px){#pg .profile-stats{gap:7px!important;padding:9px!important}#pg .profile-stats>.profile-stat-card{gap:7px!important;padding:9px!important}#pg .profile-stat-icon{flex-basis:29px!important;width:29px!important;height:29px!important;font-size:18px!important}#pg .profile-stat-copy>span{font-size:10px!important}#pg .profile-stat-copy>b{font-size:24px!important}}
 </style></body></html>
