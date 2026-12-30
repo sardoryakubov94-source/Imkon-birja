@@ -25,10 +25,11 @@ IMKON BIRJA — foydalanilmayotgan biznes, joy, uskuna, transport va xizmat imko
 - Autentifikatsiya va e’lonlar: Firebase Authentication + Cloud Firestore.
 - Firestore xavfsizlik qoidalari: `firestore.rules`.
 - Karta sozlamasi: `config/payment` hujjati; uni faqat admin o‘zgartiradi.
+- Foydalanuvchi sozlamalari: `userData/{uid}` hujjati; faqat egasi o‘qiydi/yozadi, admin nazorati alohida.
 - To‘lov kvitansiyalari: `payments` kolleksiyasi; foydalanuvchi faqat o‘z kvitansiyasini ko‘radi, admin esa barchasini ko‘radi.
 - Rasm va video: Firebase Storage’ga yuklanadi; e’lon hujjatida yuklab olish manzili saqlanadi. Video yuklashdan oldin foydalanuvchi qurilmasida IndexedDB’da vaqtincha saqlanadi.
 - Storage xavfsizlik qoidalari: `storage.rules` (Firebase Console’da alohida Publish qilish kerak).
-- Sevimlilar, ayrim profil ma’lumotlari va bitim qoralamalari: hozircha qurilmaning localStorage xotirasida.
+- Sevimlilar va bitim qoralamalari: qurilmada tezkor ko‘rinish uchun localStorage’da, akkauntga kirilganda Firestore `userData/{uid}` orqali qurilmalar o‘rtasida sinxronlanadi. Ayrim profil ko‘rinish sozlamalari qurilmada saqlanishi mumkin.
 
 ## Ishga tushirishdan oldingi muhim cheklovlar
 
