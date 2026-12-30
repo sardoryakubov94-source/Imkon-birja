@@ -867,7 +867,7 @@ if(editId&&editId!==x.id){await col.doc(editId).delete();editId=""}}
 if(sent)toast("E’lon yuborildi. Tasdiqlangach hammaga ko‘rinadi")}catch(e){fail(e)}busy=false;render()};
 auth.onAuthStateChanged(async u=>{user=u;admin=false;subs.forEach(f=>f());subs=[];myDocs=[];
 if(u){subs.push(col.where("uid","==",u.uid).onSnapshot(q=>{myDocs=q.docs.map(clean);sync()},fail));
-try{admin=(await firebase.firestore().collection("admins").doc(u.uid).get()).exists}catch(e){}upload()}sync();account()});
+adm="tekshirilmoqda";subs.push(firebase.firestore().collection("admins").doc(u.uid).onSnapshot(d=>{admin=d.exists;adm=admin?"ha":"yo‘q: admins ichida ID’ingizga teng hujjat topilmadi";account();diag()},e=>{admin=false;adm="xato ["+e.code+"]: Firestore Rules’ni qayta Publish qiling";account();diag()}));upload()}sync();account()});
 const say=t=>{const el=document.querySelector("#pg #aerr");el?el.textContent=t:toast(t)};
 const why=e=>({"auth/unauthorized-domain":"Firebase’da sayt domeni qo‘shilmagan (Authentication → Settings → Authorized domains).","auth/popup-blocked":"Brauzer Google oynasini blokladi.","auth/popup-closed-by-user":"Google oynasi yopilib qoldi.","auth/operation-not-allowed":"Bu kirish usuli Firebase’da yoqilmagan.","auth/weak-password":"Parol kamida 6 belgi bo‘lsin.","auth/invalid-email":"Email noto‘g‘ri yozilgan.","auth/network-request-failed":"Internet aloqasi yo‘q."}[e.code]||"Kirib bo‘lmadi")+" ["+e.code+"]";
 const login=()=>{if(APK)return say("Ilova ichida email va parol bilan kiring.");say("Google oynasi ochilmoqda...");
@@ -875,6 +875,11 @@ auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>say(why(e)
 const emailLogin=async()=>{const m=document.querySelector("#pg #aem").value.trim(),w=document.querySelector("#pg #apw").value;if(!m||w.length<6)return say("Email va kamida 6 belgili parol kiriting.");say("Tekshirilmoqda...");
 try{await auth.signInWithEmailAndPassword(m,w)}catch(e){if(!["auth/user-not-found","auth/invalid-credential","auth/invalid-login-credentials"].includes(e.code))return say(why(e));
 try{await auth.createUserWithEmailAndPassword(m,w)}catch(x){say(x.code==="auth/email-already-in-use"?"Parol noto‘g‘ri.":why(x))}}};
+let adm="";
+/* Sozlamalar ichida: admin holati va ID nusxalash */
+function diag(){const n=document.querySelector("#pg #mn");if(!n||!user)return;let d=document.querySelector("#pg #diag");if(!d){d=document.createElement("div");d.id="diag";document.querySelector("#pg").append(d);d.innerHTML='<p id="ast" class="mt"></p><button class="pm" data-fb="copy">Akkaunt ID’ni nusxalash</button>'}
+const t="Admin huquqi: "+adm,el=d.querySelector("#ast");if(el.textContent!==t)el.textContent=t}
+new MutationObserver(diag).observe(document.querySelector("#pg"),{childList:true,subtree:true});
 /* profil ichidagi akkaunt bloki */
 function account(){const me=document.querySelector("#pg .me");if(!me)return;let box=document.querySelector("#pg #acc");if(!box){box=document.createElement("div");box.id="acc";me.after(box)}
 const html=user?`<p class="mt">${esc(user.email||"")}</p>${admin?'<button class="go" data-fb="admin">Admin: e’lonlarni tasdiqlash</button>':""}<button class="pm" data-fb="out">Akkauntdan chiqish</button>`:`<p class="mt">E’loningiz boshqalarga ko‘rinishi uchun kiring.</p>${APK?"":'<button class="go" data-fb="in">Google orqali kirish</button><p class="mt">yoki email bilan:</p>'}<input id="aem" type="email" placeholder="Email" autocomplete="email"><p></p><input id="apw" type="password" placeholder="Parol (kamida 6 belgi)" autocomplete="current-password"><button class="go" data-fb="mail">Kirish / ro‘yxatdan o‘tish</button><p id="aerr" role="status" style="font-weight:700"></p>`;
@@ -883,7 +888,7 @@ new MutationObserver(account).observe(document.querySelector("#pg"),{childList:t
 const review=async()=>{try{const q=await col.where("status","==","pending").get(),a=q.docs.map(clean);
 show(`<h2>Tasdiq kutayotganlar: ${a.length}</h2>`+(a.map(x=>`<div style="border-bottom:1px solid #8884;padding:10px 0">${x.photo?thumb(x):""}<b>${esc(x.title)}</b><p>${esc(x.cat)} · ${esc(x.city)} · ${esc(x.price)}<br>${esc(x.desc)}<br>${esc(x.owner)} ${esc(x.contact)} · tarif ${esc(x.tariff)}</p><button class="b" data-fb="ok" data-v="${x.id}">Tasdiqlash</button> <button class="b o" data-fb="no" data-v="${x.id}">Rad etish</button></div>`).join("")||"<p>Yangi e’lon yo‘q.</p>"))}catch(e){fail(e)}};
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-fb]");
-if(b){const a=b.dataset.fb,id=b.dataset.v;try{if(a==="in")login();else if(a==="mail")emailLogin();else if(a==="out"){await auth.signOut();set(CK,get(CK,[]).filter(x=>!x.remote));render()}else if(a==="admin")review();else{if(a==="ok")await col.doc(id).update({status:"active"});else await col.doc(id).delete();review()}}catch(err){fail(err)}return}
+if(b){const a=b.dataset.fb,id=b.dataset.v;try{if(a==="copy"){await navigator.clipboard.writeText(user.uid);b.textContent="Nusxalandi"}else if(a==="in")login();else if(a==="mail")emailLogin();else if(a==="out"){await auth.signOut();set(CK,get(CK,[]).filter(x=>!x.remote));render()}else if(a==="admin")review();else{if(a==="ok")await col.doc(id).update({status:"active"});else await col.doc(id).delete();review()}}catch(err){fail(err)}return}
 const ed=e.target.closest("[data-edit]");if(ed)editId=myDocs.some(x=>x.id===ed.dataset.edit)?ed.dataset.edit:"";
 const del=e.target.closest("[data-del]");if(del&&del.dataset.sure&&myDocs.some(x=>x.id===del.dataset.del))col.doc(del.dataset.del).delete().catch(fail)},true);
 $("#f").addEventListener("submit",()=>{const n=get(P,[]).length;setTimeout(()=>{if(get(P,[]).length<n||!get(P,[]).length)return;if(user)upload();else toast("E’lon saqlandi. Yuborish uchun Profilda Google orqali kiring")},300)},true);
