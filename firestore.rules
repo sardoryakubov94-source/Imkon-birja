@@ -45,7 +45,9 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/listings/$(request.resource.data.listingId))
         && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.uid == request.auth.uid
         && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.status == 'awaiting_payment'
+        && request.resource.data.tariff is number
         && request.resource.data.tariff == get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.tariff
+        && request.resource.data.amount == request.resource.data.tariff
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 160
         && request.resource.data.title is string
