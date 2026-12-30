@@ -724,7 +724,31 @@ let a=pub().filter(x=>(x.title+" "+x.desc+" "+x.cat).toLowerCase().includes(t)&&
 el("#sq").oninput=e=>{q=e.target.value;draw()};el("#sr").onchange=e=>{reg=e.target.value;draw()};el("#so").onchange=e=>{sort=e.target.value;draw()};el(".ch").onclick=e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;f()}}};go(f)};
 /* 6: profil */
 const me=()=>get("imkon-me",{}),list=(t,a)=>go(()=>pg.innerHTML=bar(t)+items(a()));
-const profile=()=>go(()=>{const m=me(),row=(k,t)=>`<button class="pm" data-pg="${k}">${t}<span style="margin-left:auto">›</span></button>`;pg.innerHTML=bar("Profil")+`<div class="me"><label>${m.a?`<img alt="Rasm" src="${esc(m.a)}">`:`<span>${I("user")}</span>`}<input type="file" accept="image/*" id="av" hidden></label><div><h2 style="margin:0">${esc(m.n||"Ismingiz")}</h2><span class="mt">${m.u?"@"+esc(m.u):"Sozlamalarda kiriting"}</span></div></div><div class="nums"><div>Mening e’lonlarim<b>${mine().length}</b></div><div>Sevimlilar<b>${get(F,[]).length}</b></div></div>`+`<h3>Mening e’lonlarim</h3>`+(mine().length?items(mine()):`<p class="mt">Hali e’lon bermagansiz.</p><a class="go" href="#post">+ E’lon berish</a>`)+`<p></p>`+row("deals","Bitimlarim")+row("favs","Sevimlilar")+row("msg","Xabarlar")+row("set","Sozlamalar")+row("help","Yordam va qo‘llab-quvvatlash")+row("rules","Qoidalar va maxfiylik")+row("out","Chiqish")+`<div class="nums" style="grid-template-columns:auto 1fr;gap:12px;align-items:center"><img alt="" src="${LOGOIMG()}" width="56"><div>IMKON BIRJA<br><small>Har bir imkoniyat - daromad!</small></div></div>`;
+const profile=()=>go(()=>{const m=me(),row=(k,t,sub,ic)=>`<button class="profile-row" type="button" data-pg="${k}"><span class="profile-row-icon">${I(ic)}</span><span class="profile-row-copy"><b>${t}</b><small>${sub}</small></span><span class="profile-chevron">›</span></button>`;pg.innerHTML=bar("Profil")+ `
+<section class="profile-head">
+  <label class="profile-avatar">${m.a?`<img alt="Profil rasmi" src="${esc(m.a)}">`:`<span>${I("user-round")}</span>`}<i>${I("camera")}</i><input type="file" accept="image/*" id="av" hidden></label>
+  <div class="profile-identity"><h2>${esc(m.n||"Ismingiz")}</h2><p>${m.u?"@"+esc(m.u):"Profil ma’lumotlarini sozlang"}</p></div>
+  <button class="profile-exit" type="button" data-pg="out">${I("log-out")}<span>Chiqish</span></button>
+</section>
+<section class="profile-stats">
+  <div><span>${I("file-text")} Mening e’lonlarim</span><b>${mine().length}</b></div>
+  <div><span>${I("heart")} Sevimlilar</span><b>${get(F,[]).length}</b></div>
+</section>
+<section class="profile-listings">
+  <div class="profile-section-title"><h3>Mening e’lonlarim</h3><span>${mine().length} ta</span></div>
+  ${mine().length?items(mine()):`<div class="profile-empty"><span>${I("clipboard-list")}</span><p>Hali e’lon bermagansiz.</p><small>Birinchi e’loningizni joylashtirib, imkoniyatingizni daromadga aylantiring.</small><a class="go" href="#post">+ E’lon berish</a></div>`}
+</section>
+<section class="profile-menu">
+  <div class="profile-menu-label">FAOLIYAT</div>
+  ${row("deals","Bitimlarim","Kelishuv va bitimlaringiz","handshake")}
+  ${row("favs","Sevimlilar","Saqlab qo‘ygan e’lonlaringiz","heart")}
+  ${row("msg","Xabarlar","Sizga kelgan xabarlar","message-circle")}
+  <div class="profile-menu-label profile-menu-spaced">AKKAUNT VA YORDAM</div>
+  ${row("set","Sozlamalar","Profil ma’lumotlari va ko‘rinish","settings")}
+  ${row("help","Yordam va qo‘llab-quvvatlash","Savol va takliflar uchun","life-buoy")}
+  ${row("rules","Qoidalar va maxfiylik","Foydalanish shartlari va maxfiylik","shield-check")}
+</section>
+<div class="profile-brand"><b>IMKON BIRJA</b><span>Har bir imkoniyat — daromad.</span></div>`;
 pg.querySelector("#av").onchange=e=>small(e.target.files[0],a=>{set("imkon-me",{...me(),a});paint()})});
 const page=(t,h)=>go(()=>pg.innerHTML=bar(t)+h());
 const small=(file,done)=>{if(!file)return;const i=new Image;i.onload=()=>{const k=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);done(c.toDataURL("image/jpeg",.65))};i.src=URL.createObjectURL(file)};
@@ -914,4 +938,51 @@ $("#f").addEventListener("submit",()=>{const n=get(P,[]).length;setTimeout(()=>{
 #adm textarea{display:block;width:100%;min-height:70px;margin-bottom:8px;border-radius:10px;padding:8px;font:inherit;color:#0d1b36;background:#eef2f8}#adm .ah{display:flex;justify-content:space-between;align-items:center;padding:14px 0}#adm button{font:inherit;cursor:pointer;border:1px solid #2d4b73;border-radius:12px;background:#fff;color:#2d4b73;padding:10px 14px}#adm .ah button{border:0;font-size:22px}
 #adm .at{display:flex;gap:8px}#adm .at button{flex:1}#adm .at .on{background:#2d4b73;color:#fff}#adm article{border:1px solid #d8e0ee;border-radius:14px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}#adm article .th{display:block;width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:8px}#adm .ok{background:#1f9d74;border-color:#1f9d74;color:#fff;margin-right:8px}#adm .no{color:#b4434b;border-color:#b4434b}
 html[data-theme=night] #adm,html[data-theme=night] #adm button:not(.ok){background:#10243a;color:#fff}html[data-theme=night] #adm .at .on{background:#2d4b73}html[data-theme=night] #adm a{color:#8fd8ff}</style>
-</body></html>
+
+<style id="profile-refinement">
+#pg{padding:0 18px 34px!important;background:#f7f9fb!important;color:#294766!important}
+#pg .top{background:#f7f9fb!important;color:#294766!important;padding:17px 0 19px!important;border-bottom:1px solid #e5ebf0}
+#pg .top b{font-size:18px;font-weight:750}
+#pg .top .ib{color:#294766!important}
+#pg .profile-head{display:flex;align-items:center;gap:13px;padding:20px 0 18px}
+#pg .profile-avatar{position:relative;display:block;flex:0 0 64px;width:64px;height:64px;margin:0;cursor:pointer}
+#pg .profile-avatar img,#pg .profile-avatar>span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:#e4edf2;color:#315675}
+#pg .profile-avatar>span .ic{width:29px;height:29px}
+#pg .profile-avatar i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border:2px solid #f7f9fb;border-radius:50%;display:grid;place-items:center;background:#1f9d74;color:white}
+#pg .profile-avatar i .ic{width:13px;height:13px}
+#pg .profile-identity{min-width:0;flex:1}
+#pg .profile-identity h2{margin:0!important;color:#294766;font-size:18px;line-height:1.3}
+#pg .profile-identity p{margin:4px 0 0;color:#8493a1;font-size:12px;overflow-wrap:anywhere}
+#pg .profile-exit{display:flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid #e5d9d9;border-radius:10px;background:#fff;color:#b34c54;font-size:11px;white-space:nowrap}
+#pg .profile-exit .ic{width:15px;height:15px}
+#pg .profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:17px 16px;margin:3px 0 22px;border-radius:16px;background:#2d4b73;color:#fff;box-shadow:0 7px 18px #29476618}
+#pg .profile-stats>div{min-width:0;display:flex;flex-direction:column;gap:9px}
+#pg .profile-stats>div+div{border-left:1px solid #ffffff30;padding-left:17px}
+#pg .profile-stats span{display:flex;align-items:center;gap:7px;color:#e3ebf2;font-size:12px}
+#pg .profile-stats span .ic{width:16px;height:16px}
+#pg .profile-stats b{font-size:27px;line-height:1.1;color:#fff}
+#pg .profile-section-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 11px}
+#pg .profile-section-title h3{margin:0;color:#294766;font-size:17px}
+#pg .profile-section-title>span{color:#8191a0;font-size:11px}
+#pg .profile-empty{padding:19px 15px;text-align:center;border:1px solid #e7edf1;border-radius:14px;background:#fff}
+#pg .profile-empty>span{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 8px;border-radius:12px;background:#eaf5f0;color:#1f9d74}
+#pg .profile-empty>span .ic{width:23px;height:23px}
+#pg .profile-empty p{margin:0 0 4px;color:#36516a;font-weight:700}
+#pg .profile-empty small{display:block;max-width:270px;margin:auto;color:#82909c;font-size:11px;line-height:1.5}
+#pg .profile-empty .go{margin-top:15px;border-radius:11px;padding:12px}
+#pg .profile-menu{margin-top:23px;padding:0 13px;border:1px solid #e6ecf0;border-radius:15px;background:#fff}
+#pg .profile-menu-label{padding:15px 2px 7px;color:#93a0ab;font-size:9px;font-weight:800;letter-spacing:.12em}
+#pg .profile-menu-spaced{padding-top:17px;border-top:1px solid #edf0f3}
+#pg .profile-row{display:flex;align-items:center;gap:11px;width:100%;min-height:59px;padding:9px 1px;border:0;border-bottom:1px solid #edf0f3;background:transparent;text-align:left;color:#36516a}
+#pg .profile-row:last-child{border-bottom:0}
+#pg .profile-row-icon{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#edf5f2;color:#238b6d}
+#pg .profile-row-icon .ic{width:18px;height:18px}
+#pg .profile-row-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+#pg .profile-row-copy b{font-size:13px;font-weight:650}
+#pg .profile-row-copy small{font-size:10px;color:#91a0ac}
+#pg .profile-chevron{font-size:23px;color:#9aabb7;line-height:1}
+#pg .profile-brand{display:flex;flex-direction:column;align-items:center;gap:3px;padding:22px 0 3px;color:#80909c}
+#pg .profile-brand b{font-size:11px;letter-spacing:.13em;color:#49657c}
+#pg .profile-brand span{font-size:10px}
+@media(max-width:380px){#pg{padding-left:14px!important;padding-right:14px!important}#pg .profile-head{gap:9px}#pg .profile-avatar,#pg .profile-avatar img,#pg .profile-avatar>span{width:56px;height:56px;flex-basis:56px}#pg .profile-exit{padding:7px;font-size:10px}}
+</style></body></html>
