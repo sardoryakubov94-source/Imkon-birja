@@ -734,7 +734,7 @@ else if(a==="fav"){const f=get(F,[]);set(F,f.includes(v)?f.filter(i=>i!==v):[...
 else if(a==="share"){const u="https://sardoryakubov94-source.github.io/Imkon-birja/";if(navigator.share)navigator.share({title:"IMKON BIRJA",url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>b.textContent="✓")}
 else if(a==="user")list(esc(v),()=>pub().filter(x=>x.owner===v));else if(a==="mine")list("Mening e’lonlarim",mine);else if(a==="favs")list("Sevimlilar",()=>all().filter(x=>fav(x.id)));
 else if(a==="deals")go(()=>{const d=get(B,[]);pg.innerHTML=bar("Bitimlarim")+(d.length?d.map((t,i)=>`<button type="button" class="pm" data-deal="${i}">${esc(t.title)} · ${esc(t.date)}</button>`).join(""):'<p class="mt">E’lon ichidan ixtiyoriy bitim tuzishingiz mumkin.</p>')});
-else if(a==="rules")page("Qoidalar va maxfiylik",()=>'<h3>Qoidalar</h3><p>Faqat o‘zingizga tegishli yoki taklif qilishga haqli bo‘lgan resursni joylashtiring. Yolg‘on ma’lumot va qonunda taqiqlangan narsalar mumkin emas.</p><p>Pul o‘tkazishdan oldin resursni ko‘rib, hujjatlarini tekshiring.</p><h3>Maxfiylik</h3><p>Siz bergan e’lon, profil va sevimlilar hozircha faqat shu qurilmada saqlanadi, serverga yuborilmaydi.</p>');
+else if(a==="rules")page("Qoidalar va maxfiylik",()=>'<h3>Qoidalar</h3><p>Faqat o‘zingizga tegishli yoki taklif qilishga haqli bo‘lgan resursni joylashtiring. Yolg‘on ma’lumot va qonunda taqiqlangan narsalar mumkin emas.</p><p>Pul o‘tkazishdan oldin resursni ko‘rib, hujjatlarini tekshiring.</p><h3>Maxfiylik</h3><p>Google orqali kirib e’lon bersangiz, e’lon matni, rasmlari va aloqa raqami Google Firebase serverida saqlanadi va tasdiqlangach hammaga ko‘rinadi. Profil ismi va sevimlilar faqat shu qurilmada turadi.</p>');
 else if(a==="msg")page("Xabarlar",()=>'<p>Ilova ichidagi xabarlar hali ishga tushmagan. Hozircha e’londagi “Bog‘lanish” orqali qo‘ng‘iroq qiling.</p>');
 else if(a==="set"){page("Sozlamalar",()=>`<label>Ism<input id="mn" value="${esc(me().n||"")}"></label><p></p><label>Foydalanuvchi nomi<input id="mu" value="${esc(me().u||"")}"></label><button class="go" data-pg="save">Saqlash</button><button class="go" data-pg="theme" style="background:#2d4b73">Kunduzgi / tungi rejim</button>`)}
 else if(a==="save"){set("imkon-me",{...me(),n:pg.querySelector("#mn").value.trim(),u:pg.querySelector("#mu").value.trim().replace(/^@/,"")});back()}else if(a==="theme")$("#tg").click();
@@ -841,5 +841,47 @@ addEventListener("hashchange",()=>{if(editing&&location.hash!=="#post"){editing=
 {const open=()=>document.querySelector("dialog[open]");
 new MutationObserver(()=>{if(open()&&!history.state?.g)history.pushState({g:1},"")}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
 addEventListener("popstate",()=>{if(open()){window.appBack();if(open())history.pushState({g:1},"")}});}
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+/* Firebase: umumiy e’lonlar, Google orqali kirish, admin tasdiqlashi */
+if(window.firebase){
+firebase.initializeApp({apiKey:"AIzaSyDAkW5QZBz-7MDtM5gsmJYNFhiElLDXeBQ",authDomain:"imkon-birja.firebaseapp.com",projectId:"imkon-birja",storageBucket:"imkon-birja.firebasestorage.app",messagingSenderId:"1005594371694",appId:"1:1005594371694:web:154c457cd7e710898fe87f"});
+const auth=firebase.auth(),col=firebase.firestore().collection("listings"),CK="imkon-birja-user-listings-v1",APK=location.protocol==="file:";
+let user=null,admin=false,pubDocs=[],myDocs=[],busy=false,editId="",subs=[];
+const PIC=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
+/* bazadan kelgan ma’lumot ishonchsiz: belgilarni tozalaymiz */
+const clean=d=>{const v=d.data(),x={};for(const [k,val] of Object.entries(v))if(typeof val==="string")x[k]=val.replace(/[<>"`]/g,"");
+x.id=d.id.replace(/[^\w-]/g,"");x.photo=PIC.test(v.photo)?v.photo:"";x.photos=Array.isArray(v.photos)?v.photos.filter(p=>PIC.test(p)).slice(0,5):[];
+x.kind=x.kind==="need"?"need":"offer";delete x.video;x.remote=1;if(v.status==="active")delete x.status;else x.status="pending_payment";return x};
+const sync=()=>{for(let i=D.length-1;i>=0;i--)if(D[i].remote)D.splice(i,1);
+D.unshift(...pubDocs.filter(x=>!user||x.uid!==user.uid));
+set(CK,[...get(CK,[]).filter(x=>!x.remote),...myDocs]);render()};
+const fail=e=>toast(e.code==="permission-denied"?"Ruxsat yo‘q: Firestore qoidalarini tekshiring":"Baza bilan bog‘lanib bo‘lmadi");
+col.where("status","==","active").onSnapshot(q=>{pubDocs=q.docs.map(clean).sort((a,b)=>b.id.localeCompare(a.id));sync()},fail);
+const upload=async()=>{if(!user||busy)return;busy=true;let sent=0;
+try{for(const x of get(P,[])){const {status,remote,...d}=x;await col.doc(x.id).set({...d,uid:user.uid,status:"pending"});set(P,get(P,[]).filter(m=>m.id!==x.id));sent++;
+if(editId&&editId!==x.id){await col.doc(editId).delete();editId=""}}
+if(sent)toast("E’lon yuborildi. Tasdiqlangach hammaga ko‘rinadi")}catch(e){fail(e)}busy=false;render()};
+auth.onAuthStateChanged(async u=>{user=u;admin=false;subs.forEach(f=>f());subs=[];myDocs=[];
+if(u){subs.push(col.where("uid","==",u.uid).onSnapshot(q=>{myDocs=q.docs.map(clean);sync()},fail));
+try{admin=(await firebase.firestore().collection("admins").doc(u.uid).get()).exists}catch(e){}upload()}sync();account()});
+const login=()=>{if(APK)return toast("Kirish uchun saytni Chrome’da oching");
+auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>toast(e.code==="auth/unauthorized-domain"?"Firebase’da domen qo‘shilmagan":"Kirib bo‘lmadi. Saytni Chrome’da ochib ko‘ring"))};
+/* profil ichidagi akkaunt bloki */
+function account(){const me=document.querySelector("#pg .me");if(!me)return;let box=document.querySelector("#pg #acc");if(!box){box=document.createElement("div");box.id="acc";me.after(box)}
+const html=user?`<p class="mt">${esc(user.email||"")}<br>ID: ${esc(user.uid)}</p>${admin?'<button class="go" data-fb="admin">Admin: e’lonlarni tasdiqlash</button>':""}<button class="pm" data-fb="out">Akkauntdan chiqish</button>`:`<button class="go" data-fb="in">Google orqali kirish</button><p class="mt">E’loningiz boshqalarga ko‘rinishi uchun kiring.</p>`;
+if(box.dataset.h!==html){box.dataset.h=html;box.innerHTML=html}}
+new MutationObserver(account).observe(document.querySelector("#pg"),{childList:true,subtree:true});
+const review=async()=>{try{const q=await col.where("status","==","pending").get(),a=q.docs.map(clean);
+show(`<h2>Tasdiq kutayotganlar: ${a.length}</h2>`+(a.map(x=>`<div style="border-bottom:1px solid #8884;padding:10px 0">${x.photo?thumb(x):""}<b>${esc(x.title)}</b><p>${esc(x.cat)} · ${esc(x.city)} · ${esc(x.price)}<br>${esc(x.desc)}<br>${esc(x.owner)} ${esc(x.contact)} · tarif ${esc(x.tariff)}</p><button class="b" data-fb="ok" data-v="${x.id}">Tasdiqlash</button> <button class="b o" data-fb="no" data-v="${x.id}">Rad etish</button></div>`).join("")||"<p>Yangi e’lon yo‘q.</p>"))}catch(e){fail(e)}};
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-fb]");
+if(b){const a=b.dataset.fb,id=b.dataset.v;try{if(a==="in")login();else if(a==="out"){await auth.signOut();set(CK,get(CK,[]).filter(x=>!x.remote));render()}else if(a==="admin")review();else{if(a==="ok")await col.doc(id).update({status:"active"});else await col.doc(id).delete();review()}}catch(err){fail(err)}return}
+const ed=e.target.closest("[data-edit]");if(ed)editId=myDocs.some(x=>x.id===ed.dataset.edit)?ed.dataset.edit:"";
+const del=e.target.closest("[data-del]");if(del&&del.dataset.sure&&myDocs.some(x=>x.id===del.dataset.del))col.doc(del.dataset.del).delete().catch(fail)},true);
+$("#f").addEventListener("submit",()=>{const n=get(P,[]).length;setTimeout(()=>{if(get(P,[]).length<n||!get(P,[]).length)return;if(user)upload();else toast("E’lon saqlandi. Yuborish uchun Profilda Google orqali kiring")},300)},true);
+}
 </script>
 </body></html>
