@@ -729,7 +729,7 @@ const profile=()=>go(()=>{const m=me(),ico=(v)=>`<span class="p-icon" aria-hidde
 <section class="profile-head">
   <label class="profile-avatar">${m.a?`<img alt="Profil rasmi" src="${esc(m.a)}">`:`<span class="avatar-letter">${esc((m.n||"I").trim().charAt(0).toUpperCase())}</span>`}<i>✎</i><input type="file" accept="image/*" id="av" hidden></label>
   <div class="profile-identity"><h2>${esc(m.n||"Foydalanuvchi")}</h2><p>${m.u?"@"+esc(m.u):"Profil ma’lumotlari"}</p></div>
-  <button class="profile-exit" type="button" data-pg="out">↪ Chiqish</button>
+  <button class="profile-exit" type="button" data-fb="out">↪ Chiqish</button>
 </section>
 <section class="profile-stats" aria-label="Profil statistikasi">
   <div class="profile-stat-card"><span class="profile-stat-icon" aria-hidden="true">▤</span><div class="profile-stat-copy"><span>Mening e’lonlarim</span><b>${mine().length}</b></div></div>
@@ -916,7 +916,7 @@ function diag(){const n=document.querySelector("#pg #mn");if(!n||!user)return;le
 const t="Admin huquqi: "+adm,el=d.querySelector("#ast");if(el.textContent!==t)el.textContent=t}
 new MutationObserver(diag).observe(document.querySelector("#pg"),{childList:true,subtree:true});
 /* profil ichidagi akkaunt bloki */
-function account(){const me=document.querySelector("#pg .me");if(!me)return;let box=document.querySelector("#pg #acc");if(!box){box=document.createElement("div");box.id="acc";me.after(box)}
+function account(){const anchor=document.querySelector("#pg .profile-head");if(!anchor)return;let box=document.querySelector("#pg #acc");if(!box){box=document.createElement("div");box.id="acc";anchor.after(box)}
 const html=user?`<p class="mt">${esc(user.email||"")}</p>${admin?'<button class="go" data-fb="admin">Admin: e’lonlarni tasdiqlash</button>':""}<button class="pm" data-fb="out">Akkauntdan chiqish</button>`:`<p class="mt">E’loningiz boshqalarga ko‘rinishi uchun kiring.</p>${APK?"":'<button class="go" data-fb="in">Google orqali kirish</button><p class="mt">yoki email bilan:</p>'}<input id="aem" type="email" placeholder="Email" autocomplete="email"><p></p><input id="apw" type="password" placeholder="Parol (kamida 6 belgi)" autocomplete="current-password"><button class="go" data-fb="mail">Kirish / ro‘yxatdan o‘tish</button><p id="aerr" role="status" style="font-weight:700"></p>`;
 if(box.dataset.h!==html){box.dataset.h=html;box.innerHTML=html}}
 new MutationObserver(account).observe(document.querySelector("#pg"),{childList:true,subtree:true});
