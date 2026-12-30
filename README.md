@@ -14,7 +14,8 @@ IMKON BIRJA — foydalanilmayotgan biznes, joy, uskuna, transport va xizmat imko
 - Sevimlilar, profil, e’lonlar tarixi va bitim matni qoralamasi.
 - Firebase Authentication: Google hamda email/parol orqali kirish.
 - Cloud Firestore: e’lonlarni saqlash, egasiga ko‘rsatish va admin moderatsiyasi.
-- Admin paneli: karta ma’lumotlarini kiritish, to‘lov kvitansiyalarini tekshirish, to‘lovni tasdiqlash/rad etish, e’lon moderatsiyasi va support xabarlariga javob berish.
+- Admin paneli: karta ma’lumotlarini kiritish, to‘lov kvitansiyalarini tekshirish, to‘lovni tasdiqlash/rad etish, e’lon moderatsiyasi, shikoyatlarni ko‘rib chiqish, akkauntni bloklash/blokdan chiqarish va support xabarlariga javob berish.
+- E’lon ustidan shikoyat yuborish, takroriy sarlavha bo‘yicha qurilma darajasidagi ogohlantirish va bloklangan akkauntning yangi e’lon yuborishini Firestore qoidalari orqali to‘sish.
 - Vaqtinchalik qo‘lda to‘lov: foydalanuvchi admin kiritgan kartaga pul o‘tkazadi va kvitansiya rasmini yuboradi; admin tekshirganidan keyin e’lon moderatsiyaga o‘tadi.
 - Kunduzgi/tungi ko‘rinish va PWA (Service Worker).
 
@@ -39,7 +40,8 @@ IMKON BIRJA — foydalanilmayotgan biznes, joy, uskuna, transport va xizmat imko
 4. **Bitim:** yaratiladigan hujjat faqat matn qoralamasi; elektron imzo, tomonlarni identifikatsiya qilish yoki yuridik tasdiq emas.
 5. **Xabarlar:** support xabarlari mavjud; foydalanuvchilar o‘rtasidagi ichki chat hali yo‘q.
 6. **Xavfsizlik:** Firebase Console’da Authentication domenlari, Firestore Rules va admin UID’lari to‘g‘ri sozlangan bo‘lishi shart. Admin huquqi `admins/{uid}` hujjati orqali tekshiriladi. Yangi `firestore.rules` qoidalarini Console’da albatta Publish qilish kerak.
-7. **Sinov:** real foydalanuvchi akkauntlari bilan ro‘yxatdan o‘tish, e’lon yuborish, admin tasdig‘i, tahrirlash/o‘chirish va mobil brauzer/PWA holatlari alohida sinovdan o‘tkazilishi kerak.
+7. **Sifat nazorati:** takroriy e’lonni aniqlash hozircha foydalanuvchi qurilmasidagi ogohlantirish bilan cheklangan; server darajasida to‘liq deduplikatsiya uchun Cloud Functions yoki backend kerak. Shikoyatlar va bloklash Firestore qoidalari bilan himoyalangan.
+8. **Sinov:** real foydalanuvchi akkauntlari bilan ro‘yxatdan o‘tish, e’lon yuborish, admin tasdig‘i, tahrirlash/o‘chirish va mobil brauzer/PWA holatlari alohida sinovdan o‘tkazilishi kerak.
 
 ## Firebase sozlamalari
 
