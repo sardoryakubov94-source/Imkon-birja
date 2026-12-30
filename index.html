@@ -493,7 +493,7 @@ const D=[
 { id:"demo3",demo:1,kind:"offer",cat:C[4][0],title:"Qurilish uskunalarining bir qismi 7 kunga ijaraga",city:"Namangan",price:"Kuniga 150 000 so‘mdan",desc:"Uskunalar to‘plamimizdan foydalanilmayotgan 2 ta beton aralashtirgich va 1 ta perforator qisqa muddatga beriladi. Qolgan uskunalar o‘z ishimizda foydalaniladi. Holati soz, topshirish-qaytarish dalolatnoma asosida.",rentDuration:"short",rentScope:"partial",rentStart:"",rentEnd:"",rentExtend:"no",rentStatus:"active",rentUse:"equipment",pricePeriod:"day"},
  { id:"demo4",demo:1,kind:"need",cat:C[3][0],title:"Andijon shahridan bo‘sh turgan moyka ijaraga kerak",city:"Andijon",price:"Ijara narxi kelishiladi",desc:"Avtomobillarni yuvish faoliyati uchun Andijon shahri hududidan bo‘sh turgan, ishlashga tayyor moyka ijaraga izlayapman. Suv, elektr va zarur sharoitlari mavjud bo‘lsa yaxshi. Ijara muddati va narxi kelishiladi."}
 ];
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));if(k==="imkon-fav"||k==="imkon-deals")window.dispatchEvent(new CustomEvent("imkon-local-change",{detail:{key:k,value:v}}));return true}catch(e){toast("Xotiraga saqlab bo‘lmadi");return false}};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));if(k==="imkon-fav"||k==="imkon-deals"||k==="imkon-me")window.dispatchEvent(new CustomEvent("imkon-local-change",{detail:{key:k,value:v}}));return true}catch(e){toast("Xotiraga saqlab bo‘lmadi");return false}};
 const P="imkon-birja-pending-payments-v1",F="imkon-fav",B="imkon-deals";
 const mine=()=>[...get(P,[]),...get("imkon-birja-user-listings-v1",[])],all=()=>[...mine(),...D],pub=()=>[...D,...mine().filter(x=>x.demo||x.status==="active")];
 let cat="",step=0,photo="",videoFile=null,detailVideoUrl="",tm,myPayments=[];
@@ -764,7 +764,7 @@ else if(a==="msg")page("Xabarlar",()=>'<p>Ilova ichidagi xabarlar hali ishga tus
 else if(a==="set"){page("Sozlamalar",()=>`<label>Ism<input id="mn" value="${esc(me().n||"")}"></label><p></p><label>Foydalanuvchi nomi<input id="mu" value="${esc(me().u||"")}"></label><button class="go" data-pg="save">Saqlash</button><button class="go" data-pg="theme" style="background:#2d4b73">Kunduzgi / tungi rejim</button>`)}
 else if(a==="save"){set("imkon-me",{...me(),n:pg.querySelector("#mn").value.trim(),u:pg.querySelector("#mu").value.trim().replace(/^@/,"")});back()}else if(a==="theme")$("#tg").click();
 else if(a==="help")page("Yordam",()=>'<p>Savol va takliflar uchun qo‘ng‘iroq qiling.</p><a class="go" href="tel:+998875919988">+998 87 591 99 88</a>');
-else if(a==="out"){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Profil ma’lumoti o‘chirilsinmi? Yana bosing";return}try{localStorage.removeItem("imkon-me")}catch(e){}paint()}});
+else if(a==="out"){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Profil ma’lumoti o‘chirilsinmi? Yana bosing";return}try{localStorage.removeItem("imkon-me");window.dispatchEvent(new CustomEvent("imkon-local-change",{detail:{key:"imkon-me",value:{}}}))}catch(e){}paint()}});
 pg.addEventListener("click",e=>{if(e.target.closest("[data-del],[data-make]")&&e.target.closest("[data-del]")?.textContent.startsWith("Aniq"))setTimeout(back,0)});
 /* ulanishlar */
 document.addEventListener("click",e=>{const t=e.target.closest("#dirs [data-dir],#dirs [data-all],#ns,#np,#q");if(!t)return;e.preventDefault();e.stopPropagation();stack=[];
@@ -883,11 +883,12 @@ async function syncPrefs(u){
  const ref=prefsRef(u.uid),snap=await ref.get(),data=snap.exists?snap.data():{};
  const favs=Array.isArray(data.favorites)?data.favorites:get("imkon-fav",[]);
  const deals=Array.isArray(data.deals)?data.deals:get("imkon-deals",[]);
- syncingPrefs=true;localStorage.setItem("imkon-fav",JSON.stringify(favs));localStorage.setItem("imkon-deals",JSON.stringify(deals));syncingPrefs=false;
- await ref.set({favorites:favs,deals,updated:Date.now()},{merge:true});
- subs.push(ref.onSnapshot(d=>{if(!d.exists)return;const v=d.data();syncingPrefs=true;if(Array.isArray(v.favorites))localStorage.setItem("imkon-fav",JSON.stringify(v.favorites));if(Array.isArray(v.deals))localStorage.setItem("imkon-deals",JSON.stringify(v.deals));syncingPrefs=false;render()},fail));
+ const profile=data.profile&&typeof data.profile==="object"?data.profile:get("imkon-me",{});
+ syncingPrefs=true;localStorage.setItem("imkon-fav",JSON.stringify(favs));localStorage.setItem("imkon-deals",JSON.stringify(deals));localStorage.setItem("imkon-me",JSON.stringify(profile));syncingPrefs=false;
+ await ref.set({favorites:favs,deals,profile,updated:Date.now()},{merge:true});
+ subs.push(ref.onSnapshot(d=>{if(!d.exists)return;const v=d.data();syncingPrefs=true;if(Array.isArray(v.favorites))localStorage.setItem("imkon-fav",JSON.stringify(v.favorites));if(Array.isArray(v.deals))localStorage.setItem("imkon-deals",JSON.stringify(v.deals));if(v.profile&&typeof v.profile==="object")localStorage.setItem("imkon-me",JSON.stringify(v.profile));syncingPrefs=false;render()},fail));
 }
-window.addEventListener("imkon-local-change",e=>{if(!user||syncingPrefs)return;const field=e.detail.key==="imkon-fav"?"favorites":"deals";prefsRef(user.uid).set({[field]:e.detail.value,updated:Date.now()},{merge:true}).catch(fail)});
+window.addEventListener("imkon-local-change",e=>{if(!user||syncingPrefs)return;const field=e.detail.key==="imkon-fav"?"favorites":e.detail.key==="imkon-deals"?"deals":"profile";prefsRef(user.uid).set({[field]:e.detail.value,updated:Date.now()},{merge:true}).catch(fail)});
 
 const PIC=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
 /* bazadan kelgan ma’lumot ishonchsiz: belgilarni tozalaymiz */
