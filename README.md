@@ -49,7 +49,7 @@ Firebase loyihasi konfiguratsiyasi `index.html` ichida. Ishlab chiqarishdan oldi
 - Authentication → Authorized domains: GitHub Pages domenini qo‘shing.
 - Firestore: yangilangan `firestore.rules` qoidalarini Firebase Console’da Publish qiling. Aks holda karta sozlamasi, kvitansiya yuborish va admin tekshiruvi ruxsat xatosi beradi.
 - Storage: Firebase Console → Storage → Get started orqali Storage’ni yoqing va `storage.rules` qoidalarini Publish qiling. Aks holda rasm/video yuklash ishlamaydi.
-- Firebase CLI o‘rnatilgan va loyiha tanlangan bo‘lsa, ikkala qoidani `firebase deploy --only firestore:rules,storage` buyrug‘i bilan birga deploy qilish mumkin (`firebase.json` tayyor).
+- Firebase CLI o‘rnatilgan va loyiha tanlangan bo‘lsa, ikkala qoidani `firebase deploy --project imkon-birja --only firestore:rules,storage` buyrug‘i bilan birga deploy qilish mumkin (`firebase.json` tayyor).
 - Admin uchun: `admins` kolleksiyasida hujjat ID’si sifatida tegishli foydalanuvchining Firebase UID’sini yarating.
 - Hech qachon admin UID yoki maxfiy server kalitlarini ommaviy kodga joylamang. Firebase web config maxfiy kalit emas, ammo xavfsizlik Firestore Rules bilan ta’minlanadi.
 
