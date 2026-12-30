@@ -1,24 +1,92 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
-    match /listings/{id} {
-      allow read: if resource.data.status == 'active' || (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
-        && request.resource.data.status == 'pending'
-        && request.resource.data.title is string && request.resource.data.title.size() <= 90
-        && request.resource.data.desc is string && request.resource.data.desc.size() <= 500;
-      allow update: if isAdmin();
-      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    function signedIn() {
+      return request.auth != null;
     }
-    match /support/{id} {
-      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'email', 'text', 'created'])
-        && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /listings/{id} {
+      allow read: if resource.data.status == 'active'
+        || (signedIn() && resource.data.uid == request.auth.uid)
+        || isAdmin();
+
+      // Yangi e’lon to‘lov tasdiqlanmaguncha ommaga chiqmaydi.
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'awaiting_payment'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 90
+        && request.resource.data.desc is string
+        && request.resource.data.desc.size() <= 500;
+
+      // E’lonni moderatsiya qilish va faollashtirish faqat admin vakolatida.
+      allow update: if isAdmin();
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    match /payments/{id} {
+      // Foydalanuvchi faqat o‘z kvitansiyalarini, admin esa barchasini ko‘radi.
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+
+      // Kvitansiya rasmi JPEG data URL bo‘lib, Firestore hujjati hajmiga mos kichraytiriladi.
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'uid', 'listingId', 'title', 'amount', 'tariff',
+          'receipt', 'status', 'created'
+        ])
+        && request.resource.data.listingId is string
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 90
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.receipt is string
+        && request.resource.data.receipt.size() <= 900000
+        && request.resource.data.receipt.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')
+        && request.resource.data.status == 'review'
+        && request.resource.data.created is int;
+
+      // To‘lov holatini faqat admin tasdiqlaydi yoki rad etadi.
       allow update, delete: if isAdmin();
     }
+
+    match /config/{id} {
+      // Karta ma’lumotlari e’lon to‘lashi kerak bo‘lgan foydalanuvchilarga ochiq.
+      allow read: if id == 'payment';
+      allow create, update: if isAdmin()
+        && id == 'payment'
+        && request.resource.data.keys().hasOnly([
+          'cardNumber', 'cardHolder', 'bank', 'note', 'updated'
+        ])
+        && request.resource.data.cardNumber is string
+        && request.resource.data.cardNumber.size() >= 16
+        && request.resource.data.cardNumber.size() <= 23
+        && request.resource.data.cardHolder is string
+        && request.resource.data.cardHolder.size() > 0
+        && request.resource.data.cardHolder.size() <= 80
+        && request.resource.data.bank is string
+        && request.resource.data.note is string
+        && request.resource.data.updated is int;
+      allow delete: if isAdmin() && id == 'payment';
+    }
+
+    match /support/{id} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'text', 'created'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 1000;
+      allow update, delete: if isAdmin();
+    }
+
     match /admins/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;
     }
