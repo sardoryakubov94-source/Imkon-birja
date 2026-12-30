@@ -889,7 +889,7 @@ const fail=e=>toast(e.code==="permission-denied"?"Ruxsat yo‘q: Firestore qoida
 col.where("status","==","active").onSnapshot(q=>{pubDocs=q.docs.map(clean).sort((a,b)=>b.id.localeCompare(a.id));sync()},fail);
 async function localVideoBlob(id){try{const db=await openMediaDB(),blob=await new Promise((resolve,reject)=>{const q=db.transaction("videos").objectStore("videos").get(id);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});db.close();return blob||null}catch(e){return null}}
 const upload=async()=>{if(!user||busy)return;busy=true;let sent=0;
-try{for(const x of get(P,[])){const {status,remote,...d}=x;const root=firebase.storage().ref().child("listings/"+user.uid+"/"+x.id);
+try{for(const x of get(P,[])){const {status,remote,...d}=x;d.tariff=Number(d.tariff||15000);const root=firebase.storage().ref().child("listings/"+user.uid+"/"+x.id);
 if(PIC.test(d.photo||"")){const task=await root.child("photo.jpg").putString(d.photo,"data_url",{contentType:"image/jpeg"});d.photo=await task.ref.getDownloadURL()}
 if(d.videoId){const blob=await localVideoBlob(d.videoId);if(blob){const task=await root.child("video").put(blob,{contentType:blob.type||"video/mp4"});d.videoUrl=await task.ref.getDownloadURL()}delete d.videoId}
 await col.doc(x.id).set({...d,uid:user.uid,status:"awaiting_payment"});set(P,get(P,[]).filter(m=>m.id!==x.id));sent++;
@@ -940,7 +940,7 @@ function receiptJpeg(file){return new Promise((resolve,reject)=>{if(!file||!file
 async function sendReceipt(id){
  const file=$("#receiptFile")?.files?.[0];if(!file)return toast("Kvitansiya rasmini tanlang");
  const x=mine().find(v=>v.id===id)||myDocs.find(v=>v.id===id);if(!x||!user)return toast("E’lon yoki akkaunt topilmadi");
- try{const receipt=await receiptJpeg(file),docId=id+"-"+Date.now();await payCol().doc(docId).set({uid:user.uid,listingId:id,title:x.title,amount:Number(x.tariff||15000),tariff:String(x.tariff||15000),email:user.email||"",receipt,status:"review",created:Date.now()});$("#dlg").close();toast("Kvitansiya adminga yuborildi. Tekshiruv kutilmoqda.");}
+ try{const receipt=await receiptJpeg(file),docId=id+"-"+Date.now();await payCol().doc(docId).set({uid:user.uid,listingId:id,title:x.title,amount:Number(x.tariff||15000),tariff:Number(x.tariff||15000),email:user.email||"",receipt,status:"review",created:Date.now()});$("#dlg").close();toast("Kvitansiya adminga yuborildi. Tekshiruv kutilmoqda.");}
  catch(e){toast(e.message||"Kvitansiyani yuborib bo‘lmadi")}
 }
 /* alohida Admin bo‘limi */
