@@ -14,7 +14,8 @@ IMKON BIRJA — foydalanilmayotgan biznes, joy, uskuna, transport va xizmat imko
 - Sevimlilar, profil, e’lonlar tarixi va bitim matni qoralamasi.
 - Firebase Authentication: Google hamda email/parol orqali kirish.
 - Cloud Firestore: e’lonlarni saqlash, egasiga ko‘rsatish va admin moderatsiyasi.
-- Admin paneli: kutayotgan e’lonlarni tasdiqlash/rad etish va support xabarlariga javob berish.
+- Admin paneli: karta ma’lumotlarini kiritish, to‘lov kvitansiyalarini tekshirish, to‘lovni tasdiqlash/rad etish, e’lon moderatsiyasi va support xabarlariga javob berish.
+- Vaqtinchalik qo‘lda to‘lov: foydalanuvchi admin kiritgan kartaga pul o‘tkazadi va kvitansiya rasmini yuboradi; admin tekshirganidan keyin e’lon moderatsiyaga o‘tadi.
 - Kunduzgi/tungi ko‘rinish va PWA (Service Worker).
 
 ## Texnik tuzilma
@@ -22,6 +23,8 @@ IMKON BIRJA — foydalanilmayotgan biznes, joy, uskuna, transport va xizmat imko
 - Asosiy interfeys: `index.html` (statik frontend).
 - Autentifikatsiya va e’lonlar: Firebase Authentication + Cloud Firestore.
 - Firestore xavfsizlik qoidalari: `firestore.rules`.
+- Karta sozlamasi: `config/payment` hujjati; uni faqat admin o‘zgartiradi.
+- To‘lov kvitansiyalari: `payments` kolleksiyasi; foydalanuvchi faqat o‘z kvitansiyasini ko‘radi, admin esa barchasini ko‘radi.
 - Rasm: hozircha JPEG data URL ko‘rinishida Firestore hujjatiga yoziladi.
 - Video: hozircha faqat e’lon joylashtirilgan qurilmaning IndexedDB xotirasida saqlanadi.
 - Sevimlilar, ayrim profil ma’lumotlari va bitim qoralamalari: hozircha qurilmaning localStorage xotirasida.
@@ -30,12 +33,12 @@ IMKON BIRJA — foydalanilmayotgan biznes, joy, uskuna, transport va xizmat imko
 
 **Bu versiya hali to‘liq tijoriy ishga tushirishga tayyor emas.** Quyidagilar ishlab chiqilishi yoki yakuniy tekshiruvdan o‘tishi kerak:
 
-1. **To‘lov:** tariflar interfeysda ko‘rsatiladi, lekin haqiqiy to‘lov provayderi ulanmagan. To‘lov tasdiqlanmaguncha e’lon faol bo‘lmaydi; hozircha bu holat admin moderatsiyasi bilan boshqariladi.
+1. **To‘lov:** hozircha avtomatik bank/payment gateway ulanmagan. Admin karta raqami va karta egasini paneldan kiritadi; foydalanuvchi bank ilovasida o‘tkazma qilib, kvitansiya rasmini yuboradi. Admin kvitansiyani qo‘lda tekshiradi. To‘lov tasdiqlansa e’lon kontent moderatsiyasiga o‘tadi; rad etilsa foydalanuvchi sababini ko‘rib, qayta yuborishi mumkin. Bu avtomatik bank tasdig‘i emas.
 2. **Video va media:** video bulutga yuklanmaydi, boshqa foydalanuvchilarga ko‘rinmaydi. Firebase Storage yoki boshqa media xizmati va tegishli xavfsizlik qoidalari kerak.
 3. **Rasmlar:** Firestore hujjat hajmi cheklangan. Bir nechta katta rasm yuklanganda hujjat hajmi chegarasiga yetishi mumkin; rasmlarni Storage’ga ko‘chirish tavsiya etiladi.
 4. **Bitim:** yaratiladigan hujjat faqat matn qoralamasi; elektron imzo, tomonlarni identifikatsiya qilish yoki yuridik tasdiq emas.
 5. **Xabarlar:** support xabarlari mavjud; foydalanuvchilar o‘rtasidagi ichki chat hali yo‘q.
-6. **Xavfsizlik:** Firebase Console’da Authentication domenlari, Firestore Rules va admin UID’lari to‘g‘ri sozlangan bo‘lishi shart. Admin huquqi `admins/{uid}` hujjati orqali tekshiriladi.
+6. **Xavfsizlik:** Firebase Console’da Authentication domenlari, Firestore Rules va admin UID’lari to‘g‘ri sozlangan bo‘lishi shart. Admin huquqi `admins/{uid}` hujjati orqali tekshiriladi. Yangi `firestore.rules` qoidalarini Console’da albatta Publish qilish kerak.
 7. **Sinov:** real foydalanuvchi akkauntlari bilan ro‘yxatdan o‘tish, e’lon yuborish, admin tasdig‘i, tahrirlash/o‘chirish va mobil brauzer/PWA holatlari alohida sinovdan o‘tkazilishi kerak.
 
 ## Firebase sozlamalari
@@ -44,7 +47,7 @@ Firebase loyihasi konfiguratsiyasi `index.html` ichida. Ishlab chiqarishdan oldi
 
 - Authentication: Google va Email/Password usullarini yoqing.
 - Authentication → Authorized domains: GitHub Pages domenini qo‘shing.
-- Firestore: `firestore.rules` qoidalarini Firebase Console’da publish qiling.
+- Firestore: yangilangan `firestore.rules` qoidalarini Firebase Console’da Publish qiling. Aks holda karta sozlamasi, kvitansiya yuborish va admin tekshiruvi ruxsat xatosi beradi.
 - Admin uchun: `admins` kolleksiyasida hujjat ID’si sifatida tegishli foydalanuvchining Firebase UID’sini yarating.
 - Hech qachon admin UID yoki maxfiy server kalitlarini ommaviy kodga joylamang. Firebase web config maxfiy kalit emas, ammo xavfsizlik Firestore Rules bilan ta’minlanadi.
 
@@ -56,4 +59,4 @@ Platforma e’lon joylashtirish va e’lonni ilgari surish xizmatlaridan daromad
 
 GitHub Pages orqali statik frontend sifatida ishlaydi. PWA uchun HTTPS va Service Worker talab qilinadi.
 
-> Namuna e’lonlar real taklif yoki tasdiqlangan buyurtma hisoblanmaydi. To‘lov, media almashinuvi va elektron imzo funksiyalari to‘liq ulanmaguncha platformani yakuniy tijoriy xizmat sifatida taqdim etmaslik kerak.
+> Namuna e’lonlar real taklif yoki tasdiqlangan buyurtma hisoblanmaydi. Avtomatik to‘lov provayderi, umumiy video/media saqlash va elektron imzo funksiyalari to‘liq ulanmaguncha platformani yakuniy tijoriy xizmat sifatida taqdim etmaslik kerak.
