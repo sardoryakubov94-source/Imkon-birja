@@ -95,6 +95,7 @@ service cloud.firestore {
           'listingId', 'listingTitle', 'ownerUid', 'reporterUid',
           'reporterEmail', 'reason', 'details', 'status', 'created'
         ])
+        && id == request.resource.data.listingId + '-' + request.auth.uid
         && request.resource.data.reporterUid == request.auth.uid
         && request.resource.data.ownerUid != request.auth.uid
         && request.resource.data.listingId is string
