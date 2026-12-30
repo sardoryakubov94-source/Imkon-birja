@@ -50,6 +50,7 @@ service cloud.firestore {
 
       // Kvitansiya rasmi JPEG data URL bo‘lib, Firestore hujjati hajmiga mos kichraytiriladi.
       allow create: if signedIn()
+        && !exists(/databases/$(database)/documents/blockedUsers/$(request.auth.uid))
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly([
           'uid', 'listingId', 'title', 'amount', 'tariff', 'email',
