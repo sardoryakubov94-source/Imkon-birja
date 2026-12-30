@@ -881,8 +881,8 @@ let syncingPrefs=false;
 const prefsRef=uid=>firebase.firestore().collection("userData").doc(uid);
 async function syncPrefs(u){
  const ref=prefsRef(u.uid),snap=await ref.get(),data=snap.exists?snap.data():{};
- const favs=Array.isArray(data.favorites)?data.favorites:JSON.parse(localStorage.getItem("imkon-fav")||"[]");
- const deals=Array.isArray(data.deals)?data.deals:JSON.parse(localStorage.getItem("imkon-deals")||"[]");
+ const favs=Array.isArray(data.favorites)?data.favorites:get("imkon-fav",[]);
+ const deals=Array.isArray(data.deals)?data.deals:get("imkon-deals",[]);
  syncingPrefs=true;localStorage.setItem("imkon-fav",JSON.stringify(favs));localStorage.setItem("imkon-deals",JSON.stringify(deals));syncingPrefs=false;
  await ref.set({favorites:favs,deals,updated:Date.now()},{merge:true});
  subs.push(ref.onSnapshot(d=>{if(!d.exists)return;const v=d.data();syncingPrefs=true;if(Array.isArray(v.favorites))localStorage.setItem("imkon-fav",JSON.stringify(v.favorites));if(Array.isArray(v.deals))localStorage.setItem("imkon-deals",JSON.stringify(v.deals));syncingPrefs=false;render()},fail));
