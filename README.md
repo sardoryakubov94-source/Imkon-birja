@@ -25,8 +25,8 @@ IMKON BIRJA — foydalanilmayotgan biznes, joy, uskuna, transport va xizmat imko
 - Firestore xavfsizlik qoidalari: `firestore.rules`.
 - Karta sozlamasi: `config/payment` hujjati; uni faqat admin o‘zgartiradi.
 - To‘lov kvitansiyalari: `payments` kolleksiyasi; foydalanuvchi faqat o‘z kvitansiyasini ko‘radi, admin esa barchasini ko‘radi.
-- Rasm: hozircha JPEG data URL ko‘rinishida Firestore hujjatiga yoziladi.
-- Video: hozircha faqat e’lon joylashtirilgan qurilmaning IndexedDB xotirasida saqlanadi.
+- Rasm va video: Firebase Storage’ga yuklanadi; e’lon hujjatida yuklab olish manzili saqlanadi. Video yuklashdan oldin foydalanuvchi qurilmasida IndexedDB’da vaqtincha saqlanadi.
+- Storage xavfsizlik qoidalari: `storage.rules` (Firebase Console’da alohida Publish qilish kerak).
 - Sevimlilar, ayrim profil ma’lumotlari va bitim qoralamalari: hozircha qurilmaning localStorage xotirasida.
 
 ## Ishga tushirishdan oldingi muhim cheklovlar
@@ -34,8 +34,8 @@ IMKON BIRJA — foydalanilmayotgan biznes, joy, uskuna, transport va xizmat imko
 **Bu versiya hali to‘liq tijoriy ishga tushirishga tayyor emas.** Quyidagilar ishlab chiqilishi yoki yakuniy tekshiruvdan o‘tishi kerak:
 
 1. **To‘lov:** hozircha avtomatik bank/payment gateway ulanmagan. Admin karta raqami va karta egasini paneldan kiritadi; foydalanuvchi bank ilovasida o‘tkazma qilib, kvitansiya rasmini yuboradi. Admin kvitansiyani qo‘lda tekshiradi. To‘lov tasdiqlansa e’lon kontent moderatsiyasiga o‘tadi; rad etilsa foydalanuvchi sababini ko‘rib, qayta yuborishi mumkin. Bu avtomatik bank tasdig‘i emas.
-2. **Video va media:** video bulutga yuklanmaydi, boshqa foydalanuvchilarga ko‘rinmaydi. Firebase Storage yoki boshqa media xizmati va tegishli xavfsizlik qoidalari kerak.
-3. **Rasmlar:** Firestore hujjat hajmi cheklangan. Bir nechta katta rasm yuklanganda hujjat hajmi chegarasiga yetishi mumkin; rasmlarni Storage’ga ko‘chirish tavsiya etiladi.
+2. **Video va media:** frontend endi rasm va videoni Firebase Storage’ga yuklaydi. Buning ishlashi uchun Firebase Console’da Storage’ni yoqish va `storage.rules` qoidalarini Publish qilish shart.
+3. **Rasmlar:** yangi e’lon rasmlari Storage’ga yuklanadi. Eski e’lonlardagi data URL rasmlar avvalgi holicha qoladi; ularni alohida migratsiya qilish mumkin.
 4. **Bitim:** yaratiladigan hujjat faqat matn qoralamasi; elektron imzo, tomonlarni identifikatsiya qilish yoki yuridik tasdiq emas.
 5. **Xabarlar:** support xabarlari mavjud; foydalanuvchilar o‘rtasidagi ichki chat hali yo‘q.
 6. **Xavfsizlik:** Firebase Console’da Authentication domenlari, Firestore Rules va admin UID’lari to‘g‘ri sozlangan bo‘lishi shart. Admin huquqi `admins/{uid}` hujjati orqali tekshiriladi. Yangi `firestore.rules` qoidalarini Console’da albatta Publish qilish kerak.
@@ -48,6 +48,7 @@ Firebase loyihasi konfiguratsiyasi `index.html` ichida. Ishlab chiqarishdan oldi
 - Authentication: Google va Email/Password usullarini yoqing.
 - Authentication → Authorized domains: GitHub Pages domenini qo‘shing.
 - Firestore: yangilangan `firestore.rules` qoidalarini Firebase Console’da Publish qiling. Aks holda karta sozlamasi, kvitansiya yuborish va admin tekshiruvi ruxsat xatosi beradi.
+- Storage: Firebase Console → Storage → Get started orqali Storage’ni yoqing va `storage.rules` qoidalarini Publish qiling. Aks holda rasm/video yuklash ishlamaydi.
 - Admin uchun: `admins` kolleksiyasida hujjat ID’si sifatida tegishli foydalanuvchining Firebase UID’sini yarating.
 - Hech qachon admin UID yoki maxfiy server kalitlarini ommaviy kodga joylamang. Firebase web config maxfiy kalit emas, ammo xavfsizlik Firestore Rules bilan ta’minlanadi.
 
