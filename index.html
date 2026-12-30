@@ -890,7 +890,7 @@ const upload=async()=>{if(!user||busy)return;busy=true;let sent=0;
 try{for(const x of get(P,[])){const {status,remote,...d}=x;await col.doc(x.id).set({...d,uid:user.uid,status:"pending"});set(P,get(P,[]).filter(m=>m.id!==x.id));sent++;
 if(editId&&editId!==x.id){await col.doc(editId).delete();editId=""}}
 if(sent)toast("E’lon yuborildi. Tasdiqlangach hammaga ko‘rinadi")}catch(e){fail(e)}busy=false;render()};
-auth.onAuthStateChanged(async u=>{user=u;admin=false;tabBtn();subs.forEach(f=>f());subs=[];myDocs=[];
+auth.onAuthStateChanged(async u=>{if(u&&u.providerData?.some(p=>p.providerId==="password")&&!u.emailVerified){user=null;admin=false;tabBtn();try{await u.sendEmailVerification();toast("Email manzilingizga tasdiqlash havolasi yuborildi. Havolani ochib, keyin qayta kiring.")}catch(e){toast("Tasdiqlash xatini yuborib bo‘lmadi ["+e.code+"]")}await auth.signOut();return}user=u;admin=false;tabBtn();subs.forEach(f=>f());subs=[];myDocs=[];
 if(u){subs.push(col.where("uid","==",u.uid).onSnapshot(q=>{myDocs=q.docs.map(clean);sync()},fail));
 adm="tekshirilmoqda";subs.push(firebase.firestore().collection("admins").doc(u.uid).onSnapshot(d=>{admin=d.exists;tabBtn();adm=admin?"ha":"yo‘q: admins ichida ID’ingizga teng hujjat topilmadi";account();diag()},e=>{admin=false;tabBtn();adm="xato ["+e.code+"]: Firestore Rules’ni qayta Publish qiling";account();diag()}));upload()}sync();account()});
 const say=t=>{const el=document.querySelector("#pg #aerr");el?el.textContent=t:toast(t)};
