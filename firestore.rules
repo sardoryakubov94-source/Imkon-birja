@@ -23,9 +23,19 @@ service cloud.firestore {
         && request.resource.data.tariff in [15000, 30000, 50000]
         && !request.resource.data.keys().hasAny(['paymentStatus', 'paymentId', 'approved', 'reviewedBy'])
         && request.resource.data.title is string
+        && request.resource.data.title.size() >= 8
         && request.resource.data.title.size() <= 90
         && request.resource.data.desc is string
-        && request.resource.data.desc.size() <= 500;
+        && request.resource.data.desc.size() >= 30
+        && request.resource.data.desc.size() <= 500
+        && request.resource.data.kind in ['offer', 'need']
+        && request.resource.data.city is string
+        && request.resource.data.city.size() <= 60
+        && request.resource.data.cat is string
+        && request.resource.data.cat.size() <= 80
+        && request.resource.data.contact is string
+        && request.resource.data.contact.size() >= 9
+        && request.resource.data.contact.size() <= 30;
 
       // E’lonni moderatsiya qilish va faollashtirish faqat admin vakolatida.
       allow update: if isAdmin();
@@ -111,6 +121,21 @@ service cloud.firestore {
       allow read: if isAdmin()
         || (signedIn() && resource.data.reporterUid == request.auth.uid);
       allow update, delete: if isAdmin();
+    }
+
+    match /userData/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid || isAdmin();
+      allow create, update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['favorites', 'deals', 'updated'])
+        && request.resource.data.updated is int
+        && (!('favorites' in request.resource.data)
+          || (request.resource.data.favorites is list
+            && request.resource.data.favorites.size() <= 300))
+        && (!('deals' in request.resource.data)
+          || (request.resource.data.deals is list
+            && request.resource.data.deals.size() <= 100));
+      allow delete: if signedIn() && request.auth.uid == uid || isAdmin();
     }
 
     match /blockedUsers/{uid} {
