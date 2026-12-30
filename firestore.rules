@@ -141,31 +141,7 @@ service cloud.firestore {
             && request.resource.data.profile.keys().hasOnly(['n', 'u', 'a'])
             && (!('n' in request.resource.data.profile) || (request.resource.data.profile.n is string && request.resource.data.profile.n.size() <= 80))
             && (!('u' in request.resource.data.profile) || (request.resource.data.profile.u is string && request.resource.data.profile.u.size() <= 40))
-            && (!('a' in request.resource.data.profile) || (request.resource.data.profile.a is string && request.resource.data.profile.a.size() <= 400000 && request.resource.data.profile.a.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+
-      allow delete: if signedIn() && request.auth.uid == uid || isAdmin();
-    }
-
-    match /blockedUsers/{uid} {
-      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
-      allow create, update, delete: if isAdmin();
-    }
-
-    match /support/{id} {
-      allow read: if isAdmin()
-        || (signedIn() && resource.data.uid == request.auth.uid);
-      allow create: if signedIn()
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'email', 'text', 'created'])
-        && request.resource.data.text is string
-        && request.resource.data.text.size() <= 1000;
-      allow update, delete: if isAdmin();
-    }
-
-    match /admins/{uid} {
-      allow get: if signedIn() && request.auth.uid == uid;
-    }
-  }
-})))));
+            && (!('a' in request.resource.data.profile) || (request.resource.data.profile.a is string && request.resource.data.profile.a.size() <= 400000 && request.resource.data.profile.a.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')))));
       allow delete: if signedIn() && request.auth.uid == uid || isAdmin();
     }
 
