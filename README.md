@@ -29,7 +29,7 @@ IMKON BIRJA — foydalanilmayotgan biznes, joy, uskuna, transport va xizmat imko
 - To‘lov kvitansiyalari: `payments` kolleksiyasi; foydalanuvchi faqat o‘z kvitansiyasini ko‘radi, admin esa barchasini ko‘radi.
 - Rasm va video: Firebase Storage’ga yuklanadi; e’lon hujjatida yuklab olish manzili saqlanadi. Video yuklashdan oldin foydalanuvchi qurilmasida IndexedDB’da vaqtincha saqlanadi.
 - Storage xavfsizlik qoidalari: `storage.rules` (Firebase Console’da alohida Publish qilish kerak).
-- Sevimlilar va bitim qoralamalari: qurilmada tezkor ko‘rinish uchun localStorage’da, akkauntga kirilganda Firestore `userData/{uid}` orqali qurilmalar o‘rtasida sinxronlanadi. Ayrim profil ko‘rinish sozlamalari qurilmada saqlanishi mumkin.
+- Sevimlilar, bitim qoralamalari va profil nomi/foydalanuvchi nomi/avatar: localStorage’da tezkor ko‘rinadi va akkauntga kirilganda Firestore `userData/{uid}` orqali qurilmalar o‘rtasida sinxronlanadi. Kunduzgi/tungi ko‘rinish tanlovi qurilma bo‘yicha saqlanadi.
 
 ## Ishga tushirishdan oldingi muhim cheklovlar
 
