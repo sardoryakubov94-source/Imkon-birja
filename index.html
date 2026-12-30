@@ -918,7 +918,7 @@ new MutationObserver(diag).observe(document.querySelector("#pg"),{childList:true
 /* profil ichidagi akkaunt bloki */
 function account(){const anchor=document.querySelector("#pg .profile-head");if(!anchor)return;let box=document.querySelector("#pg #acc");if(!box){box=document.createElement("div");box.id="acc";anchor.after(box)}
 const html=user?`<p class="mt">${esc(user.email||"")}</p>${admin?'<button class="go" data-fb="admin">Admin: e’lonlarni tasdiqlash</button>':""}<button class="pm" data-fb="out">Akkauntdan chiqish</button>`:`<p class="mt">E’loningiz boshqalarga ko‘rinishi uchun kiring.</p>${APK?"":'<button class="go" data-fb="in">Google orqali kirish</button><p class="mt">yoki email bilan:</p>'}<input id="aem" type="email" placeholder="Email" autocomplete="email"><p></p><input id="apw" type="password" placeholder="Parol (kamida 6 belgi)" autocomplete="current-password"><button class="go" data-fb="mail">Kirish / ro‘yxatdan o‘tish</button><p id="aerr" role="status" style="font-weight:700"></p>`;
-if(box.dataset.h!==html){box.dataset.h=html;box.innerHTML=html}}
+if(box.dataset.h!==html){box.dataset.h=html;box.innerHTML=html}const exit=anchor.querySelector(".profile-exit");if(exit)exit.hidden=!user}
 new MutationObserver(account).observe(document.querySelector("#pg"),{childList:true,subtree:true});
 /* alohida Admin bo‘limi */
 const panel=document.createElement("dialog");panel.id="adm";document.body.append(panel);let tab="pending";
