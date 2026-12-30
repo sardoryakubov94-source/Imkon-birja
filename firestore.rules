@@ -38,10 +38,16 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly([
-          'uid', 'listingId', 'title', 'amount', 'tariff',
+          'uid', 'listingId', 'title', 'amount', 'tariff', 'email',
           'receipt', 'status', 'created'
         ])
         && request.resource.data.listingId is string
+        && exists(/databases/$(database)/documents/listings/$(request.resource.data.listingId))
+        && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.uid == request.auth.uid
+        && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.status == 'awaiting_payment'
+        && request.resource.data.tariff == get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.tariff
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 160
         && request.resource.data.title is string
         && request.resource.data.title.size() <= 90
         && request.resource.data.amount is number
