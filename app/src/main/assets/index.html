@@ -898,14 +898,15 @@ x.kind=x.kind==="need"?"need":"offer";delete x.video;x.remote=1;if(v.status==="a
 const sync=()=>{for(let i=D.length-1;i>=0;i--)if(D[i].remote)D.splice(i,1);
 D.unshift(...pubDocs.filter(x=>!user||x.uid!==user.uid));
 set(CK,[...get(CK,[]).filter(x=>!x.remote),...myDocs]);render()};
-const fail=e=>toast(e.code==="permission-denied"?"Bu amalga ruxsat yo‘q":"Baza bilan bog‘lanib bo‘lmadi");
+const fail=e=>{console.warn(e);toast((e.code==="permission-denied"?"Bu amalga ruxsat yo‘q":"Baza bilan bog‘lanib bo‘lmadi")+(admin?" ("+(e.code||e.message)+")":""))};
+try{firebase.storage().setMaxUploadRetryTime(15000)}catch(e){}
 col.where("status","==","active").onSnapshot(q=>{pubDocs=q.docs.map(clean).sort((a,b)=>b.id.localeCompare(a.id));sync()},fail);
 async function localVideoBlob(id){try{const db=await openMediaDB(),blob=await new Promise((resolve,reject)=>{const q=db.transaction("videos").objectStore("videos").get(id);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});db.close();return blob||null}catch(e){return null}}
 const upload=async()=>{if(!user||busy)return;busy=true;let sent=0;
 try{for(const x of get(P,[])){const {status,remote,...d}=x;d.tariff=Number(d.tariff||15000);const root=firebase.storage().ref().child("listings/"+user.uid+"/"+x.id);
-if(PIC.test(d.photo||"")){const task=await root.child("photo.jpg").putString(d.photo,"data_url",{contentType:"image/jpeg"});d.photo=await task.ref.getDownloadURL()}
-if(d.videoId){const blob=await localVideoBlob(d.videoId);if(blob){const task=await root.child("video").put(blob,{contentType:blob.type||"video/mp4"});d.videoUrl=await task.ref.getDownloadURL()}delete d.videoId}
-await col.doc(x.id).set({...d,uid:user.uid,status:"awaiting_payment"});set(P,get(P,[]).filter(m=>m.id!==x.id));sent++;
+if(PIC.test(d.photo||"")){try{const task=await root.child("photo.jpg").putString(d.photo,"data_url",{contentType:"image/jpeg"});d.photo=await task.ref.getDownloadURL()}catch(e){console.warn(e)}}/* Storage yo‘q bo‘lsa rasm bazaning o‘zida qoladi */
+let noVideo=false;if(d.videoId){try{const blob=await localVideoBlob(d.videoId);if(blob){const task=await root.child("video").put(blob,{contentType:blob.type||"video/mp4"});d.videoUrl=await task.ref.getDownloadURL()}}catch(e){console.warn(e);noVideo=true}delete d.videoId}
+await col.doc(x.id).set({...d,uid:user.uid,status:"awaiting_payment"});set(P,get(P,[]).filter(m=>m.id!==x.id));sent++;if(noVideo)setTimeout(()=>toast("Video yuklanmadi, e’lon videosiz saqlandi"),2800);
 if(editId&&editId!==x.id){await col.doc(editId).delete();editId=""}}
 if(sent)toast("E’lon saqlandi. Endi to‘lovni amalga oshirib, kvitansiyani yuboring.")}catch(e){fail(e)}busy=false;render()};
 auth.onAuthStateChanged(async u=>{if(u&&u.providerData?.some(p=>p.providerId==="password")&&!u.emailVerified){user=null;admin=false;tabBtn();try{await u.sendEmailVerification();toast("Email manzilingizga tasdiqlash havolasi yuborildi. Havolani ochib, keyin qayta kiring.")}catch(e){toast("Tasdiqlash xatini yuborib bo‘lmadi")}await auth.signOut();return}user=u;admin=false;tabBtn();subs.forEach(f=>f());subs=[];myDocs=[];
