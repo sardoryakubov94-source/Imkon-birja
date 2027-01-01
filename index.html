@@ -797,12 +797,13 @@ const profile=()=>go(()=>{const m=me(),ico=(v)=>`<span class="p-icon" aria-hidde
   <button class="profile-exit" type="button" data-fb="out">↪ Chiqish</button>
 </section>
 <section class="profile-stats" aria-label="Profil statistikasi">
-  <div class="profile-stat-card"><span class="profile-stat-icon" aria-hidden="true">▤</span><div class="profile-stat-copy"><span>Mening e’lonlarim</span><b>${mine().length}</b></div></div>
-  <div class="profile-stat-card"><span class="profile-stat-icon" aria-hidden="true">♡</span><div class="profile-stat-copy"><span>Sevimlilar</span><b>${get(F,[]).length}</b></div></div>
+  <button type="button" class="profile-stat-card" data-pg="mine" aria-label="Mening e’lonlarimni ko‘rsatish"><span class="profile-stat-icon" aria-hidden="true">▤</span><span class="profile-stat-copy"><span>Mening e’lonlarim</span><b>${mine().length}</b></span></button>
+  <button type="button" class="profile-stat-card" data-pg="favs" aria-label="Sevimlilarni ko‘rsatish"><span class="profile-stat-icon" aria-hidden="true">♡</span><span class="profile-stat-copy"><span>Sevimlilar</span><b>${get(F,[]).length}</b></span></button>
 </section>
-<section class="profile-listings">
-  <div class="profile-section-title"><h3>Mening e’lonlarim</h3><span>${mine().length} ta</span></div>
-  ${mine().length?items(mine()):`<div class="profile-empty"><span class="empty-symbol">▤</span><p>Hali e’lon bermagansiz.</p><small>Birinchi e’loningizni joylashtirib, imkoniyatingizni daromadga aylantiring.</small><a class="go" href="#post">+ E’lon berish</a></div>`}
+<div class="profile-list-toggle-wrap"><button type="button" class="profile-list-toggle" data-pg="toggleListings" aria-expanded="false">⌄ E’lonlarni ko‘rsatish</button></div>
+<section class="profile-listings" id="profileListings" hidden>
+  <div class="profile-section-title"><h3 id="profileListingsTitle">Mening e’lonlarim</h3><span id="profileListingsCount">${mine().length} ta</span></div>
+  <div id="profileListingsBody"></div>
 </section>
 <section class="profile-menu">
   <div class="profile-menu-label">FAOLIYAT</div>
@@ -819,7 +820,7 @@ pg.querySelector("#av").onchange=e=>small(e.target.files[0],a=>{set("imkon-me",{
 const page=(t,h)=>go(()=>pg.innerHTML=bar(t)+h());
 const small=(file,done)=>{if(!file)return;const i=new Image;i.onload=()=>{const k=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);done(c.toDataURL("image/jpeg",.65))};i.src=URL.createObjectURL(file)};
 pg.addEventListener("click",e=>{const b=e.target.closest("[data-pg]");if(!b)return;const a=b.dataset.pg,v=b.dataset.v;
-if(a==="back")back();else if(a==="sel"){pickDir=C[v][0];paint()}else if(a==="apply"){if(pickDir){stack.pop();catPage(pickDir)}else back()}else if(a==="flt"){const s=pg.querySelector("#cr");s.hidden=!s.hidden}
+if(a==="back")back();else if(a==="mine"||a==="favs"){const section=pg.querySelector("#profileListings"),toggle=pg.querySelector(".profile-list-toggle"),favMode=a==="favs",arr=favMode?all().filter(x=>fav(x.id)):mine();section.hidden=false;toggle.setAttribute("aria-expanded","true");toggle.innerHTML="⌃ E’lonlarni yashirish";pg.querySelector("#profileListingsTitle").textContent=favMode?"Sevimlilar":"Mening e’lonlarim";pg.querySelector("#profileListingsCount").textContent=arr.length+" ta";pg.querySelector("#profileListingsBody").innerHTML=arr.length?items(arr):favMode?'<div class="profile-empty"><span class="empty-symbol">♡</span><p>Sevimlilarda hozircha e’lon yo‘q.</p><small>Yoqtirgan e’lonlaringizdagi yurak belgisini bosib, ularni shu yerda saqlashingiz mumkin.</small></div>':'<div class="profile-empty"><span class="empty-symbol">▤</span><p>Hali e’lon bermagansiz.</p><small>Birinchi e’loningizni joylashtirib, imkoniyatingizni daromadga aylantiring.</small><a class="go" href="#post">+ E’lon berish</a></div>';pg.querySelectorAll(".profile-stat-card").forEach(x=>x.classList.toggle("active",x.dataset.pg===a));section.scrollIntoView({behavior:"smooth",block:"nearest"})}else if(a==="toggleListings"){const section=pg.querySelector("#profileListings"),toggle=pg.querySelector(".profile-list-toggle");section.hidden=!section.hidden;toggle.setAttribute("aria-expanded",String(!section.hidden));toggle.innerHTML=section.hidden?"⌄ E’lonlarni ko‘rsatish":"⌃ E’lonlarni yashirish"}else if(a==="sel"){pickDir=C[v][0];paint()}else if(a==="apply"){if(pickDir){stack.pop();catPage(pickDir)}else back()}else if(a==="flt"){const s=pg.querySelector("#cr");s.hidden=!s.hidden}
 else if(a==="fav"){const f=get(F,[]);set(F,f.includes(v)?f.filter(i=>i!==v):[...f,v]);b.textContent=fav(v)?"♥":"♡"}
 else if(a==="share"){const u="https://sardoryakubov94-source.github.io/Imkon-birja/";if(navigator.share)navigator.share({title:"IMKON BIRJA",url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>b.textContent="✓")}
 else if(a==="user")list(esc(v),()=>pub().filter(x=>x.owner===v));else if(a==="mine")list("Mening e’lonlarim",mine);else if(a==="favs")list("Sevimlilar",()=>all().filter(x=>fav(x.id)));
@@ -1229,5 +1230,16 @@ html body #wizardPayment .pay-card .pay-card-bank{
     0 1px 2px rgba(0,0,0,.28)!important;
   opacity:1!important;
 }
+</style>
+<style id="profile-stat-clickable">
+#pg .profile-stats>.profile-stat-card{width:100%;font:inherit;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+#pg .profile-stats>.profile-stat-card:active{transform:scale(.98)}
+#pg .profile-stats>.profile-stat-card.active{border-color:#258b70!important;background:#eaf6f1!important;box-shadow:0 0 0 2px #258b7020!important}
+#pg .profile-list-toggle-wrap{display:flex;justify-content:center;margin:-10px 0 18px}
+#pg .profile-list-toggle{width:100%;min-height:43px;border:1px solid #dbe5ec;border-radius:11px;background:#f8fafc;color:#36516a;font-size:12px;font-weight:700}
+#pg .profile-listings{margin:0 0 20px;padding:14px;border:1px solid #e5ebf0;border-radius:15px;background:#f8fafc}
+#pg .profile-listings[hidden]{display:none!important}
+#pg .profile-listings .profile-section-title{margin-bottom:12px}
+#pg .profile-listings .it{margin:8px 0}
 </style>
 </body></html>
