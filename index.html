@@ -1138,4 +1138,13 @@ html body:not(#_):not(#__):not(#___):not(#____) :is(#dlg,#adm,#pg) .pay-card{dis
 html body:not(#_):not(#__):not(#___):not(#____) :is(#dlg,#adm,#pg) .pay-card *{color:#fff!important;-webkit-text-fill-color:#fff!important;background:transparent!important;opacity:1!important}
 html body:not(#_):not(#__):not(#___):not(#____) :is(#dlg,#adm,#pg) .pay-card b{font-size:21px;letter-spacing:.06em;user-select:all;overflow-wrap:anywhere}
 </style>
+<script>
+/* e’lon formasidagi xabar tugma ustida qolib turadi */
+{const row=document.querySelector("#f .row"),box=document.createElement("p");box.id="serr";box.setAttribute("role","alert");box.hidden=true;row.before(box);
+const show=t=>{if(location.hash!=="#post")return;box.textContent=t;box.hidden=false};
+const old=window.toast;window.toast=t=>{show(t);old(t)};
+addEventListener("error",e=>show("Xato: "+e.message));addEventListener("unhandledrejection",e=>show("Xato: "+String(e.reason?.message||e.reason)));
+document.querySelector("#f").addEventListener("submit",()=>{box.hidden=true},true);}
+</script>
+<style>#serr{margin:16px 0 0;padding:12px;border-radius:12px;border:2px solid #b4434b;background:#fff!important;color:#8f2730!important;-webkit-text-fill-color:#8f2730;font-weight:700;overflow-wrap:anywhere}</style>
 </body></html>
