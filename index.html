@@ -1,4 +1,4 @@
-<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f2a2e"><title>IMKON BIRJA — Har bir imkoniyat — qiymat</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="uz"><head><link rel="preconnect" href="https://www.gstatic.com"><link rel="preconnect" href="https://firestore.googleapis.com"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f2a2e"><title>IMKON BIRJA — Har bir imkoniyat — qiymat</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
 <style>
 :root{--d:#0f2a2e;--g:#0b7a5c;--gs:#e6f3ee;--a:#b86e00;--l:#e3e8e6;--m:#66757a;--bg:#10243a}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 82% 12%,#24506a 0,transparent 42%),linear-gradient(120deg,#10243a,#173c50);background-attachment:scroll;color:#fff;font:15px/1.5 system-ui,sans-serif;padding-bottom:76px}
@@ -883,6 +883,14 @@ addEventListener("popstate",()=>{if(open()){window.appBack();if(open())history.p
 /* Firebase: umumiy e’lonlar, Google orqali kirish, admin tasdiqlashi */
 if(window.firebase){
 firebase.initializeApp({apiKey:"AIzaSyDAkW5QZBz-7MDtM5gsmJYNFhiElLDXeBQ",authDomain:"imkon-birja.firebaseapp.com",projectId:"imkon-birja",storageBucket:"imkon-birja.firebasestorage.app",messagingSenderId:"1005594371694",appId:"1:1005594371694:web:154c457cd7e710898fe87f"});
+/* ma’lumot telefonda saqlanadi: keyingi ochilishda e’lonlar darhol chiqadi */
+try{firebase.firestore().enablePersistence({synchronizeTabs:true}).catch(e=>console.warn(e.code))}catch(e){}
+/* admin ro‘yxatlari: avval saqlangani ko‘rsatiladi, o‘zgargan bo‘lsa yangilanadi */
+try{const Q=firebase.firestore.Query.prototype,orig=Q.get;let last=0;const sig=q=>JSON.stringify(q.docs.map(d=>[d.id,d.data()]));
+Q.get=async function(o){const panel=document.querySelector("#adm");if(o||!panel?.open)return orig.call(this,o);
+let c=null;try{c=await orig.call(this,{source:"cache"})}catch(e){}if(!c||c.empty)return orig.call(this);
+orig.call(this,{source:"server"}).then(n=>{const typing=[...panel.querySelectorAll("textarea,input")].some(i=>i.value);if(panel.open&&!typing&&Date.now()-last>5000&&sig(n)!==sig(c)){last=Date.now();panel.querySelector(".at .on")?.click()}}).catch(()=>{});return c}}catch(e){}
+
 const auth=firebase.auth(),col=firebase.firestore().collection("listings"),CK="imkon-birja-user-listings-v1",APK=location.protocol==="file:";
 let user=null,admin=false,pubDocs=[],myDocs=[],busy=false,editId="",subs=[];
 let syncingPrefs=false;
