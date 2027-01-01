@@ -480,6 +480,7 @@ html body #market .market-search-panel select#fk,html body #market .market-searc
 </main><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
 <script>
 /* Supabase Storage: rasm va videolar (kalit ochiq turishi mumkin bo‘lgan publishable kalit) */
+let editId=""; /* tahrirlanayotgan e’lon: saqlash va Firebase kodi birga ishlatadi */
 const SB_URL="https://mzobseyzkdxktdsjvule.supabase.co",SB_KEY="sb_publishable_51zuLEhZ1NnPF1nIIPCo3g_7RfYj64P",SB_PUB=SB_URL+"/storage/v1/object/public/imkon-media/";
 const isMedia=u=>typeof u==="string"&&(u.startsWith(SB_PUB)||u.startsWith("https://firebasestorage.googleapis.com/v0/b/imkon-birja.firebasestorage.app/"))&&!/["'<>\s]/.test(u);
 let sbLib;const sbLoad=()=>window.supabase?Promise.resolve():sbLib||(sbLib=new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";e.onload=ok;e.onerror=()=>{sbLib=null;e.remove();no(Error("sdk"))};document.head.append(e)}));
@@ -892,7 +893,7 @@ let c=null;try{c=await orig.call(this,{source:"cache"})}catch(e){}if(!c||c.empty
 orig.call(this,{source:"server"}).then(n=>{const typing=[...panel.querySelectorAll("textarea,input")].some(i=>i.value);if(panel.open&&!typing&&Date.now()-last>5000&&sig(n)!==sig(c)){last=Date.now();panel.querySelector(".at .on")?.click()}}).catch(()=>{});return c}}catch(e){}
 
 const auth=firebase.auth(),col=firebase.firestore().collection("listings"),CK="imkon-birja-user-listings-v1",APK=location.protocol==="file:";
-let user=null,admin=false,pubDocs=[],myDocs=[],busy=false,editId="",subs=[];
+let user=null,admin=false,pubDocs=[],myDocs=[],busy=false,subs=[];
 let syncingPrefs=false;
 const prefsRef=uid=>firebase.firestore().collection("userData").doc(uid);
 async function syncPrefs(u){
