@@ -1026,7 +1026,7 @@ html[data-theme=day] body #pg,html[data-theme=day] #pg .top{background:#fff!impo
 <script>
 {const pg=document.createElement("dialog");pg.id="pg";document.body.append(pg);let stack=[];
 const LOGOIMG=()=>$("#hero .lg img")?.src||"icon-192.png";
-const paint=()=>{const f=stack.at(-1);if(!f){pg.close();render();return}f();if(!pg.open)pg.showModal();pg.scrollTop=0};
+const stopPageVideos=()=>document.querySelectorAll("video").forEach(v=>{try{v.pause();v.currentTime=0;v.removeAttribute("autoplay")}catch(e){}});const paint=()=>{stopPageVideos();const f=stack.at(-1);if(!f){pg.close();render();return}f();if(!pg.open)pg.showModal();pg.scrollTop=0};pg.addEventListener("close",stopPageVideos);
 const go=f=>{stack.push(f);paint()},back=()=>{stack.pop();paint()};
 pg.addEventListener("cancel",e=>{e.preventDefault();back()});
 const bar=(t,r="")=>`<div class="top"><button class="ib" data-pg="back" aria-label="Orqaga">←</button><b>${t}</b>${r||'<span style="width:38px"></span>'}</div>`;
