@@ -186,22 +186,30 @@ service cloud.firestore {
         && request.resource.data.lastMessageAt is int
         && request.resource.data.lastSenderUid == request.auth.uid;
       allow delete: if false;
+
       match /messages/{messageId} {
-        allow read: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+        allow read: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
         allow create: if signedIn()
           && !exists(/databases/$(database)/documents/blockedUsers/$(request.auth.uid))
           && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants
           && request.resource.data.keys().hasOnly(['senderUid','senderEmail','text','createdAt'])
           && request.resource.data.senderUid == request.auth.uid
-          && request.resource.data.senderEmail is string && request.resource.data.senderEmail.size() <= 160
-          && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000
+          && request.resource.data.senderEmail is string
+          && request.resource.data.senderEmail.size() <= 160
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
           && request.resource.data.createdAt is int;
         allow update, delete: if false;
       }
     }
+
     // Bitim matni o‘zgarmas; har bir tomon o‘z tasdig‘ini alohida yozadi.
     match /agreements/{agreementId} {
-      allow read: if signedIn() && (request.auth.uid == resource.data.ownerUid || request.auth.uid == resource.data.requesterUid);
+      allow read: if signedIn()
+        && (request.auth.uid == resource.data.ownerUid
+          || request.auth.uid == resource.data.requesterUid);
       allow create: if signedIn()
         && !exists(/databases/$(database)/documents/blockedUsers/$(request.auth.uid))
         && request.resource.data.keys().hasOnly(['chatId','listingId','title','amount','term','conditions','ownerUid','requesterUid','createdBy','createdAt','version','hash'])
@@ -211,32 +219,45 @@ service cloud.firestore {
         && request.resource.data.requesterUid == get(/databases/$(database)/documents/chats/$(request.resource.data.chatId)).data.requesterUid
         && request.resource.data.createdBy == request.auth.uid
         && request.resource.data.listingId == get(/databases/$(database)/documents/chats/$(request.resource.data.chatId)).data.listingId
-        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 160
-        && request.resource.data.amount is string && request.resource.data.amount.size() > 0 && request.resource.data.amount.size() <= 120
-        && request.resource.data.term is string && request.resource.data.term.size() > 0 && request.resource.data.term.size() <= 120
-        && request.resource.data.conditions is string && request.resource.data.conditions.size() <= 3000
-        && request.resource.data.createdAt is int && request.resource.data.version == 1
-        && request.resource.data.hash is string && request.resource.data.hash.matches('^[a-f0-9]{64}
-      allow get: if signedIn() && request.auth.uid == uid;
-    }
-  }
-}
-);
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.amount is string
+        && request.resource.data.amount.size() > 0
+        && request.resource.data.amount.size() <= 120
+        && request.resource.data.term is string
+        && request.resource.data.term.size() > 0
+        && request.resource.data.term.size() <= 120
+        && request.resource.data.conditions is string
+        && request.resource.data.conditions.size() <= 3000
+        && request.resource.data.createdAt is int
+        && request.resource.data.version == 1
+        && request.resource.data.hash is string
+        && request.resource.data.hash.matches('^[a-f0-9]{64}$');
       allow update, delete: if false;
+
       match /signatures/{uid} {
-        allow read: if signedIn() && (request.auth.uid == get(/databases/$(database)/documents/agreements/$(agreementId)).data.ownerUid || request.auth.uid == get(/databases/$(database)/documents/agreements/$(agreementId)).data.requesterUid);
-        allow create: if signedIn() && uid == request.auth.uid
+        allow read: if signedIn()
+          && (request.auth.uid == get(/databases/$(database)/documents/agreements/$(agreementId)).data.ownerUid
+            || request.auth.uid == get(/databases/$(database)/documents/agreements/$(agreementId)).data.requesterUid);
+        allow create: if signedIn()
+          && uid == request.auth.uid
           && !exists(/databases/$(database)/documents/blockedUsers/$(request.auth.uid))
-          && request.auth.uid in [get(/databases/$(database)/documents/agreements/$(agreementId)).data.ownerUid, get(/databases/$(database)/documents/agreements/$(agreementId)).data.requesterUid]
+          && request.auth.uid in [
+            get(/databases/$(database)/documents/agreements/$(agreementId)).data.ownerUid,
+            get(/databases/$(database)/documents/agreements/$(agreementId)).data.requesterUid
+          ]
           && request.resource.data.keys().hasOnly(['uid','hash','version','acceptedAt','email'])
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.hash == get(/databases/$(database)/documents/agreements/$(agreementId)).data.hash
           && request.resource.data.version == get(/databases/$(database)/documents/agreements/$(agreementId)).data.version
           && request.resource.data.acceptedAt is int
-          && request.resource.data.email is string && request.resource.data.email.size() <= 160;
+          && request.resource.data.email is string
+          && request.resource.data.email.size() <= 160;
         allow update, delete: if false;
       }
     }
+
     match /admins/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;
     }
