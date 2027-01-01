@@ -701,6 +701,119 @@ const tg=document.createElement("button");tg.id="tg";tg.type="button";$("header 
 const theme=t=>{document.documentElement.dataset.theme=t;tg.textContent=t==="day"?"Tungi rejim":"Kunduzgi rejim";try{localStorage.setItem("imkon-theme",t)}catch(e){}document.querySelector("meta[name=theme-color]")?.setAttribute("content",t==="day"?"#2d4b73":"#10243a")};
 let saved;try{saved=localStorage.getItem("imkon-theme")}catch(e){}theme(saved==="night"?"night":"day");
 tg.onclick=()=>theme(document.documentElement.dataset.theme==="day"?"night":"day");
+
+/* Uzbek/Russian interface language */
+(()=>{
+const D={
+"Imkoniyatlarni harakatga keltiring":"Превращайте возможности в действия",
+"Kabinet":"Кабинет","Bozor":"Биржа","Asosiy":"Главная","Qidiruv":"Поиск","Sevimlilar":"Избранное","Profil":"Профиль",
+"IMKONIYATLAR BIRJASI":"БИРЖА ВОЗМОЖНОСТЕЙ","Har bir imkoniyat —":"Каждая возможность —","daromad.":"доход.",
+"Biznesingizni ijaraga bering yoki soting":"Сдайте в аренду или продайте свой бизнес",
+"Foydalanilmayotgan resursingizdan daromad oling.":"Получайте доход от неиспользуемых ресурсов.",
+"Yo‘nalishlar":"Направления","Barchasi":"Все","Barcha hududlar":"Все регионы","Hudud":"Регион",
+"Takliflar":"Предложения","Talablar":"Запросы","TAKLIF":"ПРЕДЛОЖЕНИЕ","TALAB":"ЗАПРОС",
+"Ishlab chiqarish":"Производство","Transport va logistika":"Транспорт и логистика","Ombor va saqlash":"Склад и хранение",
+"Bino va maydonlar":"Здания и площадки","Texnika va uskunalar":"Техника и оборудование","Qishloq xo‘jaligi":"Сельское хозяйство",
+"Oshxona va oziq-ovqat":"Кухня и продукты","Mutaxassislar va xizmatlar":"Специалисты и услуги","Dam olish va sport":"Отдых и спорт",
+"IT loyihalar":"IT-проекты","Boshqa imkoniyatlar":"Другие возможности",
+"Imkoniyatlarni izlang":"Ищите возможности","Qidirish":"Найти","Filtrlar":"Фильтры","Filtr":"Фильтр",
+"Yo‘nalishni qidirish...":"Поиск направления...","Tanlash":"Выбрать","Yopish":"Закрыть","Orqaga":"Назад",
+"Natijalar":"Результаты","E’lonlar":"Объявления","Foydalanuvchilar":"Пользователи","Saralash":"Сортировка",
+"Arzon narx":"Сначала дешевле","Qimmat narx":"Сначала дороже","Sana: yangi":"Сначала новые",
+"Bu yerda hozircha e’lon yo‘q. Birinchi bo‘lib joylashtiring.":"Пока объявлений нет. Разместите первое.",
+"+ E’lon berish":"+ Разместить объявление","E’lon berish":"Разместить объявление",
+"Tur va joy":"Тип и местоположение","Tafsilotlar":"Подробности","Aloqa va tarif":"Контакты и тариф",
+"To‘lov":"Оплата","Davom etish":"Продолжить","E’lonni saqlash va to‘lovga o‘tish":"Сохранить объявление и перейти к оплате",
+"Belgilangan maydonni to‘ldiring":"Заполните обязательное поле",
+"Sarlavha kamida 8 ta belgidan iborat bo‘lsin":"Название должно содержать не менее 8 символов",
+"Tavsifni batafsilroq yozing (kamida 30 belgi)":"Добавьте подробное описание (не менее 30 символов)",
+"Telefon raqamni to‘liq kiriting":"Введите полный номер телефона",
+"Namuna":"Образец","NAMUNA":"ОБРАЗЕЦ","Batafsil":"Подробнее",
+"To‘lov kutilmoqda":"Ожидается оплата","TO‘LOV KUTILMOQDA":"ОЖИДАЕТСЯ ОПЛАТА",
+"Moderatsiya kutilmoqda":"Ожидается модерация","MODERATSIYA":"МОДЕРАЦИЯ",
+"Rad etilgan":"Отклонено","Faol":"Активно","Saqlangan":"Сохранено","Bitimlar":"Сделки",
+"Mening e’lonlarim":"Мои объявления","Mening e’lonlarimni ko‘rsatish":"Показать мои объявления",
+"Sevimlilarni ko‘rsatish":"Показать избранное","E’lonlarni yashirish":"Скрыть объявления",
+"E’lonlarni ko‘rsatish":"Показать объявления","ta":"шт.","Hali e’lon bermagansiz.":"Вы ещё не размещали объявления.",
+"Sevimlilarda hozircha e’lon yo‘q.":"В избранном пока нет объявлений.",
+"Yoqtirgan e’lonlaringizdagi yurak belgisini bosib, ularni shu yerda saqlashingiz mumkin.":"Нажмите на значок сердца у понравившихся объявлений, чтобы сохранить их здесь.",
+"Birinchi e’loningizni joylashtirib, imkoniyatingizni daromadga aylantiring.":"Разместите первое объявление и превратите возможность в доход.",
+"FAOLIYAT":"АКТИВНОСТЬ","AKKAUNT VA YORDAM":"АККАУНТ И ПОМОЩЬ","Bitimlarim":"Мои сделки",
+"Kelishuv va bitimlaringiz":"Ваши договорённости и сделки","Saqlab qo‘ygan e’lonlaringiz":"Сохранённые объявления",
+"Xabarlar":"Сообщения","Sizga kelgan xabarlar":"Входящие сообщения","Sozlamalar":"Настройки",
+"Profil ma’lumotlari va ko‘rinish":"Данные профиля и оформление","Yordam va qo‘llab-quvvatlash":"Помощь и поддержка",
+"Savol va takliflar uchun":"Для вопросов и предложений","Qoidalar va maxfiylik":"Правила и конфиденциальность",
+"Foydalanuvchi":"Пользователь","Profil ma’lumotlari":"Данные профиля","Profil rasmi":"Фото профиля",
+"Chiqish":"Выйти","Tahrirlash":"Изменить","Saqlash":"Сохранить","Bekor qilish":"Отмена","O‘chirish":"Удалить",
+"Yordam":"Помощь","Qoidalar":"Правила","Batafsil e’lon":"Объявление подробно","Tavsif":"Описание",
+"Bog‘lanish":"Связаться","Ulashish":"Поделиться","Saqlash":"Сохранить","Bitim tuzish (ixtiyoriy)":"Создать сделку (необязательно)",
+"To‘lovni amalga oshirish":"Выполнить оплату","To‘lov ma’lumotlari yuklanmoqda…":"Загрузка платёжных данных…",
+"E’loningizni joylashtirish uchun quyidagi to‘lovni amalga oshiring. Karta ma’lumotlarini nusxalab olishingiz mumkin.":"Для размещения объявления выполните оплату. Данные карты можно скопировать.",
+"To‘lov summasi":"Сумма оплаты","KARTA EGASI":"ВЛАДЕЛЕЦ КАРТЫ","BANK KARTASI":"БАНКОВСКАЯ КАРТА",
+"To‘lov kvitansiyasi":"Квитанция об оплате","Bank ilovasidan olingan kvitansiya rasmini tanlang":"Выберите изображение квитанции из банковского приложения",
+"Kvitansiyani adminga yuborish":"Отправить квитанцию администратору",
+"Rasm avtomatik kichraytiriladi. To‘lovingiz admin tomonidan tekshirilgach, e’lon moderatsiyaga o‘tadi.":"Изображение будет автоматически уменьшено. После проверки оплаты объявление перейдёт на модерацию.",
+"To‘lov faqat admin ko‘rsatgan karta orqali amalga oshiriladi. Platforma bitim pulini o‘zida saqlamaydi.":"Оплата производится только на карту, указанную администратором. Платформа не хранит деньги по сделкам.",
+"Admin hali karta ma’lumotlarini kiritmagan. Keyinroq urinib ko‘ring.":"Администратор ещё не добавил данные карты. Попробуйте позже.",
+"Kvitansiya adminga yuborildi":"Квитанция отправлена администратору","To‘lov tekshirilmoqda. Tasdiqlangach, e’lon moderatsiyaga o‘tadi.":"Оплата проверяется. После подтверждения объявление перейдёт на модерацию.",
+"To‘lov kutilayotgan e’lon yo‘q.":"Нет объявлений, ожидающих оплаты.","Kvitansiya tekshirilmoqda":"Квитанция проверяется",
+"To‘lov rad etildi":"Платёж отклонён","qayta yuborishingiz mumkin":"можно отправить повторно",
+"To‘lov qilish / kvitansiya yuborish":"Оплатить / отправить квитанцию","To‘lovni yakunlash":"Завершить оплату",
+"To‘lov bo‘yicha izoh":"Комментарий к оплате","Karta raqami":"Номер карты","Karta egasi":"Владелец карты",
+"Bank nomi":"Название банка","Karta ma’lumotlarini saqlash":"Сохранить данные карты",
+"Tekshirilayotgan kvitansiyalar":"Квитанции на проверке","To‘lovni tasdiqlash":"Подтвердить оплату",
+"To‘lovni rad etish":"Отклонить оплату","Rad etish sababi (foydalanuvchiga ko‘rinadi)":"Причина отказа (видна пользователю)",
+"Ochiq shikoyatlar":"Открытые жалобы","Ko‘rib chiqildi":"Рассмотрено","E’lonni o‘chirish":"Удалить объявление",
+"Foydalanuvchini bloklash":"Заблокировать пользователя","Bloklangan akkauntlar":"Заблокированные аккаунты",
+"Blokdan chiqarish":"Разблокировать","Yuklanmoqda…":"Загрузка…","Qayta urinish":"Повторить",
+"Telefon":"Телефон","Narx":"Цена","Kelishiladi":"Договорная","Hududni tanlang":"Выберите регион",
+"Rasm tanlang":"Выберите изображение","Video tanlang":"Выберите видео","Video tayyor:":"Видео готово:",
+"Video faylini tanlang":"Выберите видеофайл","Video hajmi 20 MB dan oshmasin":"Размер видео не должен превышать 20 МБ",
+"Video 1 daqiqadan oshmasligi kerak":"Видео не должно длиться более 1 минуты",
+"Faqat rasm faylini tanlang":"Выберите только изображение","Rasmni ochib bo‘lmadi":"Не удалось открыть изображение",
+"Videoni ochib bo‘lmadi":"Не удалось открыть видео","Saqlab bo‘lmadi":"Не удалось сохранить",
+"Karta raqami nusxalandi":"Номер карты скопирован","Nusxalash imkoni bo‘lmadi. Raqamni qo‘lda belgilang.":"Не удалось скопировать. Выделите номер вручную.",
+"Yangi e’lon":"Новое объявление","Qidiruv...":"Поиск...","Yo‘nalish":"Направление","Hudud":"Регион",
+"To‘lov ma’lumotlari":"Платёжные данные","Aloqa":"Контакты","Tarif":"Тариф","Narx turi":"Тип цены",
+"Ijara":"Аренда","Sotuv":"Продажа","Sotiladi":"Продаётся","Ijaraga beriladi":"Сдаётся в аренду",
+"Ijaraga kerak":"Ищу в аренду","Talab":"Запрос","Taklif":"Предложение","Telefon raqami":"Номер телефона",
+"Ism":"Имя","Familiya":"Фамилия","Elektron pochta":"Электронная почта","Email":"Электронная почта",
+"Yuborish":"Отправить","Yuborildi":"Отправлено","Muvaffaqiyatli":"Успешно","Xatolik":"Ошибка",
+"Ma’lumot topilmadi":"Информация не найдена","Foydalanuvchi topilmadi.":"Пользователь не найден.",
+"To‘lov rad etildi: ":"Платёж отклонён: ","E’lon hali hammaga ko‘rinmaydi. Ko‘rib chiqilishi uchun uni administratorga yuboring.":"Объявление пока не видно всем. Отправьте его администратору на проверку.",
+"SMS orqali yuborish":"Отправить по SMS","E’lon saqlandi":"Объявление сохранено",
+"To‘lov tekshirilmoqda":"Платёж проверяется","Tekshiruv kutilmoqda.":"Ожидается проверка.",
+"Admin hali karta ma’lumotlarini kiritmagan. Keyinroq urinib ko‘ring.":"Администратор ещё не добавил данные карты. Попробуйте позже."
+};
+const originals=new WeakMap(), attrOriginals=new WeakMap();
+const lang=()=>localStorage.getItem("imkon-lang")==="ru"?"ru":"uz";
+const translateText=n=>{
+ if(!n||n.nodeType!==3)return;
+ let raw=originals.get(n); if(raw===undefined){raw=n.nodeValue;originals.set(n,raw)}
+ const trimmed=raw.trim(); if(!trimmed)return;
+ const value=lang()==="ru"?(D[trimmed]||trimmed):raw;
+ if(n.nodeValue!==value)n.nodeValue=value;
+};
+const attrs=["placeholder","aria-label","title"];
+const translateAttrs=el=>{
+ if(!el||el.nodeType!==1)return;
+ let saved=attrOriginals.get(el);if(!saved){saved={};attrOriginals.set(el,saved)}
+ for(const a of attrs){if(!el.hasAttribute(a))continue;if(saved[a]===undefined)saved[a]=el.getAttribute(a);
+ const v=saved[a],t=lang()==="ru"?(D[v]||v):v;if(el.getAttribute(a)!==t)el.setAttribute(a,t)}
+};
+const walk=root=>{
+ if(!root)return;
+ if(root.nodeType===3){translateText(root);return}
+ if(root.nodeType===1){translateAttrs(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())translateText(n)}
+};
+const apply=()=>{document.documentElement.lang=lang();walk(document.body);const b=document.getElementById("langToggle");if(b){b.textContent=lang()==="ru"?"UZ":"РУС";b.setAttribute("aria-label",lang()==="ru"?"Переключить на узбекский":"Rus tiliga o‘tish");b.title=lang()==="ru"?"Переключить на узбекский":"Rus tiliga o‘tish"}};
+window.imkonTranslate=apply;
+const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")translateText(m.target);else{if(m.target.nodeType===1)translateAttrs(m.target);m.addedNodes?.forEach(walk)}}});
+mo.observe(document.body,{subtree:true,childList:true,characterData:true});
+const langBtn=document.createElement("button");langBtn.id="langToggle";langBtn.type="button";langBtn.addEventListener("click",()=>{localStorage.setItem("imkon-lang",lang()==="ru"?"uz":"ru");apply()});tg.after(langBtn);
+try{if(!localStorage.getItem("imkon-lang"))localStorage.setItem("imkon-lang","uz")}catch(e){}
+apply();
+})();
 $("nav").innerHTML=`<a href="#market">${I("store")}Asosiy</a><button type="button" id="ns">${I("search")}Qidiruv</button><button type="button" id="nf">${I("bookmark")}Sevimlilar</button><button type="button" id="np">${I("hard-hat")}Profil</button>`;
 $('nav a[href="#market"]').classList.toggle("on",!["#post","#cabinet"].includes(location.hash));
 $("#ns").onclick=()=>{location.hash="market";setTimeout(()=>{$("#q").scrollIntoView({block:"center"});$("#q").focus()},60)};
@@ -1242,4 +1355,4 @@ html body #wizardPayment .pay-card .pay-card-bank{
 #pg .profile-listings .profile-section-title{margin-bottom:12px}
 #pg .profile-listings .it{margin:8px 0}
 </style>
-</body></html>
+<style id="language-toggle-style">#langToggle{border:1px solid #ffffff40;background:#ffffff14;color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:750;margin-left:6px;min-width:46px;white-space:nowrap}#tg{margin-left:0!important}header .w{gap:8px!important}@media(max-width:420px){#langToggle,#tg{padding:7px 8px;font-size:11px;min-width:40px}}@media(min-width:760px){#langToggle,#tg{padding:9px 13px}}</style></body></html>
