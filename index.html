@@ -1570,7 +1570,7 @@ html[data-theme=day] body dialog#adm :is(input,select,textarea){background:#fff!
 const sync=()=>{if(b.textContent!==main.textContent){b.textContent=main.textContent;b.setAttribute("aria-label",main.getAttribute("aria-label")||"Til")}};
 b.onclick=()=>{main.click();sync()};hero.append(b);sync();new MutationObserver(sync).observe(main,{childList:true,characterData:true,subtree:true})}}
 </script>
-<style>html body #hero #langHero{position:absolute;right:62px;top:22px;min-width:50px;padding:8px 10px;border:1px solid #ffffff66;border-radius:12px;background:#ffffff1f;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:13px;font-weight:800;cursor:pointer}</style>
+<style>html body #hero #tg2{position:absolute;right:16px!important;top:22px!important;width:42px;height:38px;display:grid;place-items:center;padding:0!important;border:1px solid #ffffff66!important;border-radius:12px;background:#ffffff1f!important;font-size:22px!important;line-height:1;cursor:pointer}html body #hero #langHero{position:absolute;right:66px;top:22px;height:38px;min-width:50px;padding:8px 10px;border:1px solid #ffffff66;border-radius:12px;background:#ffffff1f;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:13px;font-weight:800;cursor:pointer}</style>
 <script>
 /* yangi versiya o‘rnatilsa, sahifa bir marta o‘zi yangilanadi (forma yoki oyna ochiq bo‘lmasa) */
 if("serviceWorker"in navigator&&navigator.serviceWorker.controller){let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(done||location.hash==="#post"||document.querySelector("dialog[open]"))return;done=true;location.reload()})}
