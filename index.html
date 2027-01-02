@@ -931,7 +931,7 @@ Object.assign(D,{
 "Foydalanilmayotgan resursingizdan daromad oling.":"Получайте доход от неиспользуемых ресурсов.",
 "Biznesingizni ijaraga bering yoki soting":"Сдайте в аренду или продайте свой бизнес",
 "Har bir imkoniyat —":"Каждая возможность —","daromad.":"доход."
-});
+,"Foydalanilmayotgan resursingizdan daromad oling. IMKON BIRJA orqali biznes, dastgoh va uskunalar, joy hamda xizmatlaringizni taklif qiling. O‘zingizga kerakli resurslarni esa izlab toping.": "Зарабатывайте на неиспользуемых ресурсах. Через IMKON BIRJA предлагайте бизнес, станки и оборудование, помещения и услуги, а также находите нужные вам ресурсы.", "Barchasi ›": "Все ›", "Transport": "Транспорт", "Ombor": "Склад", "Uskunalar": "Техника", "Binolar": "Здания", "Ishchilar": "Кадры", "BOZOR": "РЫНОК", "Bozor": "Рынок", "Joriy e’lonlar": "Актуальные объявления", "Takliflar va talablar bir joyda": "Предложения и спрос в одном месте", "Birja maydoni": "Площадка биржи", "Masalan: tikuv sexi, ombor, yuk mashinasi": "Например: швейный цех, склад, грузовик"});
 
 const originals=new WeakMap(), attrOriginals=new WeakMap();
 const lang=()=>localStorage.getItem("imkon-lang")==="ru"?"ru":"uz";
@@ -1564,4 +1564,11 @@ html[data-theme=day] body dialog#adm :is(input,select,textarea){background:#fff!
  },true);
 })();
 </script>
+<script>
+/* kunduzgi bosh sahifada sarlavha yashirin: til tugmasi tepa blokda ham bo‘lsin */
+{const hero=document.querySelector("#hero"),main=document.querySelector("#langToggle");if(hero&&main){const b=document.createElement("button");b.type="button";b.id="langHero";
+const sync=()=>{if(b.textContent!==main.textContent){b.textContent=main.textContent;b.setAttribute("aria-label",main.getAttribute("aria-label")||"Til")}};
+b.onclick=()=>{main.click();sync()};hero.append(b);sync();new MutationObserver(sync).observe(main,{childList:true,characterData:true,subtree:true})}}
+</script>
+<style>html body #hero #langHero{position:absolute;right:62px;top:22px;min-width:50px;padding:8px 10px;border:1px solid #ffffff66;border-radius:12px;background:#ffffff1f;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:13px;font-weight:800;cursor:pointer}</style>
 </body></html>

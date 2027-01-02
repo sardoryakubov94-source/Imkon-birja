@@ -441,6 +441,61 @@ html body #market .market-search-input button.search-go .ic{width:18px;height:18
 html body .market-search-input input:not(:placeholder-shown)~button.search-go{width:44px;height:44px;background:#0b7a5c;color:#fff}
 html body #market .market-search-panel select#fk,html body #market .market-search-panel select#fr,html body #market .market-search-panel select#fd,html body #market .market-search-panel select#fscope{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23176c60' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 9px center!important;background-size:10px 6px!important;padding:0 22px 0 8px!important;-webkit-appearance:none!important;appearance:none!important}
 </style><!-- Logo shakli: Font Awesome Free 6.5.2 "handshake", CC BY 4.0, https://fontawesome.com/license/free (ranglari o‘zgartirilgan) -->
+<style id="nurmakon-payment-design">
+#wizardPayment{display:block;width:100%;color:#294766}
+#wizardPayment .payment-intro{margin:0 0 16px;color:#60758c;font-size:14px;line-height:1.55}
+#wizardPayment .payment-summary{padding:16px 17px;margin:12px 0 18px;border:1px solid #dce6ef;border-radius:15px;background:linear-gradient(145deg,#f7fafc,#edf3f8)}
+#wizardPayment .payment-summary small{display:block;color:#71849a;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+#wizardPayment .payment-summary strong{display:block;margin-top:5px;color:#203d60;font-size:27px;font-weight:800;font-variant-numeric:tabular-nums}
+#wizardPayment .payment-summary span{display:block;margin-top:4px;color:#71849a;font-size:12px}
+#wizardPayment .pay-card{position:relative;isolation:isolate;overflow:hidden;display:block;margin:14px 0 18px;padding:20px 19px 17px;border-radius:19px;color:#fff;background:linear-gradient(135deg,#123a6b 0%,#1f5fa8 56%,#2a7bc4 100%);box-shadow:0 11px 25px rgba(19,57,98,.22);font-family:inherit}
+#wizardPayment .pay-card:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-65px;top:-105px;border-radius:50%;background:rgba(255,255,255,.12)}
+#wizardPayment .pay-card:after{content:"";position:absolute;z-index:-1;width:160px;height:160px;right:55px;bottom:-125px;border-radius:50%;border:1px solid rgba(255,255,255,.13)}
+#wizardPayment .pay-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#wizardPayment .pay-card-brand{font-size:14px;font-weight:800;letter-spacing:1.8px;color:#fff}
+#wizardPayment .pay-card-chip{width:39px;height:29px;border:1px solid rgba(255,255,255,.6);border-radius:7px;background:linear-gradient(135deg,rgba(255,255,255,.45),rgba(255,255,255,.12));display:grid;place-items:center}
+#wizardPayment .pay-card-chip svg{width:27px;height:21px;opacity:.9}
+#wizardPayment .pay-card-number{margin-top:24px;font-size:clamp(19px,5.2vw,23px);font-weight:750;letter-spacing:1.6px;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.2)}
+#wizardPayment .pay-card-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:20px}
+#wizardPayment .pay-card-holder{min-width:0}
+#wizardPayment .pay-card-holder small{display:block;margin-bottom:4px;color:rgba(255,255,255,.7);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+#wizardPayment .pay-card-holder b{display:block;overflow-wrap:anywhere;color:#fff;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+#wizardPayment .pay-card-bank{display:block;margin-top:4px;color:rgba(255,255,255,.78);font-size:12px}
+#wizardPayment .pay-card-copy{flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(255,255,255,.32);border-radius:11px;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer}
+#wizardPayment .pay-card-copy:active{background:rgba(255,255,255,.3)}
+#wizardPayment .payment-section-title{margin:20px 0 8px;color:#294766;font-size:16px;font-weight:800}
+#wizardPayment .payment-secure-note{display:flex;gap:10px;align-items:flex-start;margin:15px 0;padding:12px 13px;border:1px solid #dcebe5;border-radius:13px;background:#f2faf6;color:#466b60;font-size:12.5px;line-height:1.55}
+#wizardPayment .payment-secure-note svg{flex:0 0 19px;margin-top:1px}
+#wizardPayment .pay-upload{display:block;margin:15px 0 9px;padding:15px;border:1.5px dashed #9aafc0;border-radius:14px;background:#f8fafc;color:#294766;font-weight:700}
+#wizardPayment .pay-upload input{display:block;width:100%;max-width:100%;margin-top:11px;font-size:14px}
+#wizardPayment .payment-intro,.payment-secure-note{overflow-wrap:anywhere}
+@media(max-width:390px){#wizardPayment .pay-card{padding:17px 15px}#wizardPayment .pay-card-number{letter-spacing:1px}}
+</style>
+<style id="payment-card-gold-text">
+#wizardPayment .pay-card-number{color:#ffe3a0!important;text-shadow:0 1px 2px rgba(35,20,0,.48),0 0 12px rgba(255,220,145,.18);font-weight:850}
+#wizardPayment .pay-card-holder b{color:#ffe3a0!important;text-shadow:0 1px 2px rgba(35,20,0,.4);font-weight:850}
+#wizardPayment .pay-card-bank{color:#f8d995!important}
+#wizardPayment .pay-card-brand{color:#ffdf96!important}
+#wizardPayment .pay-card-holder small{color:#f4dca9!important}
+</style>
+<style id="payment-card-gold-override">
+#wizardPayment .pay-card .pay-card-number,
+#wizardPayment .pay-card .pay-card-holder b,
+#wizardPayment .pay-card .pay-card-bank,
+#wizardPayment .pay-card .pay-card-brand,
+#wizardPayment .pay-card .pay-card-holder small{color:#f6cf75!important;-webkit-text-fill-color:#f6cf75!important;opacity:1!important}
+#wizardPayment .pay-card .pay-card-number{font-weight:850!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+#wizardPayment .pay-card .pay-card-holder b{font-weight:850!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+</style>
+<style id="all-payment-card-gold-text">
+/* Karta foniga tegmasdan, eski dialog va 4-bosqichdagi barcha karta yozuvlarini tilla rang qilish */
+#dlg .pay-card,
+#dlg .pay-card *,
+#wizardPayment .pay-card,
+#wizardPayment .pay-card *{color:#f6cf75!important;-webkit-text-fill-color:#f6cf75!important;opacity:1!important}
+#dlg .pay-card b,#wizardPayment .pay-card b{font-weight:850!important;text-shadow:0 1px 2px rgba(0,0,0,.38)!important}
+#dlg .pay-card small,#wizardPayment .pay-card small{font-weight:700!important}
+</style>
 </head><body><svg hidden><symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6" /> <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" /> <path d="m21.5 21.5-1.4-1.4" /> <path d="M3.9 3.9 2.5 2.5" /> <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" /></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M17 18h1" /> <path d="M12 18h1" /> <path d="M7 18h1" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10" /> <path d="M10 20c5.5-2.5.8-6.4 3-10" /> <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /> <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /> <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /> <path d="M2 7h20" /> <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></symbol><symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z" /> <path d="M6 18h12" /> <path d="M6 14h12" /> <rect width="12" height="12" x="6" y="10" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg>
 <header><div class="w"><div class="header-brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20768%20768%22%3E%3Crect%20width%3D%22768%22%20height%3D%22768%22%20rx%3D%22180%22%20fill%3D%22%23fff%22/%3E%3Cg%20transform%3D%22translate%2864%20128%29%22%3E%3Cpath%20fill%3D%22%231f9d74%22%20d%3D%22M323.4%2085.2l-96.8%2078.4c-16.1%2013-19.2%2036.4-7%2053.1c12.9%2017.8%2038%2021.3%2055.3%207.8l99.3-77.2c7-5.4%2017-4.2%2022.5%202.8s4.2%2017-2.8%2022.5l-20.9%2016.2L512%20316.8V128h-.7l-3.9-2.5L434.8%2079c-15.3-9.8-33.2-15-51.4-15c-21.8%200-43%207.5-60%2021.2zm22.8%20124.4l-51.7%2040.2C263%20274.4%20217.3%20268%20193.7%20235.6c-22.2-30.5-16.6-73.1%2012.7-96.8l83.2-67.3c-11.6-4.9-24.1-7.4-36.8-7.4C234%2064%20215.7%2069.6%20200%2080l-72%2048V352h28.2l91.4%2083.4c19.6%2017.9%2049.9%2016.5%2067.8-3.1c5.5-6.1%209.2-13.2%2011.1-20.6l17%2015.6c19.5%2017.9%2049.9%2016.6%2067.8-2.9c4.5-4.9%207.8-10.6%209.9-16.5c19.4%2013%2045.8%2010.3%2062.1-7.5c17.9-19.5%2016.6-49.9-2.9-67.8l-134.2-123z%22/%3E%3Cpath%20fill%3D%22%231d3557%22%20d%3D%22M16%20128c-8.8%200-16%207.2-16%2016V352c0%2017.7%2014.3%2032%2032%2032H64c17.7%200%2032-14.3%2032-32V128H16zM48%20320a16%2016%200%201%201%200%2032%2016%2016%200%201%201%200-32zM544%20128V352c0%2017.7%2014.3%2032%2032%2032h32c17.7%200%2032-14.3%2032-32V144c0-8.8-7.2-16-16-16H544zm32%20208a16%2016%200%201%201%2032%200%2016%2016%200%201%201%20-32%200z%22/%3E%3C/g%3E%3C/svg%3E" alt="IMKON BIRJA logotipi"><b>IMKON BIRJA</b></div><div class="header-slogan"><svg class="ic"><use href="#i-trending-up"/></svg><span>Imkoniyatlarni harakatga keltiring</span></div><a class="desktop-cabinet" href="#cabinet"><svg class="ic"><use href="#i-layout-dashboard"/></svg><span>Kabinet</span></a></div></header>
 <nav><a href="#market"><svg class="ic"><use href="#i-store"/></svg>Bozor</a><a href="#post"><svg class="ic"><use href="#i-circle-plus"/></svg>E'lon berish</a><a href="#cabinet"><svg class="ic"><use href="#i-layout-dashboard"/></svg>Kabinet</a></nav>
@@ -475,6 +530,7 @@ html body #market .market-search-panel select#fk,html body #market .market-searc
 <fieldset><label>E'lon turi<select name="kind"><option value="offer">Menda imkoniyat bor (taklif)</option><option value="need">Menga imkoniyat kerak (talab)</option></select></label><label>Yo‘nalish<select name="cat"></select></label><label>Hudud<select name="city"></select></label></fieldset>
 <fieldset><label>Sarlavha<input name="title" maxlength="90" required placeholder="200 m² quruq ombor bo‘sh"></label><label>Tavsif<textarea name="desc" maxlength="500" required placeholder="Hajmi, holati, bo‘sh vaqti, shartlari"></textarea></label><label>Narx<input name="price" placeholder="Bo‘sh qolsa: Kelishiladi"></label><div id="rentalFields" class="rental-fields"><h2>Ijara va foydalanish shartlari</h2><label>Taklif shakli<select name="offerFormat" id="offerFormat"><option value="rental">Ijara / resursdan vaqtincha foydalanish</option><option value="sale">Sotuv (to‘liq yoki ulush)</option><option value="other">Xizmat / hamkorlik / boshqa taklif</option></select></label><div id="rentalOptions"><label>Ijara muddati<select name="rentDuration"><option value="short">Qisqa muddatli</option><option value="long">Uzoq muddatli</option><option value="seasonal">Mavsumiy</option><option value="flexible">Kelishuv asosida</option></select></label><label>Ijaraga beriladigan miqdor<select name="rentScope"><option value="whole">To‘liq obyekt</option><option value="partial">Qisman — obyektning bir qismi</option><option value="equipment">Alohida uskuna yoki dastgoh</option><option value="capacity">Ishlab chiqarish quvvatining bir qismi</option></select></label><div class="two"><label>Boshlanish sanasi (ixtiyoriy)<input name="rentStart" type="date"></label><label>Tugash sanasi (ixtiyoriy)<input name="rentEnd" type="date"></label></div><label>Muddatni uzaytirish<select name="rentExtend"><option value="yes">Kelishuv bilan uzaytirish mumkin</option><option value="no">Uzaytirilmaydi</option><option value="discuss">Kelishiladi</option></select></label><label>Faoliyat holati<select name="rentStatus"><option value="active">Faoliyat davom etmoqda</option><option value="idle">Vaqtincha bo‘sh</option><option value="seasonal">Mavsumiy foydalaniladi</option><option value="full">To‘liq ijaraga beriladi</option></select></label><label>Foydalanish sharti<select name="rentUse"><option value="place">Faqat joy</option><option value="equipment">Joy va uskunalar birgalikda</option><option value="workers">Ishchi kuchi bilan</option><option value="independent">Mustaqil faoliyat yuritish uchun</option></select></label><label>Narx hisoblanishi<select name="pricePeriod"><option value="day">Kunlik</option><option value="week">Haftalik</option><option value="month">Oylik</option><option value="period">Boshqa muddat / kelishuv asosida</option></select></label><p class="mu">Qisman ijara bo‘lsa, aynan qancha joy, nechta uskuna yoki ishlab chiqarish quvvati berilishini tavsifda yozing. Faoliyatni to‘xtatmasdan bir qismini ijaraga berish ham mumkin.</p></div></div><label>E’lon belgisi<select name="visual" id="visual"><option value="icon">Yo‘nalishning SVG belgisi</option><option value="photo">O‘zim rasm yuklayman</option></select></label><div id="photoWrap" hidden><label>Rasm yuklash (ixtiyoriy)<input type="file" id="photo" accept="image/*"></label><p class="mu">Rasm yuklamasangiz, yo‘nalish belgisi ko‘rsatiladi.</p></div><label>Video yuklash (ixtiyoriy, 1 daqiqagacha)<input type="file" id="video" accept="video/*"></label><p class="mu">Video e’lon tafsilotida ijro etish tugmalari bilan ko‘rinadi. Maksimal hajm: 20 MB.</p><div id="videoStatus" class="mu"></div></fieldset>
 <fieldset><label>Ism yoki korxona<input name="owner"></label><label>Telefon<input name="contact" type="tel" required placeholder="+998 90 123 45 67"></label><label>Tarif (30 kun)<select name="tariff"><option value="15000">Oddiy — 15 000 so‘m</option><option value="30000">Kengaytirilgan — 30 000 so‘m</option><option value="50000">Premium — 50 000 so‘m</option></select></label><h2>Tekshiring</h2><div id="prev"></div><p class="mu">E’lon yuborilgach, admin biriktirgan kartaga tanlangan tarif miqdorida to‘lov qiling va kvitansiyani adminga yuboring. To‘lov tasdiqlangach, e’lon moderatsiyaga o‘tadi.</p></fieldset>
+<fieldset id="wizardPayStep"><div id="wizardPayment"><p class="mu">To‘lov ma’lumotlari yuklanmoqda…</p></div></fieldset>
 <div class="row"><button type="button" class="b o" id="prevB">Orqaga</button><button class="b" id="nextB">Davom etish</button></div></form></section>
 <section id="cabinet" hidden><h1>Kabinet</h1><div class="mu">E’lonlar akkauntingiz bilan sinxronlanadi; sevimlilar va bitim qoralamalari shu qurilmada saqlanadi.</div><div class="stats" id="st"></div><h2>E'lonlarim</h2><div class="grid" id="mine"></div><h2>To‘lovlar</h2><div class="grid" id="paylist"></div><h2>Saqlanganlar</h2><div class="grid" id="fav"></div><h2>Bitimlarim</h2><div class="grid" id="deals"></div></section>
 </main><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
@@ -575,18 +631,19 @@ const duration=$("#fd").value,scope=$("#fscope").value;const matches=pub().filte
 const m=mine(),f=get(F,[]),d=get(B,[]);const needs=m.filter(x=>x.status==="pending_payment");$("#paylist").innerHTML=needs.length?needs.map(x=>{const p=myPayments.filter(y=>y.listingId===x.id).sort((a,b)=>b.created-a.created)[0];return `<article class="payment-row"><b>${esc(x.title)}</b><p class="mu">${p?.status==="review"?"Kvitansiya tekshirilmoqda":p?.status==="rejected"?"To‘lov rad etildi: "+(p.reason||"qayta yuborishingiz mumkin"):"To‘lov kutilmoqda"} · ${esc(x.tariff||"15000")} so‘m</p>${p?.status==="review"?"":`<button class="b" type="button" data-pay="${esc(x.id)}">To‘lov qilish / kvitansiya yuborish</button>`}</article>`}).join(""):'<div class="mu">To‘lov kutilayotgan e’lon yo‘q.</div>';$("#st").innerHTML=[[m.length,"E'lonlarim"],[f.length,"Saqlangan"],[d.length,"Bitimlar"]].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join("");
 fill("#mine",m,'Hali e\'lon yo‘q. <a href="#post">Birinchisini bering</a>.');fill("#fav",all().filter(x=>f.includes(x.id)),"E'londagi “Saqlash” tugmasi bilan qo‘shing.");
 $("#deals").innerHTML=d.length?d.map((t,i)=>`<button class="card" data-deal="${i}"><span class="th">${I("file-text")}</span><div><strong>${esc(t.title)}</strong><div class="mu">${esc(t.date)} · qoralama</div></div></button>`).join(""):'<div class="mu">E\'lon ichidan ixtiyoriy bitim tuzishingiz mumkin.</div>'}
-function show(h){$("#dlg").innerHTML=`<button class="x" data-close aria-label="Yopish">${I("x")}</button>`+h;if(!$("#dlg").open)$("#dlg").showModal()}
+function stopImkonVideos(){document.querySelectorAll("video").forEach(v=>{try{v.pause();v.currentTime=0;v.removeAttribute("autoplay")}catch(e){}})}
+function show(h){stopImkonVideos();$("#dlg").innerHTML=`<button class="x" data-close aria-label="Yopish">${I("x")}</button>`+h;if(!$("#dlg").open)$("#dlg").showModal()}
 const promo=x=>/^media\/[a-z]+\.mp4$/.test(x.video)?`<video controls playsinline preload="none" src="${x.video}" poster="${x.video.replace("mp4","jpg")}" style="display:block;width:100%;max-height:55vh;background:#000;border-radius:12px;margin:10px 0"></video>`:"";
-document.querySelector("#dlg").addEventListener("close",()=>document.querySelectorAll("#dlg video").forEach(v=>v.pause()));
-function detail(x){const own=mine().some(m=>m.id===x.id),f=get(F,[]).includes(x.id);show(`${thumb(x)}<h1>${esc(x.title)}</h1>${x.videoUrl?`<video controls playsinline preload="none" src="${esc(x.videoUrl)}" style="display:block;width:100%;max-height:55vh;background:#000;border-radius:12px;margin:10px 0"></video>`:promo(x)}<div class="mu">${esc(x.city)} · ${esc(x.cat)}</div><h2>${esc(x.price)}${x.pricePeriod&&periodNames[x.pricePeriod]?` / ${periodNames[x.pricePeriod]}`:""}</h2><p>${esc(x.desc)}</p>${x.rentDuration?`<h2>Ijara va foydalanish shartlari</h2><p><b>Muddat:</b> ${esc(durationNames[x.rentDuration]||"—")}<br><b>Miqdor:</b> ${esc(scopeNames[x.rentScope]||"—")}<br><b>Faoliyat:</b> ${esc(statusNames[x.rentStatus]||"—")}<br><b>Foydalanish:</b> ${esc(({place:"Faqat joy",equipment:"Joy va uskunalar",workers:"Ishchi kuchi bilan",independent:"Mustaqil faoliyat"})[x.rentUse]||"—")}<br><b>Sanalar:</b> ${esc(x.rentStart||"Belgilanmagan")} — ${esc(x.rentEnd||"Belgilanmagan")}<br><b>Uzaytirish:</b> ${esc(({yes:"Mumkin",no:"Mumkin emas",discuss:"Kelishiladi"})[x.rentExtend]||"—")}</p>`:""}<div class="row">${own?`<button class="b o" data-del="${esc(x.id)}">${I("trash-2")} O‘chirish</button>`:x.demo?'<span class="mu">Namuna e\'lon: aloqa raqami yo‘q.</span>':`<a class="b" href="tel:${esc(String(x.contact).replace(/[^\d+]/g,""))}">${I("phone")} Qo‘ng‘iroq</a>`}<button class="b o" data-fav="${esc(x.id)}">${I("bookmark")} ${f?"Saqlandi":"Saqlash"}</button>${!own&&!x.demo?`<button class="b o" data-fb="report-open" data-v="${esc(x.id)}">${I("flag")} Shikoyat qilish</button>`:""}</div><div class="row"><button class="b o" data-make="${esc(x.id)}">${I("file-text")} Bitim tuzish (ixtiyoriy)</button></div>`)}
+document.querySelector("#dlg").addEventListener("close",stopImkonVideos);
+function detail(x){const own=mine().some(m=>m.id===x.id)||!!(user&&x.uid===user.uid),f=get(F,[]).includes(x.id);show(`${thumb(x)}<h1>${esc(x.title)}</h1>${x.videoUrl?`<video controls playsinline preload="none" src="${esc(x.videoUrl)}" style="display:block;width:100%;max-height:55vh;background:#000;border-radius:12px;margin:10px 0"></video>`:promo(x)}<div class="mu">${esc(x.city)} · ${esc(x.cat)}</div><h2>${esc(x.price)}${x.pricePeriod&&periodNames[x.pricePeriod]?` / ${periodNames[x.pricePeriod]}`:""}</h2><p>${esc(x.desc)}</p>${x.rentDuration?`<h2>Ijara va foydalanish shartlari</h2><p><b>Muddat:</b> ${esc(durationNames[x.rentDuration]||"—")}<br><b>Miqdor:</b> ${esc(scopeNames[x.rentScope]||"—")}<br><b>Faoliyat:</b> ${esc(statusNames[x.rentStatus]||"—")}<br><b>Foydalanish:</b> ${esc(({place:"Faqat joy",equipment:"Joy va uskunalar",workers:"Ishchi kuchi bilan",independent:"Mustaqil faoliyat"})[x.rentUse]||"—")}<br><b>Sanalar:</b> ${esc(x.rentStart||"Belgilanmagan")} — ${esc(x.rentEnd||"Belgilanmagan")}<br><b>Uzaytirish:</b> ${esc(({yes:"Mumkin",no:"Mumkin emas",discuss:"Kelishiladi"})[x.rentExtend]||"—")}</p>`:""}${!own&&!x.demo?`<div class="row"><button class="b" style="width:100%;font-weight:700" data-chat="${esc(x.id)}">${I("message-circle")} Xabar yozish</button></div>`:""}<div class="row">${own?`<button class="b o" data-edit="${esc(x.id)}">${I("edit-3")} Tahrirlash</button><button class="b o" data-del="${esc(x.id)}">${I("trash-2")} O‘chirish</button>`:x.demo?'<span class="mu">Namuna e\'lon: aloqa raqami yo‘q.</span>':`<a class="b" href="tel:${esc(String(x.contact).replace(/[^\d+]/g,""))}">${I("phone")} Qo‘ng‘iroq</a>`}<button class="b o" data-fav="${esc(x.id)}">${I("bookmark")} ${f?"Saqlandi":"Saqlash"}</button>${!own&&!x.demo?`<button class="b o" data-fb="report-open" data-v="${esc(x.id)}">${I("flag")} Shikoyat qilish</button>`:""}</div><div class="row"><button class="b o" data-make="${esc(x.id)}">${I("file-text")} Bitim tuzish (ixtiyoriy)</button></div>`)}
 function dealForm(x){show(`<h1>Elektron bitim</h1><p class="mu">Ixtiyoriy. Bu matn qoralamasi, elektron imzo emas. Imzolashdan oldin yurist ko‘rigidan o‘tkazing.</p><form id="df" data-title="${esc(x.title)}"><label>Resurs egasi<input name="a" required></label><label>Foydalanuvchi<input name="b" required></label><label>Summa va to‘lov tartibi<input name="s" value="${esc(x.price)}" required></label><label>Muddat<input name="t" required placeholder="01.01.2027 — 31.01.2027"></label><label>Qo‘shimcha shartlar<textarea name="e"></textarea></label><div class="row"><button class="b">Bitim matnini yaratish</button></div></form>`)}
 const dealView=t=>show(`<h1>Bitim qoralamasi</h1><textarea id="dt" readonly style="min-height:300px">${esc(t.text)}</textarea><div class="row"><button class="b" data-copy>${I("copy")} Nusxa olish</button></div>`);
-function wizard(){const fs=document.querySelectorAll("#f fieldset");fs.forEach((e,i)=>{e.hidden=i!==step;e.style.cssText="border:0;padding:0;margin:0"});document.querySelectorAll(".prog i").forEach((e,i)=>e.className=i<=step?"on":"");$("#stepName").textContent=(step+1)+"/4 · "+["Tur va joy","Tafsilotlar","Aloqa va tarif"][step];$("#prevB").hidden=!step;$("#nextB").textContent=step<2?"Davom etish":"Saqlash va to‘lovga o‘tish";if(step===2)$("#prev").innerHTML=card({...Object.fromEntries(new FormData($("#f"))),id:"",photo,price:$("#f").price.value||"Kelishiladi"})}
-function route(){const h=["post","cabinet"].includes(location.hash.slice(1))?location.hash.slice(1):"market";document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==h);document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+h));$("#dlg").close();render();scrollTo(0,0)}
+function wizard(){const fs=document.querySelectorAll("#f fieldset");fs.forEach((e,i)=>{e.hidden=i!==step;e.style.cssText="border:0;padding:0;margin:0"});document.querySelectorAll(".prog i").forEach((e,i)=>e.className=i<=step?"on":"");$("#stepName").textContent=(step+1)+"/4 · "+["Tur va joy","Tafsilotlar","Aloqa va tarif","To‘lov"][step];$("#prevB").hidden=!step||step===3;$("#nextB").hidden=step===3;$("#nextB").textContent=step<2?"Davom etish":"E’lonni saqlash va to‘lovga o‘tish";if(step===2)$("#prev").innerHTML=card({...Object.fromEntries(new FormData($("#f"))),id:"",photo,price:$("#f").price.value||"Kelishiladi"})}
+function route(){stopImkonVideos();const h=["post","cabinet"].includes(location.hash.slice(1))?location.hash.slice(1):"market";document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==h);document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+h));$("#dlg").close();render();scrollTo(0,0)}
 const opts=a=>a.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");$("#f").cat.innerHTML=opts(C.map(c=>c[0]));$("#f").city.innerHTML=opts(R);$("#fr").innerHTML='<option value="">Barcha hududlar</option>'+opts(R);$("#fr").selectedIndex=0;$("#fr").value="";$("#fk").value="";$("#fd").value="";$("#fscope").value="";
 $("#f").onsubmit=async e=>{e.preventDefault();const f=$("#f");for(const el of f.querySelectorAll("fieldset")[step].querySelectorAll("[required]"))if(!el.value.trim()){el.focus();return toast("Belgilangan maydonni to‘ldiring")}
 if(step<2){step++;wizard();return}if(f.title.value.trim().length<8)return toast("Sarlavha kamida 8 ta belgidan iborat bo‘lsin");if(f.desc.value.trim().length<30)return toast("Tavsifni batafsilroq yozing (kamida 30 belgi)");if(f.contact.value.replace(/\D/g,"").length<9)return toast("Telefon raqamni to‘liq kiriting");
-const x={...Object.fromEntries(new FormData(f)),id:"IB-"+Date.now(),photo,status:"pending_payment"};x.price=x.price||"Kelishiladi";const same=y=>normSearch(y.title||"")===normSearch(x.title)&&y.city===x.city&&y.cat===x.cat;set(P,get(P,[]).filter(y=>!same(y)));const duplicate=get("imkon-birja-user-listings-v1",[]).some(y=>y.id!==editId&&normSearch(y.title||"")===normSearch(x.title)&&y.city===x.city&&y.cat===x.cat&&y.status!=="rejected");if(duplicate)return toast("Shu hudud va yo‘nalishda aynan shu sarlavhali e’lon avval joylangan. Takroriy e’lon yubormang.");if(x.kind!=="offer"||x.offerFormat!=="rental"){["rentDuration","rentScope","rentStart","rentEnd","rentExtend","rentStatus","rentUse","pricePeriod"].forEach(k=>delete x[k])}if(x.rentStart&&x.rentEnd&&x.rentEnd<x.rentStart)return toast("Tugash sanasi boshlanish sanasidan oldin bo‘lishi mumkin emas");if(videoFile){try{const db=await openMediaDB();await new Promise((resolve,reject)=>{const tx=db.transaction("videos","readwrite");tx.objectStore("videos").put(videoFile,x.id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();x.videoId=x.id}catch(err){return toast("Videoni saqlab bo‘lmadi")}}if(!set(P,[x,...get(P,[])]))return;f.reset();syncRentalFields();photo="";videoFile=null;$("#photoWrap").hidden=true;$("#videoStatus").textContent="";step=0;wizard();location.hash="cabinet";if(window.step4)setTimeout(()=>window.step4(x.id),150);else toast("E'lon kabinetga saqlandi")};
+const x={...Object.fromEntries(new FormData(f)),id:editId||"IB-"+Date.now(),photo,status:"pending_payment"};if(editId&&window.__ibEditOriginal){const o=window.__ibEditOriginal;x.status=o.status||"active";if(!x.photo)x.photo=o.photo||"";if(o.photos)x.photos=o.photos;if(o.videoUrl)x.videoUrl=o.videoUrl;}x.price=x.price||"Kelishiladi";const same=y=>normSearch(y.title||"")===normSearch(x.title)&&y.city===x.city&&y.cat===x.cat;set(P,get(P,[]).filter(y=>!same(y)));const duplicate=get("imkon-birja-user-listings-v1",[]).some(y=>y.id!==editId&&normSearch(y.title||"")===normSearch(x.title)&&y.city===x.city&&y.cat===x.cat&&y.status!=="rejected");if(duplicate)return toast("Shu hudud va yo‘nalishda aynan shu sarlavhali e’lon avval joylangan. Takroriy e’lon yubormang.");if(x.kind!=="offer"||x.offerFormat!=="rental"){["rentDuration","rentScope","rentStart","rentEnd","rentExtend","rentStatus","rentUse","pricePeriod"].forEach(k=>delete x[k])}if(x.rentStart&&x.rentEnd&&x.rentEnd<x.rentStart)return toast("Tugash sanasi boshlanish sanasidan oldin bo‘lishi mumkin emas");if(videoFile){try{const db=await openMediaDB();await new Promise((resolve,reject)=>{const tx=db.transaction("videos","readwrite");tx.objectStore("videos").put(videoFile,x.id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();x.videoId=x.id}catch(err){return toast("Videoni saqlab bo‘lmadi")}}if(!set(P,[x,...get(P,[])]))return;f.reset();syncRentalFields();photo="";videoFile=null;$("#photoWrap").hidden=true;$("#videoStatus").textContent="";step=3;wizard();location.hash="post";if(window.step4)setTimeout(()=>window.step4(x.id),150);else toast("E'lon kabinetga saqlandi")};
 $("#prevB").onclick=()=>{step--;wizard()};
 function syncVisual(){const mode=$("#visual").value;$("#photoWrap").hidden=mode!=="photo";if(mode==="icon"){photo="";$("#photo").value=""}if(step===2)$("#prev").innerHTML=card({...Object.fromEntries(new FormData($("#f"))),id:"",photo,price:$("#f").price.value||"Kelishiladi"})}$("#visual").onchange=syncVisual;$("#video").onchange=e=>{const file=e.target.files[0];videoFile=null;if(!file){$("#videoStatus").textContent="";return}if(!file.type.startsWith("video/")){toast("Video faylini tanlang");e.target.value="";return}if(file.size>20*1024*1024){toast("Video hajmi 20 MB dan oshmasin");e.target.value="";return}const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);if(!Number.isFinite(v.duration)||v.duration>60){toast("Video 1 daqiqadan oshmasligi kerak");e.target.value="";return}videoFile=file;$("#videoStatus").textContent="Video tayyor: "+file.name};v.onerror=()=>{toast("Videoni ochib bo‘lmadi");e.target.value=""};v.src=URL.createObjectURL(file)};$("#photo").onchange=e=>{const file=e.target.files[0];photo="";if(!file){if(step===2)syncVisual();return}if(!file.type.startsWith("image/")){toast("Faqat rasm faylini tanlang");e.target.value="";return}const img=new Image;img.onload=()=>{const k=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.7);URL.revokeObjectURL(img.src);if(step===2)syncVisual()};img.onerror=()=>toast("Rasmni ochib bo‘lmadi");img.src=URL.createObjectURL(file)};
 function syncRentalFields(){const show=$("#f").kind.value==="offer";$("#rentalFields").hidden=!show;$("#rentalOptions").hidden=!show||$("#offerFormat").value!=="rental"}$("#f").kind.onchange=syncRentalFields;$("#offerFormat").onchange=syncRentalFields;syncRentalFields();["q","fk","fr","fd","fscope"].forEach(i=>$("#"+i).oninput=render);
@@ -645,7 +702,267 @@ const tg=document.createElement("button");tg.id="tg";tg.type="button";$("header 
 const theme=t=>{document.documentElement.dataset.theme=t;tg.textContent=t==="day"?"Tungi rejim":"Kunduzgi rejim";try{localStorage.setItem("imkon-theme",t)}catch(e){}document.querySelector("meta[name=theme-color]")?.setAttribute("content",t==="day"?"#2d4b73":"#10243a")};
 let saved;try{saved=localStorage.getItem("imkon-theme")}catch(e){}theme(saved==="night"?"night":"day");
 tg.onclick=()=>theme(document.documentElement.dataset.theme==="day"?"night":"day");
-$("nav").innerHTML=`<a href="#market">${I("store")}Asosiy</a><button type="button" id="ns">${I("search")}Qidiruv</button><a href="#cabinet">${I("layout-dashboard")}E’lonlarim</a><button type="button" id="np">${I("hard-hat")}Profil</button>`;
+
+/* Uzbek/Russian interface language */
+(()=>{
+const D={
+"Imkoniyatlarni harakatga keltiring":"Превращайте возможности в действия",
+"Kabinet":"Кабинет","Bozor":"Биржа","Asosiy":"Главная","Qidiruv":"Поиск","Sevimlilar":"Избранное","Profil":"Профиль",
+"IMKONIYATLAR BIRJASI":"БИРЖА ВОЗМОЖНОСТЕЙ","Har bir imkoniyat —":"Каждая возможность —","daromad.":"доход.",
+"Biznesingizni ijaraga bering yoki soting":"Сдайте в аренду или продайте свой бизнес",
+"Foydalanilmayotgan resursingizdan daromad oling.":"Получайте доход от неиспользуемых ресурсов.",
+"Yo‘nalishlar":"Направления","Barchasi":"Все","Barcha hududlar":"Все регионы","Hudud":"Регион",
+"Takliflar":"Предложения","Talablar":"Запросы","TAKLIF":"ПРЕДЛОЖЕНИЕ","TALAB":"ЗАПРОС",
+"Ishlab chiqarish":"Производство","Transport va logistika":"Транспорт и логистика","Ombor va saqlash":"Склад и хранение",
+"Bino va maydonlar":"Здания и площадки","Texnika va uskunalar":"Техника и оборудование","Qishloq xo‘jaligi":"Сельское хозяйство",
+"Oshxona va oziq-ovqat":"Кухня и продукты","Mutaxassislar va xizmatlar":"Специалисты и услуги","Dam olish va sport":"Отдых и спорт",
+"IT loyihalar":"IT-проекты","Boshqa imkoniyatlar":"Другие возможности",
+"Imkoniyatlarni izlang":"Ищите возможности","Qidirish":"Найти","Filtrlar":"Фильтры","Filtr":"Фильтр",
+"Yo‘nalishni qidirish...":"Поиск направления...","Tanlash":"Выбрать","Yopish":"Закрыть","Orqaga":"Назад",
+"Natijalar":"Результаты","E’lonlar":"Объявления","Foydalanuvchilar":"Пользователи","Saralash":"Сортировка",
+"Arzon narx":"Сначала дешевле","Qimmat narx":"Сначала дороже","Sana: yangi":"Сначала новые",
+"Bu yerda hozircha e’lon yo‘q. Birinchi bo‘lib joylashtiring.":"Пока объявлений нет. Разместите первое.",
+"+ E’lon berish":"+ Разместить объявление","E’lon berish":"Разместить объявление",
+"Tur va joy":"Тип и местоположение","Tafsilotlar":"Подробности","Aloqa va tarif":"Контакты и тариф",
+"To‘lov":"Оплата","Davom etish":"Продолжить","E’lonni saqlash va to‘lovga o‘tish":"Сохранить объявление и перейти к оплате",
+"Belgilangan maydonni to‘ldiring":"Заполните обязательное поле",
+"Sarlavha kamida 8 ta belgidan iborat bo‘lsin":"Название должно содержать не менее 8 символов",
+"Tavsifni batafsilroq yozing (kamida 30 belgi)":"Добавьте подробное описание (не менее 30 символов)",
+"Telefon raqamni to‘liq kiriting":"Введите полный номер телефона",
+"Namuna":"Образец","NAMUNA":"ОБРАЗЕЦ","Batafsil":"Подробнее",
+"To‘lov kutilmoqda":"Ожидается оплата","TO‘LOV KUTILMOQDA":"ОЖИДАЕТСЯ ОПЛАТА",
+"Moderatsiya kutilmoqda":"Ожидается модерация","MODERATSIYA":"МОДЕРАЦИЯ",
+"Rad etilgan":"Отклонено","Faol":"Активно","Saqlangan":"Сохранено","Bitimlar":"Сделки",
+"Mening e’lonlarim":"Мои объявления","Mening e’lonlarimni ko‘rsatish":"Показать мои объявления",
+"Sevimlilarni ko‘rsatish":"Показать избранное","E’lonlarni yashirish":"Скрыть объявления",
+"E’lonlarni ko‘rsatish":"Показать объявления","ta":"шт.","Hali e’lon bermagansiz.":"Вы ещё не размещали объявления.",
+"Sevimlilarda hozircha e’lon yo‘q.":"В избранном пока нет объявлений.",
+"Yoqtirgan e’lonlaringizdagi yurak belgisini bosib, ularni shu yerda saqlashingiz mumkin.":"Нажмите на значок сердца у понравившихся объявлений, чтобы сохранить их здесь.",
+"Birinchi e’loningizni joylashtirib, imkoniyatingizni daromadga aylantiring.":"Разместите первое объявление и превратите возможность в доход.",
+"FAOLIYAT":"АКТИВНОСТЬ","AKKAUNT VA YORDAM":"АККАУНТ И ПОМОЩЬ","Bitimlarim":"Мои сделки",
+"Kelishuv va bitimlaringiz":"Ваши договорённости и сделки","Saqlab qo‘ygan e’lonlaringiz":"Сохранённые объявления",
+"Xabarlar":"Сообщения","Sizga kelgan xabarlar":"Входящие сообщения","Sozlamalar":"Настройки",
+"Profil ma’lumotlari va ko‘rinish":"Данные профиля и оформление","Yordam va qo‘llab-quvvatlash":"Помощь и поддержка",
+"Savol va takliflar uchun":"Для вопросов и предложений","Qoidalar va maxfiylik":"Правила и конфиденциальность",
+"Foydalanuvchi":"Пользователь","Profil ma’lumotlari":"Данные профиля","Profil rasmi":"Фото профиля",
+"Chiqish":"Выйти","Tahrirlash":"Изменить","Saqlash":"Сохранить","Bekor qilish":"Отмена","O‘chirish":"Удалить",
+"Yordam":"Помощь","Qoidalar":"Правила","Batafsil e’lon":"Объявление подробно","Tavsif":"Описание",
+"Bog‘lanish":"Связаться","Ulashish":"Поделиться","Saqlash":"Сохранить","Bitim tuzish (ixtiyoriy)":"Создать сделку (необязательно)",
+"To‘lovni amalga oshirish":"Выполнить оплату","To‘lov ma’lumotlari yuklanmoqda…":"Загрузка платёжных данных…",
+"E’loningizni joylashtirish uchun quyidagi to‘lovni amalga oshiring. Karta ma’lumotlarini nusxalab olishingiz mumkin.":"Для размещения объявления выполните оплату. Данные карты можно скопировать.",
+"To‘lov summasi":"Сумма оплаты","KARTA EGASI":"ВЛАДЕЛЕЦ КАРТЫ","BANK KARTASI":"БАНКОВСКАЯ КАРТА",
+"To‘lov kvitansiyasi":"Квитанция об оплате","Bank ilovasidan olingan kvitansiya rasmini tanlang":"Выберите изображение квитанции из банковского приложения",
+"Kvitansiyani adminga yuborish":"Отправить квитанцию администратору",
+"Rasm avtomatik kichraytiriladi. To‘lovingiz admin tomonidan tekshirilgach, e’lon moderatsiyaga o‘tadi.":"Изображение будет автоматически уменьшено. После проверки оплаты объявление перейдёт на модерацию.",
+"To‘lov faqat admin ko‘rsatgan karta orqali amalga oshiriladi. Platforma bitim pulini o‘zida saqlamaydi.":"Оплата производится только на карту, указанную администратором. Платформа не хранит деньги по сделкам.",
+"Admin hali karta ma’lumotlarini kiritmagan. Keyinroq urinib ko‘ring.":"Администратор ещё не добавил данные карты. Попробуйте позже.",
+"Kvitansiya adminga yuborildi":"Квитанция отправлена администратору","To‘lov tekshirilmoqda. Tasdiqlangach, e’lon moderatsiyaga o‘tadi.":"Оплата проверяется. После подтверждения объявление перейдёт на модерацию.",
+"To‘lov kutilayotgan e’lon yo‘q.":"Нет объявлений, ожидающих оплаты.","Kvitansiya tekshirilmoqda":"Квитанция проверяется",
+"To‘lov rad etildi":"Платёж отклонён","qayta yuborishingiz mumkin":"можно отправить повторно",
+"To‘lov qilish / kvitansiya yuborish":"Оплатить / отправить квитанцию","To‘lovni yakunlash":"Завершить оплату",
+"To‘lov bo‘yicha izoh":"Комментарий к оплате","Karta raqami":"Номер карты","Karta egasi":"Владелец карты",
+"Bank nomi":"Название банка","Karta ma’lumotlarini saqlash":"Сохранить данные карты",
+"Tekshirilayotgan kvitansiyalar":"Квитанции на проверке","To‘lovni tasdiqlash":"Подтвердить оплату",
+"To‘lovni rad etish":"Отклонить оплату","Rad etish sababi (foydalanuvchiga ko‘rinadi)":"Причина отказа (видна пользователю)",
+"Ochiq shikoyatlar":"Открытые жалобы","Ko‘rib chiqildi":"Рассмотрено","E’lonni o‘chirish":"Удалить объявление",
+"Foydalanuvchini bloklash":"Заблокировать пользователя","Bloklangan akkauntlar":"Заблокированные аккаунты",
+"Blokdan chiqarish":"Разблокировать","Yuklanmoqda…":"Загрузка…","Qayta urinish":"Повторить",
+"Telefon":"Телефон","Narx":"Цена","Kelishiladi":"Договорная","Hududni tanlang":"Выберите регион",
+"Rasm tanlang":"Выберите изображение","Video tanlang":"Выберите видео","Video tayyor:":"Видео готово:",
+"Video faylini tanlang":"Выберите видеофайл","Video hajmi 20 MB dan oshmasin":"Размер видео не должен превышать 20 МБ",
+"Video 1 daqiqadan oshmasligi kerak":"Видео не должно длиться более 1 минуты",
+"Faqat rasm faylini tanlang":"Выберите только изображение","Rasmni ochib bo‘lmadi":"Не удалось открыть изображение",
+"Videoni ochib bo‘lmadi":"Не удалось открыть видео","Saqlab bo‘lmadi":"Не удалось сохранить",
+"Karta raqami nusxalandi":"Номер карты скопирован","Nusxalash imkoni bo‘lmadi. Raqamni qo‘lda belgilang.":"Не удалось скопировать. Выделите номер вручную.",
+"Yangi e’lon":"Новое объявление","Qidiruv...":"Поиск...","Yo‘nalish":"Направление","Hudud":"Регион",
+"To‘lov ma’lumotlari":"Платёжные данные","Aloqa":"Контакты","Tarif":"Тариф","Narx turi":"Тип цены",
+"Ijara":"Аренда","Sotuv":"Продажа","Sotiladi":"Продаётся","Ijaraga beriladi":"Сдаётся в аренду",
+"Ijaraga kerak":"Ищу в аренду","Talab":"Запрос","Taklif":"Предложение","Telefon raqami":"Номер телефона",
+"Ism":"Имя","Familiya":"Фамилия","Elektron pochta":"Электронная почта","Email":"Электронная почта",
+"Yuborish":"Отправить","Yuborildi":"Отправлено","Muvaffaqiyatli":"Успешно","Xatolik":"Ошибка",
+"Ma’lumot topilmadi":"Информация не найдена","Foydalanuvchi topilmadi.":"Пользователь не найден.",
+"To‘lov rad etildi: ":"Платёж отклонён: ","E’lon hali hammaga ko‘rinmaydi. Ko‘rib chiqilishi uchun uni administratorga yuboring.":"Объявление пока не видно всем. Отправьте его администратору на проверку.",
+"SMS orqali yuborish":"Отправить по SMS","E’lon saqlandi":"Объявление сохранено",
+"To‘lov tekshirilmoqda":"Платёж проверяется","Tekshiruv kutilmoqda.":"Ожидается проверка.",
+"Admin hali karta ma’lumotlarini kiritmagan. Keyinroq urinib ko‘ring.":"Администратор ещё не добавил данные карты. Попробуйте позже."
+,"E'lon berish":"Разместить объявление","E'lon turi":"Тип объявления","Menda imkoniyat bor (taklif)":"У меня есть возможность (предложение)","Menga imkoniyat kerak (talab)":"Мне нужна возможность (запрос)",
+"Yo‘nalish":"Направление","Hudud":"Регион","Sarlavha":"Заголовок","Tavsif":"Описание","Narx":"Цена",
+"Bo‘sh qolsa: Kelishiladi":"Если не указано: договорная","Ijara va foydalanish shartlari":"Условия аренды и использования",
+"Taklif shakli":"Формат предложения","Ijara / resursdan vaqtincha foydalanish":"Аренда / временное использование ресурса",
+"Sotuv (to‘liq yoki ulush)":"Продажа (полностью или доля)","Xizmat / hamkorlik / boshqa taklif":"Услуга / сотрудничество / другое предложение",
+"Ijara muddati":"Срок аренды","Qisqa muddatli":"Краткосрочная","Uzoq muddatli":"Долгосрочная","Mavsumiy":"Сезонная","Kelishuv asosida":"По договорённости",
+"Ijaraga beriladigan miqdor":"Объём аренды","To‘liq obyekt":"Весь объект","Qisman — obyektning bir qismi":"Частично — часть объекта",
+"Alohida uskuna yoki dastgoh":"Отдельное оборудование или станок","Ishlab chiqarish quvvatining bir qismi":"Часть производственной мощности",
+"Boshlanish sanasi (ixtiyoriy)":"Дата начала (необязательно)","Tugash sanasi (ixtiyoriy)":"Дата окончания (необязательно)",
+"Muddatni uzaytirish":"Продление срока","Kelishuv bilan uzaytirish mumkin":"Можно продлить по договорённости",
+"Uzaytirilmaydi":"Не продлевается","Kelishiladi":"По договорённости","Faoliyat holati":"Состояние деятельности",
+"Faoliyat davom etmoqda":"Деятельность продолжается","Vaqtincha bo‘sh":"Временно свободно","Mavsumiy foydalaniladi":"Используется сезонно",
+"To‘liq ijaraga beriladi":"Сдаётся полностью","Foydalanish sharti":"Условия использования","Faqat joy":"Только помещение",
+"Joy va uskunalar birgalikda":"Помещение вместе с оборудованием","Ishchi kuchi bilan":"С рабочей силой",
+"Mustaqil faoliyat yuritish uchun":"Для самостоятельной деятельности","Narx hisoblanishi":"Расчёт цены",
+"Kunlik":"За день","Haftalik":"За неделю","Oylik":"За месяц","Boshqa muddat / kelishuv asosida":"Другой срок / по договорённости",
+"Qisman ijara bo‘lsa, aynan qancha joy, nechta uskuna yoki ishlab chiqarish quvvati berilishini tavsifda yozing. Faoliyatni to‘xtatmasdan bir qismini ijaraga berish ham mumkin.":"При частичной аренде укажите в описании площадь, количество оборудования или объём производственной мощности. Можно сдавать часть ресурсов, не останавливая деятельность.",
+"E’lon belgisi":"Изображение объявления","Yo‘nalishning SVG belgisi":"Значок направления (SVG)","O‘zim rasm yuklayman":"Загружу своё изображение",
+"Rasm yuklash (ixtiyoriy)":"Загрузить изображение (необязательно)","Rasm yuklamasangiz, yo‘nalish belgisi ko‘rsatiladi.":"Если не загрузить изображение, будет показан значок направления.",
+"Video yuklash (ixtiyoriy, 1 daqiqagacha)":"Загрузить видео (необязательно, до 1 минуты)",
+"Video e’lon tafsilotida ijro etish tugmalari bilan ko‘rinadi. Maksimal hajm: 20 MB.":"Видео будет доступно в объявлении с кнопками воспроизведения. Максимальный размер: 20 МБ.",
+"Ism yoki korxona":"Имя или компания","Telefon":"Телефон","Tarif (30 kun)":"Тариф (30 дней)",
+"Oddiy — 15 000 so‘m":"Базовый — 15 000 сум","Kengaytirilgan — 30 000 so‘m":"Расширенный — 30 000 сум","Premium — 50 000 so‘m":"Премиум — 50 000 сум",
+"Tekshiring":"Проверьте","E’lon yuborilgach, admin biriktirgan kartaga tanlangan tarif miqdorida to‘lov qiling va kvitansiyani adminga yuboring. To‘lov tasdiqlangach, e’lon moderatsiyaga o‘tadi.":"После отправки объявления оплатите выбранный тариф на карту, указанную администратором, и отправьте квитанцию. После подтверждения оплаты объявление перейдёт на модерацию.",
+"To‘lov ma’lumotlari yuklanmoqda…":"Загрузка платёжных данных…","Orqaga":"Назад",
+"E’lonlar akkauntingiz bilan sinxronlanadi; sevimlilar va bitim qoralamalari shu qurilmada saqlanadi.":"Объявления синхронизируются с аккаунтом; избранное и черновики сделок хранятся на этом устройстве.",
+"E'lonlarim":"Мои объявления","To‘lovlar":"Платежи","Saqlanganlar":"Сохранённое","Bitimlarim":"Мои сделки",
+"Profil statistikasi":"Статистика профиля","Profil rasmi":"Фото профиля","Profil ma’lumotlari":"Данные профиля",
+"Yordam va qo‘llab-quvvatlash":"Помощь и поддержка","Qoidalar va maxfiylik":"Правила и конфиденциальность",
+"Foydalanish shartlari":"Условия использования","Xabar yuborish":"Отправить сообщение","Savol yoki muammoingizni yozing":"Опишите вопрос или проблему",
+"Supportga yuborish":"Отправить в поддержку","Javob kutilmoqda":"Ожидается ответ","Xabar yuborildi":"Сообщение отправлено",
+"Xabarlarni yuklab bo‘lmadi":"Не удалось загрузить сообщения","Yuborilmadi":"Не отправлено",
+"Qidiruv bo‘yicha natijalar":"Результаты поиска","E’lon topilmadi":"Объявление не найдено","Ma’lumotlarni saqlash":"Сохранить данные",
+"Foydalanuvchi topilmadi.":"Пользователь не найден.","Aniq o‘chirilsinmi?":"Точно удалить?","Profil ma’lumoti o‘chirilsinmi? Yana bosing":"Удалить данные профиля? Нажмите ещё раз",
+"Rasm juda katta. Kichikroq kvitansiya rasmini yuboring.":"Изображение слишком большое. Отправьте квитанцию меньшего размера.",
+"Kvitansiya rasmini tanlang":"Выберите изображение квитанции","Rasmni o‘qib bo‘lmadi":"Не удалось прочитать изображение",
+"Shu hudud va yo‘nalishda aynan shu sarlavhali e’lon avval joylangan. Takroriy e’lon yubormang.":"В этом регионе и направлении уже размещено объявление с таким названием. Не отправляйте дубликат.",
+"Tugash sanasi boshlanish sanasidan oldin bo‘lishi mumkin emas":"Дата окончания не может быть раньше даты начала",
+"To‘lov faqat admin ko‘rsatgan karta orqali amalga oshiriladi. Platforma bitim pulini o‘zida saqlamaydi.":"Оплата производится только на карту, указанную администратором. Платформа не хранит деньги по сделкам.",
+"Rasm avtomatik kichraytiriladi. To‘lovingiz admin tomonidan tekshirilgach, e’lon moderatsiyaga o‘tadi.":"Изображение будет автоматически уменьшено. После проверки оплаты объявление перейдёт на модерацию."
+
+};
+
+Object.assign(D,{
+"Masalan: tikuv sexi, ombor, yuk mashinasi...":"Например: швейный цех, склад, грузовик...",
+"Taklif va talab":"Предложения и запросы","E’lon turi":"Тип объявления","Ijara muddati":"Срок аренды",
+"Ijara to‘liq va qisman":"Полная и частичная аренда","Qisqa muddatli":"Краткосрочная","Qisman obyekt":"Часть объекта",
+"Alohida uskuna":"Отдельное оборудование","Ishlab chiqarish quvvati":"Производственная мощность",
+"200 m² quruq ombor bo‘sh":"Свободный сухой склад 200 м²","Hajmi, holati, bo‘sh vaqti, shartlari":"Размер, состояние, свободное время, условия",
+"Bo‘sh qolsa: Kelishiladi":"Если не указано: договорная","Sotuv (to‘liq yoki ulush)":"Продажа (полностью или доля)",
+"Xizmat / hamkorlik / boshqa taklif":"Услуга / сотрудничество / другое предложение",
+"Qisman — obyektning bir qismi":"Частично — часть объекта","Alohida uskuna yoki dastgoh":"Отдельное оборудование или станок",
+"Ishlab chiqarish quvvatining bir qismi":"Часть производственной мощности",
+"Boshlanish sanasi (ixtiyoriy)":"Дата начала (необязательно)","Tugash sanasi (ixtiyoriy)":"Дата окончания (необязательно)",
+"Kelishuv bilan uzaytirish mumkin":"Можно продлить по договорённости","Uzaytirilmaydi":"Не продлевается",
+"Faoliyat davom etmoqda":"Деятельность продолжается","Vaqtincha bo‘sh":"Временно свободно",
+"Mavsumiy foydalaniladi":"Используется сезонно","To‘liq ijaraga beriladi":"Сдаётся полностью",
+"Joy va uskunalar birgalikda":"Помещение и оборудование вместе","Ishchi kuchi bilan":"С рабочей силой",
+"Mustaqil faoliyat yuritish uchun":"Для самостоятельной деятельности","Kunlik":"За день","Haftalik":"За неделю",
+"Oylik":"За месяц","Boshqa muddat / kelishuv asosida":"Другой срок / по договорённости",
+"Qisman ijara bo‘lsa, aynan qancha joy, nechta uskuna yoki ishlab chiqarish quvvati berilishini tavsifda yozing. Faoliyatni to‘xtatmasdan bir qismini ijaraga berish ham mumkin.":"При частичной аренде укажите в описании площадь, количество оборудования или объём производственной мощности. Можно сдавать часть ресурсов, не останавливая деятельность.",
+"Yo‘nalishning SVG belgisi":"Значок направления (SVG)","O‘zim rasm yuklayman":"Загружу своё изображение",
+"Rasm yuklamasangiz, yo‘nalish belgisi ko‘rsatiladi.":"Если не загрузить изображение, будет показан значок направления.",
+"Video e’lon tafsilotida ijro etish tugmalari bilan ko‘rinadi. Maksimal hajm: 20 MB.":"Видео будет доступно в объявлении с кнопками воспроизведения. Максимальный размер: 20 МБ.",
+"Ism yoki korxona":"Имя или компания","Oddiy — 15 000 so‘m":"Базовый — 15 000 сум",
+"Kengaytirilgan — 30 000 so‘m":"Расширенный — 30 000 сум","Premium — 50 000 so‘m":"Премиум — 50 000 сум",
+"Tekshiring":"Проверьте","E’lon yuborilgach, admin biriktirgan kartaga tanlangan tarif miqdorida to‘lov qiling va kvitansiyani adminga yuboring. To‘lov tasdiqlangach, e’lon moderatsiyaga o‘tadi.":"После отправки объявления оплатите выбранный тариф на карту, указанную администратором, и отправьте квитанцию. После подтверждения оплаты объявление перейдёт на модерацию.",
+"Elektron bitim":"Электронное соглашение","Ixtiyoriy. Bu matn qoralamasi, elektron imzo emas. Imzolashdan oldin yurist ko‘rigidan o‘tkazing.":"Необязательно. Это черновик текста, а не электронная подпись. Перед подписанием покажите документ юристу.",
+"Resurs egasi":"Владелец ресурса","Foydalanuvchi":"Пользователь","Summa va to‘lov tartibi":"Сумма и порядок оплаты",
+"Qo‘shimcha shartlar":"Дополнительные условия","Bitim matnini yaratish":"Создать текст соглашения",
+"qoralama":"черновик","Yo‘nalishlar":"Направления","Hammasi":"Все направления","Barchasi":"Все",
+"Tanlash":"Выбрать","Yopish":"Закрыть","Filtr":"Фильтр","Yo‘nalishni qidirish...":"Поиск направления...",
+"To‘lov ma’lumotlari yuklanmoqda…":"Загрузка платёжных данных…","E’lon topilmadi":"Объявление не найдено",
+"To‘lovni amalga oshirish":"Выполнить оплату","E’loningizni joylashtirish uchun quyidagi to‘lovni amalga oshiring. Karta ma’lumotlarini nusxalab olishingiz mumkin.":"Для размещения объявления выполните оплату. Данные карты можно скопировать.",
+"IMKON BIRJA · E’lon joylashtirish tarifi":"IMKON BIRJA · Тариф за размещение объявления",
+"KARTA EGASI":"ВЛАДЕЛЕЦ КАРТЫ","BANK KARTASI":"БАНКОВСКАЯ КАРТА","Karta raqamini nusxalash":"Скопировать номер карты",
+"Oldingi kvitansiya rad etilgan. Qayta yuborishingiz mumkin.":"Предыдущая квитанция отклонена. Вы можете отправить её повторно.",
+"Bank ilovasidan olingan kvitansiya rasmini tanlang":"Выберите изображение квитанции из банковского приложения",
+"To‘lov faqat admin ko‘rsatgan karta orqali amalga oshiriladi. Platforma bitim pulini o‘zida saqlamaydi.":"Оплата производится только на карту, указанную администратором. Платформа не хранит деньги по сделкам.",
+"E’lon saqlandi":"Объявление сохранено","To‘lov qilish uchun Profil bo‘limida akkauntga kiring. E’loningiz kabinetda saqlanadi.":"Чтобы оплатить, войдите в аккаунт через раздел «Профиль». Объявление сохранено в кабинете.",
+"Qidiruv bo‘yicha natijalar":"Результаты поиска","Yo‘nalishlar":"Направления",
+"Elektron bitim":"Электронное соглашение","Resurs egasi":"Владелец ресурса","Muddat":"Срок",
+"Qisqa muddatli":"Краткосрочная","Mavsumiy":"Сезонная","Kelishuv asosida":"По договорённости",
+"Yangi e’lon":"Новое объявление","E’lon hali hammaga ko‘rinmaydi. Ko‘rib chiqilishi uchun uni administratorga yuboring.":"Объявление пока не видно всем. Отправьте его администратору на проверку.",
+"Profil ma’lumotlari":"Данные профиля","E'lonlarim":"Мои объявления","Saqlangan":"Сохранённое","Bitimlar":"Сделки",
+"Qidiruv":"Поиск","Asosiy":"Главная","Sevimlilar":"Избранное","Profil":"Профиль",
+"FAOLIYAT":"АКТИВНОСТЬ","AKKAUNT VA YORDAM":"АККАУНТ И ПОМОЩЬ","Bitimlarim":"Мои сделки",
+"Kelishuv va bitimlaringiz":"Ваши договорённости и сделки","Saqlab qo‘ygan e’lonlaringiz":"Сохранённые объявления",
+"Sizga kelgan xabarlar":"Входящие сообщения","Profil ma’lumotlari va ko‘rinish":"Данные профиля и оформление",
+"Savol va takliflar uchun":"Для вопросов и предложений","E’lon ichidan ixtiyoriy bitim tuzishingiz mumkin.":"Вы можете создать соглашение из объявления (необязательно).",
+"qoralama":"черновик","Admin paneli":"Панель администратора","Admin: e’lonlarni tasdiqlash":"Администратор: проверка объявлений",
+"Foydalanuvchi:":"Пользователь:","E’lon ID:":"ID объявления:","Sabab:":"Причина:",
+"Foydalanuvchini bloklash":"Заблокировать пользователя","Bloklangan akkauntlar":"Заблокированные аккаунты",
+"Bloklangan akkaunt":"Заблокированный аккаунт","Bloklanganlar":"Заблокированные",
+"To‘lov kartasi":"Платёжная карта","Foydalanuvchilarga ko‘rsatiladigan karta ma’lumotlarini kiriting.":"Введите данные карты, которые будут показаны пользователям.",
+"Karta egasining F.I.Sh.":"Ф.И.О. владельца карты","Bank nomi (ixtiyoriy)":"Название банка (необязательно)",
+"Masalan: to‘lov izohiga e’lon raqamini yozing":"Например: укажите номер объявления в комментарии к платежу",
+"Karta ma’lumotlari saqlandi":"Данные карты сохранены","To‘lovni tasdiqlash":"Подтвердить оплату",
+"To‘lovni rad etish":"Отклонить платёж","Rad etish sababi (foydalanuvchiga ko‘rinadi)":"Причина отказа (будет видна пользователю)",
+"To‘lov rad etildi":"Платёж отклонён","To‘lov tasdiqlandi. E’lon moderatsiya ro‘yxatiga o‘tdi.":"Платёж подтверждён. Объявление отправлено на модерацию.",
+"To‘lov rad etildi. Foydalanuvchi qayta kvitansiya yuborishi mumkin.":"Платёж отклонён. Пользователь может отправить квитанцию повторно.",
+"Tekshirilayotgan kvitansiyalar:":"Квитанции на проверке:","Ochiq shikoyatlar:":"Открытые жалобы:",
+"Jami:":"Всего:","Sabab ko‘rsatilmagan":"Причина не указана","Bloklangan akkaunt yo‘q.":"Нет заблокированных аккаунтов.",
+"Tekshirilayotgan to‘lov yo‘q.":"Нет платежей на проверке.","Ochiq shikoyat yo‘q.":"Нет открытых жалоб.",
+"Xabar yo‘q.":"Нет сообщений.","E’lon yo‘q.":"Нет объявлений.","Yuklanmoqda…":"Загрузка…","Yuklab bo‘lmadi.":"Не удалось загрузить.",
+"Qayta urinish":"Повторить","Yopish":"Закрыть","Ko‘rib chiqildi":"Рассмотрено","Tasdiqlash":"Подтвердить",
+"Rad etish":"Отклонить","O‘chirish":"Удалить","Blokdan chiqarish":"Разблокировать",
+"Shikoyat yuborish uchun akkauntga kiring":"Войдите в аккаунт, чтобы отправить жалобу",
+"Bu e’lon bo‘yicha shikoyat yuborib bo‘lmaydi":"Нельзя отправить жалобу на это объявление",
+"E’lon ustidan shikoyat":"Жалоба на объявление","Shikoyat sababi":"Причина жалобы",
+"Soxta yoki yolg‘on ma’lumot":"Ложная или недостоверная информация","Takroriy e’lon":"Повторное объявление",
+"Noto‘g‘ri aloqa ma’lumoti":"Неверные контактные данные","Shubhali yoki firibgarlik alomati":"Подозрение на мошенничество",
+"Boshqa":"Другое","Izoh (ixtiyoriy)":"Комментарий (необязательно)","Muammoni qisqacha tushuntiring":"Кратко опишите проблему",
+"Shikoyatni yuborish":"Отправить жалобу","Shikoyatingiz adminga yuborildi.":"Ваша жалоба отправлена администратору.",
+"Shikoyat topilmadi":"Жалоба не найдена","E’lon egasi aniqlanmadi":"Не удалось определить владельца объявления",
+"Foydalanuvchi bloklandi.":"Пользователь заблокирован.","Foydalanuvchi blokdan chiqarildi.":"Пользователь разблокирован.",
+"Akkaunt yoki e’lon topilmadi":"Аккаунт или объявление не найдены","Bu to‘lov allaqachon ko‘rib chiqilgan.":"Этот платёж уже рассмотрен.",
+"E’lon holati mos emas. To‘lovni tasdiqlab bo‘lmaydi.":"Статус объявления не соответствует. Невозможно подтвердить платёж.",
+"To‘lov ma’lumotlarini yuklab bo‘lmadi":"Не удалось загрузить платёжные данные",
+"Karta raqami (16–19 raqam) va karta egasini kiriting":"Введите номер карты (16–19 цифр) и имя владельца карты",
+"Admin hali karta ma’lumotlarini kiritmagan. Keyinroq urinib ko‘ring.":"Администратор ещё не добавил данные карты. Попробуйте позже.",
+"Supportga yozish uchun Profilda akkauntga kiring.":"Войдите в аккаунт в профиле, чтобы написать в поддержку.",
+"Siz:":"Вы:","Javob:":"Ответ:","Javobingiz:":"Ваш ответ:","Javob yozing":"Напишите ответ",
+"Javob yuborish":"Отправить ответ","Xabarlarni yuklab bo‘lmadi":"Не удалось загрузить сообщения",
+"Xabar yubildi":"Сообщение отправлено","Yuborilmadi":"Не отправлено","Savol yoki muammoingizni yozing":"Опишите вопрос или проблему",
+"Supportga yuborish":"Отправить в поддержку","Kirish / ro‘yxatdan o‘tish":"Войти / зарегистрироваться",
+"Google orqali kirish":"Войти через Google","yoki email bilan:":"или по электронной почте:",
+"Parol (kamida 6 belgi)":"Пароль (не менее 6 символов)","Email":"Электронная почта",
+"Akkauntdan chiqish":"Выйти из аккаунта","E’loningiz boshqalarga ko‘rinishi uchun kiring.":"Войдите, чтобы ваше объявление было видно другим.",
+"Profil ma’lumoti o‘chirilsinmi? Yana bosing":"Удалить данные профиля? Нажмите ещё раз",
+"Aniq o‘chirilsinmi?":"Точно удалить?","Aniqmi? Yana bosing":"Вы уверены? Нажмите ещё раз",
+"Bloklashni tasdiqlang":"Подтвердите блокировку","E’lonni o‘chirishni tasdiqlang":"Подтвердите удаление объявления",
+"Shikoyat yuborilmadi: avval yuborilgan bo‘lishi yoki server qoidalari yangilanmagan bo‘lishi mumkin.":"Жалоба не отправлена: возможно, она уже отправлялась или правила сервера не обновлены.",
+"Rad etish sababini yozing":"Укажите причину отказа","To‘lovni rad etish":"Отклонить платёж",
+"To‘lov tekshirilmoqda. Tasdiqlangach, e’lon moderatsiyaga o‘tadi.":"Платёж проверяется. После подтверждения объявление перейдёт на модерацию.",
+"Qayta kvitansiya yuborish":"Отправить квитанцию повторно","Nusxalandi":"Скопировано",
+"Yana bosing":"Нажмите ещё раз","Profil":"Профиль","Admin":"Администратор",
+"Yo‘nalish bo‘yicha":"По направлению","Hudud bo‘yicha":"По региону","Narx bo‘yicha":"По цене",
+"Yangi":"Новые","Eski":"Старые","Eng arzon":"Сначала дешёвые","Eng qimmat":"Сначала дорогие",
+"Faol e’lonlar":"Активные объявления","Kutilyotgan":"Ожидают проверки","Barchasini ko‘rish":"Посмотреть все",
+"Yaqinda qo‘shilgan":"Недавно добавленные","Barcha yo‘nalishlar":"Все направления",
+"Taklif va talablarni qidiring":"Ищите предложения и запросы","Har bir imkoniyat — daromad.":"Каждая возможность — доход.",
+"Imkoniyatlarni harakatga keltiring":"Превращайте возможности в действия",
+"Foydalanilmayotgan resursingizdan daromad oling.":"Получайте доход от неиспользуемых ресурсов.",
+"Biznesingizni ijaraga bering yoki soting":"Сдайте в аренду или продайте свой бизнес",
+"Har bir imkoniyat —":"Каждая возможность —","daromad.":"доход."
+,"Foydalanilmayotgan resursingizdan daromad oling. IMKON BIRJA orqali biznes, dastgoh va uskunalar, joy hamda xizmatlaringizni taklif qiling. O‘zingizga kerakli resurslarni esa izlab toping.": "Зарабатывайте на неиспользуемых ресурсах. Через IMKON BIRJA предлагайте бизнес, станки и оборудование, помещения и услуги, а также находите нужные вам ресурсы.", "Barchasi ›": "Все ›", "Transport": "Транспорт", "Ombor": "Склад", "Uskunalar": "Техника", "Binolar": "Здания", "Ishchilar": "Кадры", "BOZOR": "РЫНОК", "Bozor": "Рынок", "Joriy e’lonlar": "Актуальные объявления", "Takliflar va talablar bir joyda": "Предложения и спрос в одном месте", "Birja maydoni": "Площадка биржи", "Masalan: tikuv sexi, ombor, yuk mashinasi": "Например: швейный цех, склад, грузовик"});
+
+const originals=new WeakMap(), attrOriginals=new WeakMap();
+const lang=()=>localStorage.getItem("imkon-lang")==="ru"?"ru":"uz";
+const translateText=n=>{
+ if(!n||n.nodeType!==3)return;
+ let raw=originals.get(n); if(raw===undefined){raw=n.nodeValue;originals.set(n,raw)}
+ const trimmed=raw.trim(); if(!trimmed)return;
+ const value=lang()==="ru"?(D[trimmed]||trimmed):raw;
+ if(n.nodeValue!==value)n.nodeValue=value;
+};
+const attrs=["placeholder","aria-label","title"];
+const translateAttrs=el=>{
+ if(!el||el.nodeType!==1)return;
+ let saved=attrOriginals.get(el);if(!saved){saved={};attrOriginals.set(el,saved)}
+ for(const a of attrs){if(!el.hasAttribute(a))continue;if(saved[a]===undefined)saved[a]=el.getAttribute(a);
+ const v=saved[a],t=lang()==="ru"?(D[v]||v):v;if(el.getAttribute(a)!==t)el.setAttribute(a,t)}
+};
+const walk=root=>{
+ if(!root)return;
+ if(root.nodeType===3){translateText(root);return}
+ if(root.nodeType===1){translateAttrs(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())translateText(n)}
+};
+const apply=()=>{document.documentElement.lang=lang();walk(document.body);const b=document.getElementById("langToggle");if(b){b.textContent=lang()==="ru"?"UZ":"РУС";b.setAttribute("aria-label",lang()==="ru"?"Переключить на узбекский":"Rus tiliga o‘tish");b.title=lang()==="ru"?"Переключить на узбекский":"Rus tiliga o‘tish"}};
+window.imkonTranslate=apply;
+const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")translateText(m.target);else{if(m.target.nodeType===1)translateAttrs(m.target);m.addedNodes?.forEach(walk)}}});
+mo.observe(document.body,{subtree:true,childList:true,characterData:true});
+const langBtn=document.createElement("button");langBtn.id="langToggle";langBtn.type="button";langBtn.addEventListener("click",()=>{localStorage.setItem("imkon-lang",lang()==="ru"?"uz":"ru");apply()});tg.after(langBtn);
+try{if(!localStorage.getItem("imkon-lang"))localStorage.setItem("imkon-lang","uz")}catch(e){}
+apply();
+})();
+$("nav").innerHTML=`<a href="#market">${I("store")}Asosiy</a><button type="button" id="ns">${I("search")}Qidiruv</button><button type="button" id="nf">${I("bookmark")}Sevimlilar</button><button type="button" id="np">${I("hard-hat")}Profil</button>`;
 $('nav a[href="#market"]').classList.toggle("on",!["#post","#cabinet"].includes(location.hash));
 $("#ns").onclick=()=>{location.hash="market";setTimeout(()=>{$("#q").scrollIntoView({block:"center"});$("#q").focus()},60)};
 $("#np").onclick=()=>show(`<h1>Profil</h1><p>${mine().length} ta e’lon · ${get(F,[]).length} ta saqlangan</p><button class="pm" data-go="mine">${I("file-text")}Mening e’lonlarim</button><button class="pm" data-go="fav">${I("bookmark")}Sevimlilar</button><button class="pm" data-go="deals">${I("file-text")}Bitimlarim</button><button class="pm" data-go="theme">${I("layout-grid")}Kunduzgi / tungi rejim</button>`);
@@ -709,7 +1026,7 @@ html[data-theme=day] body #pg,html[data-theme=day] #pg .top{background:#fff!impo
 <script>
 {const pg=document.createElement("dialog");pg.id="pg";document.body.append(pg);let stack=[];
 const LOGOIMG=()=>$("#hero .lg img")?.src||"icon-192.png";
-const paint=()=>{const f=stack.at(-1);if(!f){pg.close();render();return}f();if(!pg.open)pg.showModal();pg.scrollTop=0};
+const stopPageVideos=()=>document.querySelectorAll("video").forEach(v=>{try{v.pause();v.currentTime=0;v.removeAttribute("autoplay")}catch(e){}});const paint=()=>{stopPageVideos();const f=stack.at(-1);if(!f){pg.close();render();return}f();if(!pg.open)pg.showModal();pg.scrollTop=0};pg.addEventListener("close",stopPageVideos);
 const go=f=>{stack.push(f);paint()},back=()=>{stack.pop();paint()};
 pg.addEventListener("cancel",e=>{e.preventDefault();back()});
 const bar=(t,r="")=>`<div class="top"><button class="ib" data-pg="back" aria-label="Orqaga">←</button><b>${t}</b>${r||'<span style="width:38px"></span>'}</div>`;
@@ -741,12 +1058,13 @@ const profile=()=>go(()=>{const m=me(),ico=(v)=>`<span class="p-icon" aria-hidde
   <button class="profile-exit" type="button" data-fb="out">↪ Chiqish</button>
 </section>
 <section class="profile-stats" aria-label="Profil statistikasi">
-  <div class="profile-stat-card"><span class="profile-stat-icon" aria-hidden="true">▤</span><div class="profile-stat-copy"><span>Mening e’lonlarim</span><b>${mine().length}</b></div></div>
-  <div class="profile-stat-card"><span class="profile-stat-icon" aria-hidden="true">♡</span><div class="profile-stat-copy"><span>Sevimlilar</span><b>${get(F,[]).length}</b></div></div>
+  <button type="button" class="profile-stat-card" data-pg="mine" aria-label="Mening e’lonlarimni ko‘rsatish"><span class="profile-stat-icon" aria-hidden="true">▤</span><span class="profile-stat-copy"><span>Mening e’lonlarim</span><b>${mine().length}</b></span></button>
+  <button type="button" class="profile-stat-card" data-pg="favs" aria-label="Sevimlilarni ko‘rsatish"><span class="profile-stat-icon" aria-hidden="true">♡</span><span class="profile-stat-copy"><span>Sevimlilar</span><b>${get(F,[]).length}</b></span></button>
 </section>
-<section class="profile-listings">
-  <div class="profile-section-title"><h3>Mening e’lonlarim</h3><span>${mine().length} ta</span></div>
-  ${mine().length?items(mine()):`<div class="profile-empty"><span class="empty-symbol">▤</span><p>Hali e’lon bermagansiz.</p><small>Birinchi e’loningizni joylashtirib, imkoniyatingizni daromadga aylantiring.</small><a class="go" href="#post">+ E’lon berish</a></div>`}
+<div class="profile-list-toggle-wrap"><button type="button" class="profile-list-toggle" data-pg="toggleListings" aria-expanded="false">⌄ Mening e’lonlarim</button></div>
+<section class="profile-listings" id="profileListings" hidden>
+  <div class="profile-section-title"><h3 id="profileListingsTitle">Mening e’lonlarim</h3><span id="profileListingsCount">${mine().length} ta</span></div>
+  <div id="profileListingsBody"></div>
 </section>
 <section class="profile-menu">
   <div class="profile-menu-label">FAOLIYAT</div>
@@ -763,7 +1081,7 @@ pg.querySelector("#av").onchange=e=>small(e.target.files[0],a=>{set("imkon-me",{
 const page=(t,h)=>go(()=>pg.innerHTML=bar(t)+h());
 const small=(file,done)=>{if(!file)return;const i=new Image;i.onload=()=>{const k=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);done(c.toDataURL("image/jpeg",.65))};i.src=URL.createObjectURL(file)};
 pg.addEventListener("click",e=>{const b=e.target.closest("[data-pg]");if(!b)return;const a=b.dataset.pg,v=b.dataset.v;
-if(a==="back")back();else if(a==="sel"){pickDir=C[v][0];paint()}else if(a==="apply"){if(pickDir){stack.pop();catPage(pickDir)}else back()}else if(a==="flt"){const s=pg.querySelector("#cr");s.hidden=!s.hidden}
+if(a==="back")back();else if(a==="mine"||a==="favs"){const section=pg.querySelector("#profileListings"),toggle=pg.querySelector(".profile-list-toggle"),favMode=a==="favs",arr=favMode?all().filter(x=>fav(x.id)):mine();section.hidden=false;toggle.setAttribute("aria-expanded","true");toggle.innerHTML="⌃ E’lonlarni yashirish";pg.querySelector("#profileListingsTitle").textContent=favMode?"Sevimlilar":"Mening e’lonlarim";pg.querySelector("#profileListingsCount").textContent=arr.length+" ta";pg.querySelector("#profileListingsBody").innerHTML=arr.length?items(arr):favMode?'<div class="profile-empty"><span class="empty-symbol">♡</span><p>Sevimlilarda hozircha e’lon yo‘q.</p><small>Yoqtirgan e’lonlaringizdagi yurak belgisini bosib, ularni shu yerda saqlashingiz mumkin.</small></div>':'<div class="profile-empty"><span class="empty-symbol">▤</span><p>Hali e’lon bermagansiz.</p><small>Birinchi e’loningizni joylashtirib, imkoniyatingizni daromadga aylantiring.</small><a class="go" href="#post">+ E’lon berish</a></div>';pg.querySelectorAll(".profile-stat-card").forEach(x=>x.classList.toggle("active",x.dataset.pg===a));section.scrollIntoView({behavior:"smooth",block:"nearest"})}else if(a==="toggleListings"){const section=pg.querySelector("#profileListings"),toggle=pg.querySelector(".profile-list-toggle");section.hidden=!section.hidden;toggle.setAttribute("aria-expanded",String(!section.hidden));toggle.innerHTML=section.hidden?"⌄ E’lonlarni ko‘rsatish":"⌃ E’lonlarni yashirish"}else if(a==="sel"){pickDir=C[v][0];paint()}else if(a==="apply"){if(pickDir){stack.pop();catPage(pickDir)}else back()}else if(a==="flt"){const s=pg.querySelector("#cr");s.hidden=!s.hidden}
 else if(a==="fav"){const f=get(F,[]);set(F,f.includes(v)?f.filter(i=>i!==v):[...f,v]);b.textContent=fav(v)?"♥":"♡"}
 else if(a==="share"){const u="https://sardoryakubov94-source.github.io/Imkon-birja/";if(navigator.share)navigator.share({title:"IMKON BIRJA",url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>b.textContent="✓")}
 else if(a==="user")list(esc(v),()=>pub().filter(x=>x.owner===v));else if(a==="mine")list("Mening e’lonlarim",mine);else if(a==="favs")list("Sevimlilar",()=>all().filter(x=>fav(x.id)));
@@ -776,8 +1094,8 @@ else if(a==="help")page("Yordam",()=>'<p>Savol va takliflar uchun qo‘ng‘iroq
 else if(a==="out"){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Profil ma’lumoti o‘chirilsinmi? Yana bosing";return}try{localStorage.removeItem("imkon-me");window.dispatchEvent(new CustomEvent("imkon-local-change",{detail:{key:"imkon-me",value:{}}}))}catch(e){}paint()}});
 pg.addEventListener("click",e=>{if(e.target.closest("[data-del],[data-make]")&&e.target.closest("[data-del]")?.textContent.startsWith("Aniq"))setTimeout(back,0)});
 /* ulanishlar */
-document.addEventListener("click",e=>{const t=e.target.closest("#dirs [data-dir],#dirs [data-all],#ns,#np,#q");if(!t)return;e.preventDefault();e.stopPropagation();stack=[];
-if(t.id==="np")profile();else if(t.id==="ns"||t.id==="q"){t.blur();searchPage($("#q").value);setTimeout(()=>pg.querySelector("#sq")?.focus(),50)}else if("all"in t.dataset){pickDir="";go(dirs)}else catPage(C[t.dataset.dir][0])},true);
+document.addEventListener("click",e=>{const t=e.target.closest("#dirs [data-dir],#dirs [data-all],#ns,#nf,#np,#q");if(!t)return;e.preventDefault();e.stopPropagation();stack=[];
+if(t.id==="np")profile();else if(t.id==="nf")list("Sevimlilar",()=>all().filter(x=>fav(x.id)));else if(t.id==="ns"||t.id==="q"){t.blur();searchPage($("#q").value);setTimeout(()=>pg.querySelector("#sq")?.focus(),50)}else if("all"in t.dataset){pickDir="";go(dirs)}else catPage(C[t.dataset.dir][0])},true);
 const old=window.appBack;window.appBack=()=>{if(pg.open&&!$("#dlg").open&&!document.querySelector("#pick[open]")){back();return true}return old()};
 addEventListener("hashchange",()=>{stack=[];pg.close()});pg.addEventListener("click",e=>{if(e.target.closest("a[href^='#']")){stack=[];pg.close()}});
 /* e’longa bir nechta rasm */
@@ -925,8 +1243,8 @@ try{for(const x of get(P,[])){const {status,remote,...d}=x;d.tariff=Number(d.tar
 const up=async(data,name)=>{if(!PIC.test(data||""))return data;try{return await sbUpload(await (await fetch(data)).blob(),base+name+".jpg")}catch(e){console.warn(e);return data}};
 if(Array.isArray(d.photos))d.photos=await Promise.all(d.photos.map((v,i)=>up(v,"-"+i)));d.photo=await up(d.photo,"");
 let noVideo=false;if(d.videoId){toast("Video yuklanmoqda, kuting...");try{const blob=await localVideoBlob(d.videoId);if(blob){const type=["video/mp4","video/webm","video/quicktime"].includes(blob.type)?blob.type:"video/mp4";d.videoUrl=await sbUpload(new Blob([blob],{type}),base+(type==="video/webm"?".webm":type==="video/quicktime"?".mov":".mp4"))}}catch(e){console.warn(e);noVideo=true}delete d.videoId}
-await col.doc(x.id).set({...d,uid:user.uid,status:"awaiting_payment"});set(P,get(P,[]).filter(m=>m.id!==x.id));sent++;payNext=x.id;if(noVideo)setTimeout(()=>toast("Video yuklanmadi, e’lon videosiz saqlandi"),2800);
-if(editId&&editId!==x.id){await col.doc(editId).delete();editId=""}}
+const updating=!!(editId&&editId===x.id);const keepStatus=updating?(x.status==="pending_payment"?"awaiting_payment":(x.status||"active")):"awaiting_payment";await col.doc(x.id).set({...d,uid:user.uid,status:keepStatus});set(P,get(P,[]).filter(m=>m.id!==x.id));sent++;payNext=x.id;if(noVideo)setTimeout(()=>toast("Video yuklanmadi, e’lon videosiz saqlandi"),2800);
+if(editId&&editId!==x.id){await col.doc(editId).delete();}if(updating){editId="";window.__ibEditOriginal=null;}}
 if(sent)toast("E’lon saqlandi. Endi to‘lovni amalga oshirib, kvitansiyani yuboring.");payNext="";}catch(e){fail(e)}busy=false;render()};
 auth.onAuthStateChanged(async u=>{if(u&&u.providerData?.some(p=>p.providerId==="password")&&!u.emailVerified){user=null;admin=false;tabBtn();try{await u.sendEmailVerification();toast("Email manzilingizga tasdiqlash havolasi yuborildi. Havolani ochib, keyin qayta kiring.")}catch(e){toast("Tasdiqlash xatini yuborib bo‘lmadi")}await auth.signOut();return}user=u;admin=false;tabBtn();subs.forEach(f=>f());subs=[];myDocs=[];
 if(u){try{await syncPrefs(u)}catch(e){console.warn("Foydalanuvchi sozlamalari sinxronlanmadi",e)}subs.push(col.where("uid","==",u.uid).onSnapshot(q=>{myDocs=q.docs.map(clean);sync()},fail));subs.push(firebase.firestore().collection("payments").where("uid","==",u.uid).onSnapshot(q=>{myPayments=q.docs.map(d=>({...d.data(),id:d.id}));render()},fail));
@@ -954,7 +1272,7 @@ function diag(){}
 
 /* profil ichidagi akkaunt bloki */
 function account(){const anchor=document.querySelector("#pg .profile-head");if(!anchor)return;let box=document.querySelector("#pg #acc");if(!box){box=document.createElement("div");box.id="acc";anchor.after(box)}
-const html=user?`<p class="mt">${esc(user.email||"")}</p>${admin?'<button class="go" data-fb="admin">Admin: e’lonlarni tasdiqlash</button>':""}<button class="pm" data-fb="out">Akkauntdan chiqish</button>`:`<p class="mt">E’loningiz boshqalarga ko‘rinishi uchun kiring.</p>${APK?"":'<button class="go" data-fb="in">Google orqali kirish</button><p class="mt">yoki email bilan:</p>'}<input id="aem" type="email" placeholder="Email" autocomplete="email"><p></p><input id="apw" type="password" placeholder="Parol (kamida 6 belgi)" autocomplete="current-password"><button class="go" data-fb="mail">Kirish / ro‘yxatdan o‘tish</button><p id="aerr" role="status" style="font-weight:700"></p>`;
+const html=user?`<p class="mt">${esc(user.email||"")}</p>${admin?'<button class="go" data-fb="admin">Admin: e’lonlarni tasdiqlash</button>':""}<button class="pm" data-chatlist>Ichki xabarlar</button><button class="pm" data-fb="out">Akkauntdan chiqish</button>`:`<p class="mt">E’loningiz boshqalarga ko‘rinishi uchun kiring.</p>${APK?"":'<button class="go" data-fb="in">Google orqali kirish</button><p class="mt">yoki email bilan:</p>'}<input id="aem" type="email" placeholder="Email" autocomplete="email"><p></p><input id="apw" type="password" placeholder="Parol (kamida 6 belgi)" autocomplete="current-password"><button class="go" data-fb="mail">Kirish / ro‘yxatdan o‘tish</button><p id="aerr" role="status" style="font-weight:700"></p>`;
 if(box.dataset.h!==html){box.dataset.h=html;box.innerHTML=html}const exit=anchor.querySelector(".profile-exit");if(exit)exit.hidden=!user}
 new MutationObserver(account).observe(document.querySelector("#pg"),{childList:true,subtree:true});
 /* Vaqtinchalik karta orqali to‘lov va kvitansiya tekshiruvi */
@@ -962,7 +1280,7 @@ const payCol=()=>firebase.firestore().collection("payments"),payCfg=()=>firebase
 const money=v=>Number(v||0).toLocaleString("uz-UZ")+" so‘m";
 const exitBtn='<button class="b o" type="button" data-close style="width:100%;margin-top:10px">E’lonni saqlash va chiqish</button>';
 const head='<p class="mu">4/4 · To‘lov</p><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>';
-window.step4=id=>{openPayment(id);if(user)upload()};
+window.step4=async id=>{if(user)upload();location.hash="post";step=3;wizard();const host=$("#wizardPayment");host.innerHTML='<p class="mu">To‘lov ma’lumotlari yuklanmoqda…</p>';try{const x=mine().find(v=>v.id===id)||myDocs.find(v=>v.id===id);if(!x)throw Error("E’lon topilmadi");if(!user){host.innerHTML='<h2>E’lon saqlandi</h2><p>To‘lov qilish uchun Profil bo‘limida akkauntga kiring. E’loningiz kabinetda saqlanadi.</p>';return}const snap=await payCfg().get(),cfg=snap.exists?snap.data():{},last=myPayments.filter(p=>p.listingId===id).sort((a,b)=>b.created-a.created)[0],digits=String(cfg.cardNumber||"").replace(/\D/g,""),formatted=digits.replace(/(\d{4})(?=\d)/g,"$1 ").trim();host.innerHTML='<h1>To‘lovni amalga oshirish</h1><p class="payment-intro">E’loningizni joylashtirish uchun quyidagi to‘lovni amalga oshiring. Karta ma’lumotlarini nusxalab olishingiz mumkin.</p><div class="payment-summary"><small>To‘lov summasi</small><strong>'+money(x.tariff||15000)+'</strong><span>IMKON BIRJA · E’lon joylashtirish tarifi</span></div>'+(digits?'<div class="pay-card"><div class="pay-card-top"><span class="pay-card-brand" style="color:#f6cf75!important;-webkit-text-fill-color:#f6cf75!important">BANK KARTASI</span><span class="pay-card-chip"><svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="30" height="22" rx="5" stroke="white" stroke-opacity=".9"/><path d="M11 1v22M21 1v22M1 8h30M1 16h30" stroke="white" stroke-opacity=".65"/></svg></span></div><div class="pay-card-number" style="color:#f6cf75!important;-webkit-text-fill-color:#f6cf75!important;text-shadow:0 1px 2px rgba(0,0,0,.35);font-weight:850">'+esc(formatted)+'</div><div class="pay-card-bottom"><div class="pay-card-holder"><small style="color:#f6cf75!important;-webkit-text-fill-color:#f6cf75!important">KARTA EGASI</small><b style="color:#f6cf75!important;-webkit-text-fill-color:#f6cf75!important;text-shadow:0 1px 2px rgba(0,0,0,.35);font-weight:850">'+esc(cfg.cardHolder||"")+'</b><span class="pay-card-bank" style="color:#f6cf75!important;-webkit-text-fill-color:#f6cf75!important">'+esc(cfg.bank||"")+'</span></div><button type="button" class="pay-card-copy" data-copy-payment="'+esc(digits)+'" aria-label="Karta raqamini nusxalash" title="Karta raqamini nusxalash"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>':'<p class="mu">Admin hali karta ma’lumotlarini kiritmagan. Keyinroq urinib ko‘ring.</p>')+(cfg.note?'<div class="payment-secure-note">'+esc(cfg.note)+'</div>':"")+(last?.status==="rejected"?'<p class="pay-rejected">Oldingi kvitansiya rad etilgan. Qayta yuborishingiz mumkin.</p>':"")+'<h3 class="payment-section-title">To‘lov kvitansiyasi</h3><label class="pay-upload">Bank ilovasidan olingan kvitansiya rasmini tanlang<input id="receiptFile" type="file" accept="image/*"></label><p class="mu">Rasm avtomatik kichraytiriladi. To‘lovingiz admin tomonidan tekshirilgach, e’lon moderatsiyaga o‘tadi.</p><button class="b" type="button" data-fb="pay-submit" data-v="'+esc(id)+'" '+(digits?"":"disabled")+' style="width:100%">Kvitansiyani adminga yuborish</button><div class="payment-secure-note"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>To‘lov faqat admin ko‘rsatgan karta orqali amalga oshiriladi. Platforma bitim pulini o‘zida saqlamaydi.</span></div>'}catch(e){host.innerHTML='<p class="mu">'+esc(e.message||"To‘lov ma’lumotlarini yuklab bo‘lmadi")+'</p>'}};
 async function openPayment(id){
  if(!user)return show(head+'<h1>E’lon saqlandi</h1><p>To‘lov qilish uchun Profil bo‘limida akkauntga kiring. E’lonni keyin ham yakunlashingiz mumkin.</p>'+exitBtn);
  const x=mine().find(v=>v.id===id)||myDocs.find(v=>v.id===id);if(!x)return toast("E’lon topilmadi");
@@ -972,13 +1290,15 @@ async function openPayment(id){
  }catch(e){fail(e)}
 }
 function receiptJpeg(file){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith("image/"))return reject(new Error("Kvitansiya rasmini tanlang"));const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const scale=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const data=c.toDataURL("image/jpeg",.68);if(data.length>880000)return reject(new Error("Rasm juda katta. Kichikroq kvitansiya rasmini yuboring."));resolve(data)};im.onerror=()=>{URL.revokeObjectURL(u);reject(new Error("Rasmni o‘qib bo‘lmadi"))};im.src=u})}
+async function copyPaymentCard(number){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(number)}else{const t=document.createElement("textarea");t.value=number;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();if(!ok)throw Error("copy")}toast("Karta raqami nusxalandi")}catch(e){toast("Nusxalash imkoni bo‘lmadi. Raqamni qo‘lda belgilang.")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy-payment]");if(b){e.preventDefault();copyPaymentCard(b.dataset.copyPayment)}});
 async function sendReceipt(id){
  const file=$("#receiptFile")?.files?.[0];if(!file)return toast("Kvitansiya rasmini tanlang");
  const waiting=()=>get(P,[]).some(v=>v.id===id);
  if(waiting()){toast("E’lon yuklanmoqda, biroz kuting...");if(!busy)upload();for(let i=0;i<240&&waiting();i++){await new Promise(r=>setTimeout(r,500));if(!busy&&waiting())break}if(waiting())return toast("E’lon hali yuklanmadi. Internetni tekshirib, qayta bosing.")}
  const x=mine().find(v=>v.id===id)||myDocs.find(v=>v.id===id);if(!x||!user)return toast("E’lon yoki akkaunt topilmadi");
  if(myPayments.some(p=>p.listingId===id&&p.status==="review"))return toast("Bu e’lon bo‘yicha kvitansiya allaqachon tekshirilmoqda.");
- try{const receipt=await receiptJpeg(file),docId=id+"-"+user.uid+"-"+Date.now();await payCol().doc(docId).set({uid:user.uid,listingId:id,title:x.title,amount:Number(x.tariff||15000),tariff:Number(x.tariff||15000),email:user.email||"",receipt,status:"review",created:Date.now()});$("#dlg").close();toast("Kvitansiya adminga yuborildi. Tekshiruv kutilmoqda.");}
+ try{const receipt=await receiptJpeg(file),docId=id+"-"+user.uid+"-"+Date.now();await payCol().doc(docId).set({uid:user.uid,listingId:id,title:x.title,amount:Number(x.tariff||15000),tariff:Number(x.tariff||15000),email:user.email||"",receipt,status:"review",created:Date.now()});if($("#dlg").open)$("#dlg").close();const wizardPay=$("#wizardPayment");if(wizardPay&&step===3)wizardPay.innerHTML='<h2>Kvitansiya adminga yuborildi</h2><p>To‘lov tekshirilmoqda. Tasdiqlangach, e’lon moderatsiyaga o‘tadi.</p>';toast("Kvitansiya adminga yuborildi. Tekshiruv kutilmoqda.");}
  catch(e){toast(e.message||"Kvitansiyani yuborib bo‘lmadi")}
 }
 /* alohida Admin bo‘limi */
@@ -1153,4 +1473,102 @@ addEventListener("error",e=>show("Xato: "+e.message));addEventListener("unhandle
 document.querySelector("#f").addEventListener("submit",()=>{box.hidden=true},true);}
 </script>
 <style>#serr{margin:16px 0 0;padding:12px;border-radius:12px;border:2px solid #b4434b;background:#fff!important;color:#8f2730!important;-webkit-text-fill-color:#8f2730;font-weight:700;overflow-wrap:anywhere}</style>
+<style id="wizard-step4-gold-final">
+/* 4-bosqich: matn ichi sof oq, atrofi juda nozik tilla; shrift qalinlashtirilmaydi */
+html body #wizardPayment .pay-card .pay-card-brand,
+html body #wizardPayment .pay-card .pay-card-number,
+html body #wizardPayment .pay-card .pay-card-holder small,
+html body #wizardPayment .pay-card .pay-card-holder b,
+html body #wizardPayment .pay-card .pay-card-bank{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  -webkit-text-stroke:0 transparent!important;
+  text-shadow:
+    .45px 0 #d9b45b,
+    -.45px 0 #d9b45b,
+    0 .45px #d9b45b,
+    0 -.45px #d9b45b,
+    0 1px 2px rgba(0,0,0,.28)!important;
+  opacity:1!important;
+}
+</style>
+<style id="profile-stat-clickable">
+#pg .profile-stats>.profile-stat-card{width:100%;font:inherit;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+#pg .profile-stats>.profile-stat-card:active{transform:scale(.98)}
+#pg .profile-stats>.profile-stat-card.active{border-color:#258b70!important;background:#eaf6f1!important;box-shadow:0 0 0 2px #258b7020!important}
+#pg .profile-list-toggle-wrap{display:flex;justify-content:center;margin:-10px 0 18px}
+#pg .profile-list-toggle{width:100%;min-height:43px;border:1px solid #dbe5ec;border-radius:11px;background:#f8fafc;color:#36516a;font-size:12px;font-weight:700}
+#pg .profile-listings{margin:0 0 20px;padding:14px;border:1px solid #e5ebf0;border-radius:15px;background:#f8fafc}
+#pg .profile-listings[hidden]{display:none!important}
+#pg .profile-listings .profile-section-title{margin-bottom:12px}
+#pg .profile-listings .it{margin:8px 0}
+</style>
+<style id="language-toggle-style">#langToggle{border:1px solid #ffffff40;background:#ffffff14;color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:750;margin-left:6px;min-width:46px;white-space:nowrap}#tg{margin-left:0!important}header .w{gap:8px!important}@media(max-width:420px){#langToggle,#tg{padding:7px 8px;font-size:11px;min-width:40px}}@media(min-width:760px){#langToggle,#tg{padding:9px 13px}}</style>
+<style id="day-theme-text-contrast-fix">
+/* Kunduzgi rejim: barcha standart interfeys yozuvlari och fonlarda aniq ko‘rinsin */
+html[data-theme=day] body main{color:#172b45!important}
+html[data-theme=day] body main :is(h1,h2,h3,h4,label,p,small,.mu,.dh,.sidebar-heading,.market-search-label,.profile-section-title,.profile-menu-label,.profile-row-copy b,.profile-row-copy small){color:#243b53}
+html[data-theme=day] body main :is(input,select,textarea){background:#fff!important;color:#172b45!important;border-color:#cbd5e1!important}
+html[data-theme=day] body main :is(input,textarea)::placeholder{color:#718096!important;opacity:1}
+html[data-theme=day] body #market .market-intro{color:#fff!important}
+html[data-theme=day] body #market .market-intro :is(h1,p,.market-intro-subtitle,.market-intro-copy p,.market-kicker){color:inherit}
+html[data-theme=day] body #market .market-intro h1 em{color:#78d2b1!important}
+html[data-theme=day] body #market .market-intro .market-intro-subtitle,
+html[data-theme=day] body #market .market-intro .market-kicker{color:#78d2b1!important}
+html[data-theme=day] body #market .market-intro .market-intro-copy p{color:#d7e4ec!important}
+html[data-theme=day] body #market #dirs{color:#172b45!important}
+html[data-theme=day] body #market #dirs .dh,
+html[data-theme=day] body #market #dirs .dh b{color:#172b45!important}
+html[data-theme=day] body #market #dirs .dt2{color:#243b53!important}
+html[data-theme=day] body #market #list .card{color:#172b45!important}
+html[data-theme=day] body #market #list .card :is(strong,b,div,span:not(.th):not(.tag)){color:#172b45!important}
+html[data-theme=day] body #market #list .card :is(p,small,.mu,[class*=desc]){color:#56657a!important}
+html[data-theme=day] body #market .listing-side b{color:#087a5c!important}
+html[data-theme=day] body #market .listing-location,
+html[data-theme=day] body #market .listing-side span{color:#56657a!important}
+html[data-theme=day] body main :is(#post,#cabinet){color:#172b45!important}
+html[data-theme=day] body main #post :is(h1,h2,h3,p,label,small,.mu){color:#243b53!important}
+html[data-theme=day] body main #post :is(input,select,textarea){background:#fff!important;color:#172b45!important}
+html[data-theme=day] body #cabinet :is(h1,h2,h3,p,label,small,.mu){color:#243b53!important}
+html[data-theme=day] body #cabinet .card{background:#fff!important;color:#172b45!important}
+html[data-theme=day] body dialog#dlg{background:#fff!important;color:#172b45!important}
+html[data-theme=day] body dialog#dlg :is(h1,h2,h3,p,label,small,.mu,.pm){color:#243b53!important}
+html[data-theme=day] body dialog#dlg :is(input,select,textarea){background:#fff!important;color:#172b45!important}
+html[data-theme=day] body dialog#adm{background:#fff!important;color:#172b45!important}
+html[data-theme=day] body dialog#adm :is(h1,h2,h3,p,label,small,.mu,article){color:#243b53!important}
+html[data-theme=day] body dialog#adm :is(input,select,textarea){background:#fff!important;color:#172b45!important}
+</style>
+<style id="ib-chat-agreement-style">#dlg .ib-chat{display:flex;flex-direction:column;gap:10px;max-height:72vh}#dlg .ib-chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ffffff25;padding-bottom:10px}#dlg .ib-chat-messages{display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:130px;max-height:36vh;padding:8px;background:#102b43;border-radius:12px}#dlg .ib-msg{max-width:88%;padding:9px 11px;border-radius:12px;background:#ffffff18;align-self:flex-start;overflow-wrap:anywhere}#dlg .ib-msg.mine{align-self:flex-end;background:#0b7a5c}#dlg .ib-msg small{display:block;font-size:10px;opacity:.75;margin-top:4px}#dlg .ib-compose{display:flex;gap:7px;align-items:flex-end}#dlg .ib-compose textarea{min-height:44px;max-height:110px;resize:vertical;flex:1}#dlg .ib-agreement{padding:12px;border:1px solid #78d2b155;border-radius:12px;background:#78d2b111}#dlg .ib-agreement p{margin:5px 0;font-size:12px}#dlg .ib-chat .b{font-size:13px;padding:9px 12px}#dlg #ib-chat-list button{width:100%;text-align:left;margin:5px 0}</style><script id="imkon-chat-agreement">(function(){var db=firebase.firestore(),chats=db.collection("chats"),agreements=db.collection("agreements"),active=null,stops=[];function stop(){stops.forEach(function(f){try{f()}catch(e){}});stops=[];active=null}function stamp(v){return new Date(v||Date.now()).toLocaleString("uz-UZ",{dateStyle:"short",timeStyle:"short"})}function key(listing,uid){return (String(listing)+"_"+String(uid)).replace(/[^a-zA-Z0-9_-]/g,"_").slice(0,140)}function shell(title){show('<div class="ib-chat"><div class="ib-chat-head"><div><strong>'+esc(title)+'</strong><div class="mu">Ichki yozishma</div></div><button class="b o" type="button" data-chat-close>Yopish</button></div><div id="ib-agreement-host"></div><div id="ib-chat-messages" class="ib-chat-messages"><p class="mu">Xabarlar yuklanmoqda…</p></div><div class="ib-compose"><textarea id="ib-chat-text" maxlength="2000" placeholder="Xabaringizni yozing…"></textarea><button class="b" type="button" data-chat-send>Yuborish</button></div><p class="mu">Xabarlar faqat suhbat ishtirokchilariga ko‘rinadi.</p></div>')}function listen(){var id=active.id,box=$("#ib-chat-messages"),host=$("#ib-agreement-host");stops.push(active.ref.collection("messages").orderBy("createdAt").limit(100).onSnapshot(function(q){if(!active||active.id!==id)return;box.innerHTML=q.empty?'<p class="mu">Hozircha xabar yo‘q. Birinchi xabarni yuboring.</p>':q.docs.map(function(d){var m=d.data(),mine=m.senderUid===user.uid;return '<div class="ib-msg '+(mine?"mine":"")+'">'+esc(m.text)+'<small>'+esc(mine?"Siz":(m.senderEmail||"Suhbatdosh"))+' · '+stamp(m.createdAt)+'</small></div>'}).join("");box.scrollTop=box.scrollHeight},function(e){console.warn(e);box.innerHTML='<p class="mu">Xabarlar yuklanmadi. Firestore qoidalarini tekshiring.</p>'}));var aq=agreements.where(active.ownerUid===user.uid?"ownerUid":"requesterUid","==",user.uid).limit(100);stops.push(aq.onSnapshot(function(raw){var q={empty:raw.docs.filter(function(d){return d.data().chatId===id}).length===0,docs:raw.docs.filter(function(d){return d.data().chatId===id})};if(!active||active.id!==id)return;if(q.empty){host.innerHTML='<button class="b o" type="button" data-agreement-new>Bitim loyihasini yaratish</button>';return}var a=q.docs.map(function(d){return Object.assign({id:d.id},d.data())}).sort(function(x,y){return (y.createdAt||0)-(x.createdAt||0)})[0];agreements.doc(a.id).collection("signatures").get().then(function(sig){if(!active||active.id!==id)return;var ids=sig.docs.map(function(d){return d.id}),mine=ids.indexOf(user.uid)>=0,both=ids.indexOf(a.ownerUid)>=0&&ids.indexOf(a.requesterUid)>=0;host.innerHTML='<div class="ib-agreement"><b>Bitim loyihasi · '+(both?"2/2 tasdiq":ids.length+"/2 tasdiq")+'</b><p><b>Mazmuni:</b> '+esc(a.title)+'</p><p><b>Summa:</b> '+esc(a.amount)+'</p><p><b>Muddat:</b> '+esc(a.term)+'</p><p><b>Shartlar:</b> '+esc(a.conditions||"—")+'</p><p class="mu">Versiya '+a.version+' · '+stamp(a.createdAt)+'</p><button type="button" class="b" data-agreement-sign="'+esc(a.id)+'" '+(mine||both?"disabled":"")+'>'+(both?"Ikki tomon tasdiqlagan":mine?"Siz tasdiqlagansiz":"Bitimni tasdiqlayman")+'</button> <button type="button" class="b o" data-agreement-download="'+esc(a.id)+'">Bitimni yuklab olish</button></div>'}).catch(function(e){console.warn(e);host.textContent="Tasdiqlar yuklanmadi"})},function(e){console.warn(e);host.textContent="Bitimlar yuklanmadi"}));}async function openChat(listing){if(!user)return toast("Chat uchun avval Profil bo‘limida tizimga kiring.");if(!listing||!listing.uid||listing.uid===user.uid)return toast("O‘z e’loningizga chat ochib bo‘lmaydi.");if(listing.demo)return toast("Namuna e’londa chat mavjud emas.");var id=key(listing.id,user.uid),ref=chats.doc(id);try{var snap=await ref.get();if(!snap.exists)await ref.set({listingId:String(listing.id),listingTitle:String(listing.title||"").slice(0,120),ownerUid:listing.uid,requesterUid:user.uid,participants:[listing.uid,user.uid],createdAt:Date.now(),lastMessage:"",lastMessageAt:Date.now(),lastSenderUid:""});else if(snap.data().ownerUid!==listing.uid||snap.data().requesterUid!==user.uid)throw Error("Suhbat tomonlari mos emas");active={id:id,ref:ref,listing:listing,ownerUid:listing.uid,requesterUid:user.uid};shell(listing.title);listen()}catch(e){console.warn(e);toast("Chat ochilmadi. Firestore xavfsizlik qoidalari faollashtirilganini tekshiring.")}}async function send(){if(!active||!user)return;var el=$("#ib-chat-text"),txt=String(el.value||"").trim().slice(0,2000);if(!txt)return;var now=Date.now();try{await active.ref.collection("messages").add({senderUid:user.uid,senderEmail:String(user.email||"").slice(0,160),text:txt,createdAt:now});await active.ref.update({lastMessage:txt.slice(0,180),lastMessageAt:now,lastSenderUid:user.uid});el.value=""}catch(e){console.warn(e);toast("Xabar yuborilmadi. Firestore qoidalarini tekshiring.")}}function agreementForm(){var l=active.listing;show('<h1>Bitim loyihasi</h1><p class="mu">Yaratilgan bitim matni o‘zgarmaydi. Shartni tuzatish kerak bo‘lsa, yangi loyiha tuzing.</p><form id="ib-agreement-form"><label>Bitim mazmuni<input name="title" maxlength="160" required value="'+esc(l.title||"")+'"></label><label>Summa va to‘lov tartibi<input name="amount" maxlength="120" required value="'+esc(l.price||"Kelishiladi")+'"></label><label>Amal qilish muddati<input name="term" maxlength="120" required placeholder="Masalan: 2027-yil 1–31-yanvar"></label><label>Qo‘shimcha shartlar<textarea name="conditions" maxlength="3000"></textarea></label><div class="row"><button class="b" type="submit">Loyihani yaratish</button><button class="b o" type="button" data-chat-return>Chatga qaytish</button></div></form>')}async function digest(obj){if(!crypto.subtle)throw Error("HTTPS talab qilinadi");var bytes=new TextEncoder().encode(JSON.stringify(obj)),buf=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(buf)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}async function createAgreement(form){var v=Object.fromEntries(new FormData(form)),a={chatId:active.id,listingId:String(active.listing.id),title:String(v.title||"").trim().slice(0,160),amount:String(v.amount||"").trim().slice(0,120),term:String(v.term||"").trim().slice(0,120),conditions:String(v.conditions||"").trim().slice(0,3000),ownerUid:active.ownerUid,requesterUid:active.requesterUid,createdBy:user.uid,createdAt:Date.now(),version:1};if(!a.title||!a.amount||!a.term)return toast("Majburiy maydonlarni to‘ldiring.");try{a.hash=await digest(a);await agreements.add(a);stops.forEach(function(f){try{f()}catch(e){}});stops=[];shell(active.listing.title);listen();toast("Bitim loyihasi yaratildi. Ikkinchi tomon tasdiqlashi mumkin.")}catch(e){console.warn(e);toast("Bitim yaratilmadi. Firestore qoidalarini tekshiring.")}}async function signAgreement(id){try{var ref=agreements.doc(id),snap=await ref.get();if(!snap.exists)throw Error("Bitim topilmadi");var a=snap.data(),canonical={chatId:a.chatId,listingId:a.listingId,title:a.title,amount:a.amount,term:a.term,conditions:a.conditions,ownerUid:a.ownerUid,requesterUid:a.requesterUid,createdBy:a.createdBy,createdAt:a.createdAt,version:a.version};if(await digest(canonical)!==a.hash)throw Error("Bitim xeshi mos emas");await ref.collection("signatures").doc(user.uid).set({uid:user.uid,hash:a.hash,version:a.version,acceptedAt:Date.now(),email:String(user.email||"").slice(0,160)});toast("Elektron tasdiqingiz qayd etildi.")}catch(e){console.warn(e);toast("Tasdiqlash bajarilmadi. Avval tasdiqlangan yoki qoidalar ruxsat bermayotgan bo‘lishi mumkin.")}}function downloadAgreement(id){agreements.doc(id).get().then(function(s){if(!s.exists)return;var a=s.data(),txt="IMKON BIRJA — TOMONLARNING ELEKTRON KELISHUVI\n\nMazmuni: "+a.title+"\nSumma: "+a.amount+"\nMuddat: "+a.term+"\nQo‘shimcha shartlar: "+(a.conditions||"—")+"\n\nVersiya: "+a.version+"\nSHA-256: "+a.hash+"\nYaratilgan: "+stamp(a.createdAt)+"\n\nBu platforma ichidagi elektron rozilik qaydi; rasmiy E-IMZO emas.";var blob=new Blob([txt],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),ael=document.createElement("a");ael.href=url;ael.download="imkon-birja-bitim-"+id+".txt";document.body.append(ael);ael.click();ael.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000)})}async function chatList(){if(!user)return toast("Avval tizimga kiring.");show('<h1>Ichki xabarlar</h1><div id="ib-chat-list"><p class="mu">Yuklanmoqda…</p></div>');try{var q=await chats.where("participants","array-contains",user.uid).limit(50).get(),box=$("#ib-chat-list");if(q.empty){box.innerHTML='<p class="mu">Hozircha suhbatlar yo‘q. E’lon ichidan “Xabar yozish” tugmasini bosing.</p>';return}box.innerHTML="";q.docs.map(function(d){return {id:d.id,data:d.data()}}).sort(function(x,y){return (y.data.lastMessageAt||0)-(x.data.lastMessageAt||0)}).forEach(function(x){var b=document.createElement("button");b.className="card";b.innerHTML='<span class="th">'+I("message-circle")+'</span><span><b>'+esc(x.data.listingTitle)+'</b><small class="mu" style="display:block">'+esc(x.data.lastMessage||"Suhbatni ochish")+'</small><small class="mu">'+stamp(x.data.lastMessageAt)+'</small></span>';b.addEventListener("click",function(){active={id:x.id,ref:chats.doc(x.id),listing:{id:x.data.listingId,title:x.data.listingTitle,uid:x.data.ownerUid,price:"Kelishiladi"},ownerUid:x.data.ownerUid,requesterUid:x.data.requesterUid};shell(x.data.listingTitle);listen()});box.append(b)})}catch(e){console.warn(e);$("#ib-chat-list").textContent="Suhbatlar yuklanmadi. Firestore qoidalarini tekshiring."}}document.addEventListener("click",function(e){var b=e.target.closest("[data-chat],[data-chat-send],[data-chat-close],[data-chat-return],[data-agreement-new],[data-agreement-sign],[data-agreement-download],[data-chatlist]");if(!b)return;if(b.hasAttribute("data-chat")){var x=all().find(function(v){return v.id===b.dataset.chat});openChat(x)}else if(b.hasAttribute("data-chat-send"))send();else if(b.hasAttribute("data-chat-close")){stop();$("#dlg").close()}else if(b.hasAttribute("data-chat-return")){shell(active.listing.title);listen()}else if(b.hasAttribute("data-agreement-new"))agreementForm();else if(b.hasAttribute("data-agreement-sign"))signAgreement(b.dataset.agreementSign);else if(b.hasAttribute("data-agreement-download"))downloadAgreement(b.dataset.agreementDownload);else if(b.hasAttribute("data-chatlist"))chatList()});document.addEventListener("submit",function(e){if(e.target.id==="ib-agreement-form"){e.preventDefault();createAgreement(e.target)}});document.querySelector("#dlg").addEventListener("close",stop);document.addEventListener("keydown",function(e){if(e.target.id==="ib-chat-text"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});})();</script>
+<script id="imkon-published-listing-edit">
+(function(){
+ document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-edit]");if(!b)return;
+  var id=b.getAttribute("data-edit"),x=(myDocs||[]).find(function(v){return v.id===id;});
+  if(!x||!user||x.uid!==user.uid)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  editId=x.id;window.__ibEditOriginal=x;
+  var pg=document.querySelector("#pg");if(pg&&pg.open)pg.close();
+  var dlg=document.querySelector("#dlg");if(dlg&&dlg.open)dlg.close();
+  location.hash="post";
+  setTimeout(function(){
+   var f=document.querySelector("#f");if(!f)return;
+   f.reset();
+   Object.keys(x).forEach(function(k){var el=f.elements[k];if(el&&el.type!=="file"&&k!=="id"&&k!=="uid"&&k!=="status"){
+    if(el.tagName==="SELECT")el.value=x[k];else el.value=x[k];el.dispatchEvent(new Event("change",{bubbles:true}));
+   }});
+   photo=x.photo||"";videoFile=null;
+   if(x.visual==="photo"||x.photo){var v=document.querySelector("#visual");if(v)v.value="photo";var w=document.querySelector("#photoWrap");if(w)w.hidden=false;}
+   var vs=document.querySelector("#videoStatus");if(vs)vs.textContent=x.videoUrl?"Oldingi video saqlanadi. Yangi video tanlasangiz almashtiriladi.":"";
+   step=0;wizard();toast("E’lon ma’lumotlari yuklandi. O‘zgartirib, saqlang.");
+  },160);
+ },true);
+})();
+</script>
+<script>
+/* kunduzgi bosh sahifada sarlavha yashirin: til tugmasi tepa blokda ham bo‘lsin */
+{const hero=document.querySelector("#hero"),main=document.querySelector("#langToggle");if(hero&&main){const b=document.createElement("button");b.type="button";b.id="langHero";
+const sync=()=>{if(b.textContent!==main.textContent){b.textContent=main.textContent;b.setAttribute("aria-label",main.getAttribute("aria-label")||"Til")}};
+b.onclick=()=>{main.click();sync()};hero.append(b);sync();new MutationObserver(sync).observe(main,{childList:true,characterData:true,subtree:true})}}
+</script>
+<style>html body #hero #langHero{position:absolute;right:62px;top:22px;min-width:50px;padding:8px 10px;border:1px solid #ffffff66;border-radius:12px;background:#ffffff1f;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:13px;font-weight:800;cursor:pointer}</style>
 </body></html>
