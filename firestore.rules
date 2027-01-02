@@ -59,9 +59,12 @@ service cloud.firestore {
         && request.resource.data.listingId is string
         && exists(/databases/$(database)/documents/listings/$(request.resource.data.listingId))
         && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.uid == request.auth.uid
-        && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.status == 'awaiting_payment'
         && request.resource.data.tariff is number
-        && request.resource.data.tariff == get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.tariff
+        // yangi e’lon uchun to‘lov yoki faol e’lonni ko‘tarish
+        && ((get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.status == 'awaiting_payment'
+             && request.resource.data.tariff == get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.tariff)
+          || (get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.status == 'active'
+             && request.resource.data.tariff in [15000, 30000, 50000]))
         && request.resource.data.amount == request.resource.data.tariff
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 160
