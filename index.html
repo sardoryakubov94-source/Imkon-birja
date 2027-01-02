@@ -1571,4 +1571,9 @@ const sync=()=>{if(b.textContent!==main.textContent){b.textContent=main.textCont
 b.onclick=()=>{main.click();sync()};hero.append(b);sync();new MutationObserver(sync).observe(main,{childList:true,characterData:true,subtree:true})}}
 </script>
 <style>html body #hero #langHero{position:absolute;right:62px;top:22px;min-width:50px;padding:8px 10px;border:1px solid #ffffff66;border-radius:12px;background:#ffffff1f;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:13px;font-weight:800;cursor:pointer}</style>
+<script>
+/* yangi versiya o‘rnatilsa, sahifa bir marta o‘zi yangilanadi (forma yoki oyna ochiq bo‘lmasa) */
+if("serviceWorker"in navigator&&navigator.serviceWorker.controller){let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(done||location.hash==="#post"||document.querySelector("dialog[open]"))return;done=true;location.reload()})}
+if("serviceWorker"in navigator)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});
+</script>
 </body></html>
