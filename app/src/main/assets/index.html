@@ -560,7 +560,7 @@ const D=[
 ];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));if(k==="imkon-fav"||k==="imkon-deals"||k==="imkon-me")window.dispatchEvent(new CustomEvent("imkon-local-change",{detail:{key:k,value:v}}));return true}catch(e){toast("Xotiraga saqlab bo‘lmadi");return false}};
 const P="imkon-birja-pending-payments-v1",F="imkon-fav",B="imkon-deals";
-const mine=()=>[...get(P,[]),...get("imkon-birja-user-listings-v1",[])],all=()=>[...mine(),...D],pub=()=>[...D,...mine().filter(x=>x.demo||x.status==="active")];
+const mine=()=>[...get(P,[]),...get("imkon-birja-user-listings-v1",[])],all=()=>[...mine(),...D],pub=()=>[...D,...mine().filter(x=>x.demo||x.status==="active"||(x.remote&&!x.status))];
 let cat="",step=0,photo="",videoFile=null,detailVideoUrl="",tm,myPayments=[];
 function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,2600)}
 function openMediaDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open("imkon-birja-media",1);q.onupgradeneeded=()=>q.result.createObjectStore("videos");q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}async function loadDetailVideo(id){try{const db=await openMediaDB();const blob=await new Promise((resolve,reject)=>{const q=db.transaction("videos").objectStore("videos").get(id);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});db.close();const el=$("#detailVideo");if(blob&&el){if(detailVideoUrl)URL.revokeObjectURL(detailVideoUrl);detailVideoUrl=URL.createObjectURL(blob);el.src=detailVideoUrl}}catch(e){toast("Videoni yuklashda xatolik yuz berdi")}}
